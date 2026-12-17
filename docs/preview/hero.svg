@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="420" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="420" rx="18" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- Title -->
+  <text x="60" y="92" font-size="52" font-weight="700" fill="#f8fafc" letter-spacing="-1">groundtruth<tspan fill="url(#accent)">-pqc</tspan></text>
+  <text x="62" y="130" font-size="20" fill="#94a3b8">The answer key for post-quantum crypto scanners.</text>
+  <text x="62" y="158" font-size="16" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">G·R·O·U·N·D — Graded · Reproducible · Open · Unbiased · Negative-aware · Discovery</text>
+
+  <!-- Pipeline -->
+  <g font-size="15">
+    <g transform="translate(60,215)">
+      <rect width="230" height="120" rx="12" fill="#0f172a" stroke="#334155"/>
+      <text x="20" y="34" font-size="13" fill="#34d399" font-family="ui-monospace, Menlo, monospace">01 · ANSWER KEY</text>
+      <text x="20" y="64" fill="#e2e8f0">Labelled test programs</text>
+      <text x="20" y="88" fill="#94a3b8" font-size="13">direct · wrapper · alias ·</text>
+      <text x="20" y="106" fill="#94a3b8" font-size="13">runtime config · negative</text>
+    </g>
+    <g transform="translate(340,215)">
+      <rect width="230" height="120" rx="12" fill="#0f172a" stroke="#334155"/>
+      <text x="20" y="34" font-size="13" fill="#34d399" font-family="ui-monospace, Menlo, monospace">02 · HARNESS</text>
+      <text x="20" y="64" fill="#e2e8f0">Pinned, isolated runs</text>
+      <text x="20" y="88" fill="#94a3b8" font-size="13">one container per scanner,</text>
+      <text x="20" y="106" fill="#94a3b8" font-size="13">network off</text>
+    </g>
+    <g transform="translate(620,215)">
+      <rect width="230" height="120" rx="12" fill="#0f172a" stroke="#334155"/>
+      <text x="20" y="34" font-size="13" fill="#34d399" font-family="ui-monospace, Menlo, monospace">03 · SCORING</text>
+      <text x="20" y="64" fill="#e2e8f0">Match against labels</text>
+      <text x="20" y="88" fill="#94a3b8" font-size="13">precision · recall · F1</text>
+      <text x="20" y="106" fill="#94a3b8" font-size="13">+ CycloneDX validity</text>
+    </g>
+    <g transform="translate(900,215)">
+      <rect width="240" height="120" rx="12" fill="#0f172a" stroke="url(#accent)" stroke-width="2"/>
+      <text x="20" y="34" font-size="13" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace">04 · LEADERBOARD</text>
+      <text x="20" y="64" fill="#e2e8f0">Reproducible results</text>
+      <text x="20" y="88" fill="#94a3b8" font-size="13">per-category scores,</text>
+      <text x="20" y="106" fill="#94a3b8" font-size="13">versioned run manifest</text>
+    </g>
+    <path d="M292 275H336" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M572 275H616" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M852 275H896" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+
+  <text x="60" y="382" font-size="14" fill="#64748b">Scanners make claims. groundtruth-pqc checks them.</text>
+</svg>
