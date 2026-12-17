@@ -3,24 +3,24 @@
   "version": "action v2.4.0 \u00b7 sha256:e8a8cfbfbfe4",
   "score": {
     "overall": {
-      "tp": 22,
+      "tp": 36,
       "fp": 0,
-      "fn": 6,
+      "fn": 9,
       "precision": 1.0,
-      "recall": 0.7857142857142857,
-      "f1": 0.88
+      "recall": 0.8,
+      "f1": 0.888888888888889
     },
     "categories": {
       "direct": {
-        "tp": 16,
+        "tp": 27,
         "fp": 0,
-        "fn": 0,
+        "fn": 3,
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0
+        "recall": 0.9,
+        "f1": 0.9473684210526316
       },
       "alias": {
-        "tp": 4,
+        "tp": 5,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -28,12 +28,12 @@
         "f1": 1.0
       },
       "wrapper": {
-        "tp": 2,
+        "tp": 4,
         "fp": 0,
         "fn": 3,
         "precision": 1.0,
-        "recall": 0.4,
-        "f1": 0.5714285714285715
+        "recall": 0.5714285714285714,
+        "f1": 0.7272727272727273
       },
       "runtime-config": {
         "tp": 0,
@@ -180,6 +180,129 @@
         "false_positives": []
       },
       {
+        "case": "d15_bc_provider_aes",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d16_bc_rsa_keygen",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d17_bc_sha256",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d18_bc_md5",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d19_bc_aes_gcm",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d20_bc_ecdsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d21_bc_ed25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d22_bc_x25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@java/d22_bc_x25519/Main.java:14"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d23_bc_hmac_sha1",
+        "category": "direct",
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d24_bc_chacha20poly1305",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d25_bc_ml_kem",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@java/d25_bc_ml_kem/Main.java:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d26_bc_ml_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@java/d26_bc_ml_dsa/Main.java:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d27_bc_desede",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "a01_constant",
         "category": "alias",
         "tp": 1,
@@ -208,6 +331,15 @@
       },
       {
         "case": "a04_key_algorithm",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a05_bc_fully_qualified",
         "category": "alias",
         "tp": 1,
         "fn": 0,
@@ -251,6 +383,15 @@
         "case": "w04_helper_class",
         "category": "wrapper",
         "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w05_bc_digest_factory",
+        "category": "wrapper",
+        "tp": 2,
         "fn": 0,
         "fp": 0,
         "misses": [],
@@ -323,10 +464,19 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n06_bc_utilities_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
       }
     ],
-    "unclassified_findings": 3,
-    "redundant_findings": 5,
+    "unclassified_findings": 11,
+    "redundant_findings": 6,
     "out_of_corpus_findings": 0,
     "cbom": {
       "valid": true,
@@ -348,6 +498,12 @@
       "raw_rule": "block-cipher"
     },
     {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 11,
+      "family": "AES-128",
+      "raw_rule": "block-cipher"
+    },
+    {
       "file": "java/a01_constant/Main.java",
       "line": 9,
       "family": "SHA-1",
@@ -360,9 +516,33 @@
       "raw_rule": "hash"
     },
     {
+      "file": "java/w05_bc_digest_factory/Main.java",
+      "line": 20,
+      "family": "SHA-1",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "java/d23_bc_hmac_sha1/Main.java",
+      "line": 9,
+      "family": "SHA-1",
+      "raw_rule": "hash"
+    },
+    {
       "file": "java/d11_triple_des/Main.java",
       "line": 8,
       "family": "3DES",
+      "raw_rule": "block-cipher"
+    },
+    {
+      "file": "java/d19_bc_aes_gcm/Main.java",
+      "line": 11,
+      "family": "AES-GCM",
+      "raw_rule": "ae"
+    },
+    {
+      "file": "java/d27_bc_desede/Main.java",
+      "line": 9,
+      "family": "DESede",
       "raw_rule": "block-cipher"
     },
     {
@@ -372,10 +552,28 @@
       "raw_rule": "pke"
     },
     {
+      "file": "java/d16_bc_rsa_keygen/Main.java",
+      "line": 10,
+      "family": "RSA-2048",
+      "raw_rule": "pke"
+    },
+    {
       "file": "java/d07_aes_gcm/Main.java",
       "line": 13,
       "family": "AES-128-GCM",
       "raw_rule": "ae"
+    },
+    {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 12,
+      "family": "AES-128-GCM",
+      "raw_rule": "ae"
+    },
+    {
+      "file": "java/d21_bc_ed25519/Main.java",
+      "line": 12,
+      "family": "Ed25519",
+      "raw_rule": "signature"
     },
     {
       "file": "java/d03_ed25519/Main.java",
@@ -402,6 +600,48 @@
       "raw_rule": "drbg"
     },
     {
+      "file": "java/d16_bc_rsa_keygen/Main.java",
+      "line": 11,
+      "family": "PRNG",
+      "raw_rule": "drbg"
+    },
+    {
+      "file": "java/d25_bc_ml_kem/Main.java",
+      "line": 12,
+      "family": "PRNG",
+      "raw_rule": "drbg"
+    },
+    {
+      "file": "java/d25_bc_ml_kem/Main.java",
+      "line": 14,
+      "family": "PRNG",
+      "raw_rule": "drbg"
+    },
+    {
+      "file": "java/d20_bc_ecdsa/Main.java",
+      "line": 15,
+      "family": "PRNG",
+      "raw_rule": "drbg"
+    },
+    {
+      "file": "java/d21_bc_ed25519/Main.java",
+      "line": 11,
+      "family": "PRNG",
+      "raw_rule": "drbg"
+    },
+    {
+      "file": "java/d26_bc_ml_dsa/Main.java",
+      "line": 12,
+      "family": "PRNG",
+      "raw_rule": "drbg"
+    },
+    {
+      "file": "java/d22_bc_x25519/Main.java",
+      "line": 11,
+      "family": "PRNG",
+      "raw_rule": "drbg"
+    },
+    {
       "file": "java/d02_ec_keygen/Main.java",
       "line": 8,
       "family": "EC",
@@ -412,6 +652,24 @@
       "line": 9,
       "family": "RSA-PKCS1-1.5-SHA-256",
       "raw_rule": "signature"
+    },
+    {
+      "file": "java/d20_bc_ecdsa/Main.java",
+      "line": 16,
+      "family": "ECDSA",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "java/a05_bc_fully_qualified/Main.java",
+      "line": 7,
+      "family": "RC4",
+      "raw_rule": "stream-cipher"
+    },
+    {
+      "file": "java/d23_bc_hmac_sha1/Main.java",
+      "line": 9,
+      "family": "HMAC-SHA-1",
+      "raw_rule": "mac"
     },
     {
       "file": "java/w04_helper_class/Seal.java",
@@ -432,6 +690,12 @@
       "raw_rule": "mac"
     },
     {
+      "file": "java/d24_bc_chacha20poly1305/Main.java",
+      "line": 9,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "ae"
+    },
+    {
       "file": "java/d13_ml_dsa/Main.java",
       "line": 7,
       "family": "ML-DSA-65",
@@ -444,10 +708,22 @@
       "raw_rule": "signature"
     },
     {
+      "file": "java/d24_bc_chacha20poly1305/Main.java",
+      "line": 9,
+      "family": "Poly1305",
+      "raw_rule": "hash"
+    },
+    {
       "file": "java/w04_helper_class/Seal.java",
       "line": 12,
       "family": "Poly1305",
       "raw_rule": "hash"
+    },
+    {
+      "file": "java/d19_bc_aes_gcm/Main.java",
+      "line": 11,
+      "family": "AES",
+      "raw_rule": "block-cipher"
     },
     {
       "file": "java/d12_ml_kem/Main.java",
@@ -474,8 +750,20 @@
       "raw_rule": "hash"
     },
     {
+      "file": "java/w05_bc_digest_factory/Main.java",
+      "line": 21,
+      "family": "SHA-256",
+      "raw_rule": "hash"
+    },
+    {
       "file": "java/d10_hmac/Main.java",
       "line": 8,
+      "family": "SHA-256",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "java/d17_bc_sha256/Main.java",
+      "line": 7,
       "family": "SHA-256",
       "raw_rule": "hash"
     },
@@ -492,6 +780,12 @@
       "raw_rule": "other"
     },
     {
+      "file": "java/d21_bc_ed25519/Main.java",
+      "line": 12,
+      "family": "SHA-512",
+      "raw_rule": "hash"
+    },
+    {
       "file": "java/d03_ed25519/Main.java",
       "line": 7,
       "family": "SHA-512",
@@ -499,6 +793,12 @@
     },
     {
       "file": "java/d05_md5/Main.java",
+      "line": 7,
+      "family": "MD5",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "java/d18_bc_md5/Main.java",
       "line": 7,
       "family": "MD5",
       "raw_rule": "hash"

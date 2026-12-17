@@ -7,11 +7,11 @@
 **The answer key for post-quantum cryptography scanners.**<br>
 An open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM.
 
-![status](https://img.shields.io/badge/status-v0.3%20%C2%B7%20Python%20%2B%20Java%20%C2%B7%204%20scanners-orange)
+![status](https://img.shields.io/badge/status-v0.4%20%C2%B7%20Python%20%2B%20Java%20%C2%B7%204%20scanners-orange)
 ![scope](https://img.shields.io/badge/scope-source%20code%20crypto%20discovery-0a8c99)
 ![output](https://img.shields.io/badge/scores-CycloneDX%20CBOM-2ea44f)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
-![java](https://img.shields.io/badge/java-JCA%20%C2%B7%20JDK%2017%2B-b07219)
+![java](https://img.shields.io/badge/java-JCA%20%2B%20Bouncy%20Castle-b07219)
 ![license](https://img.shields.io/badge/license-not%20chosen%20yet-lightgrey)
 
 </div>
@@ -71,14 +71,16 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
 </table>
 
 <details open>
-<summary><b>Leaderboard: Java</b> (v0.3: 29 cases, 28 labelled assets, standard JCA)</summary>
+<summary><b>Leaderboard: Java</b> (v0.4: 45 cases, 45 labelled assets; standard JCA and Bouncy Castle 1.87)</summary>
 
-| Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CBOMkit | action v2.4.0 | 100% | 79% | 88% | 100% | 100% | 40% | 0% | 0 | ✅ |
-| cryptosweep | 0.2.0 · `57e542a` | 100% | 36% | 53% | 56% | 25% | 0% | 0% | 0 | ✅ |
-| regex baseline | this repo | 67% | 43% | 52% | 44% | 25% | 60% | 33% | 6 | — |
-| Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 100% | 18% | 30% | 25% | 25% | 0% | 0% | 0 | — |
+| Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM | JCA only | Bouncy Castle only |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CBOMkit | action v2.4.0 | 100% | 80% | 89% | 90% | 100% | 57% | 0% | 0 | ✅ | 22/28 | 14/17 |
+| regex baseline | this repo | 68% | 29% | 41% | 27% | 20% | 43% | 33% | 6 | — | 12/28 | 1/17 |
+| cryptosweep | 0.2.0 · `57e542a` | 100% | 22% | 36% | 30% | 20% | 0% | 0% | 0 | ✅ | 10/28 | 0/17 |
+| Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 100% | 11% | 20% | 13% | 20% | 0% | 0% | 0 | — | 5/28 | 0/17 |
+
+The last two columns split recall by library. cryptosweep and the Semgrep rules have no Bouncy Castle rules at all, so their 0/17 is a scope gap rather than a detection failure; the benchmark still scores them on the full answer key, because an inventory that misses a library misses its crypto.
 
 </details>
 
@@ -98,8 +100,9 @@ Category columns are recall. Regenerate with `python3 -m harness.run --lang java
 
 **What it shows so far:**
 - **Every real scanner is precise.** None raised a single false alarm on the negative cases in either language. The naive regex flags crypto words in comments, log strings and docs 6–7 times per language.
-- **The language decides who wins.** CBOMkit leads Java by a wide margin (F1 88%) and comes last on Python (36%). Its analysis is built for Java's JCA, and on Python it covers only pyca/cryptography, not the built-in `hashlib`. On the 9 pyca cases it scores **56%** recall.
-- **Post-quantum code is mostly invisible.** Java 24+ ships ML-KEM and ML-DSA. Only CBOMkit reported them; the other three missed both, so an inventory from them would show no post-quantum crypto at all.
+- **The language decides who wins.** CBOMkit leads Java by a wide margin (F1 89%) and comes last on Python (36%). Its analysis is built for Java's JCA, and on Python it covers only pyca/cryptography, not the built-in `hashlib`. On the 9 pyca cases it scores **56%** recall.
+- **Post-quantum code is mostly invisible.** Java 24+ ships ML-KEM and ML-DSA, and Bouncy Castle has its own. Only CBOMkit reported any of them, and only the JCA ones: it missed Bouncy Castle's ML-KEM and ML-DSA, although it claims full coverage of Bouncy Castle's lightweight API. The other three missed all four, so an inventory from them would show no post-quantum crypto at all.
+- **Library coverage is the hidden variable.** On Bouncy Castle, CBOMkit found 14 of 17 assets, and every other tool found at most one. A team on Bouncy Castle that picks a JCA-only scanner gets a near-empty inventory with no warning.
 - **Nobody handles runtime config.** An algorithm in an environment-variable default, a JWT setting or a `.properties` file went unseen by every real tool in both languages.
 
 The corpus is small, so treat these as early signals, not verdicts.
@@ -174,6 +177,8 @@ git clone --depth 1 https://github.com/semgrep/semgrep-rules vendor/semgrep-rule
 git clone https://github.com/maximilliangrand/cryptosweep vendor/cryptosweep
 docker build -f harness/docker/cryptosweep.Dockerfile -t groundtruth/cryptosweep:$(git -C vendor/cryptosweep rev-parse --short HEAD) .
 docker pull ghcr.io/cbomkit/cbomkit-action:v2.4.0
+mkdir -p vendor/bouncycastle && curl -fLo vendor/bouncycastle/bcprov-jdk18on-1.87.jar \
+  https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.87/bcprov-jdk18on-1.87.jar  # Java cases compile against it
 
 .venv/bin/python -m harness.run              # Python: write results/python/leaderboard.md
 .venv/bin/python -m harness.run --lang java  # Java:   write results/java/leaderboard.md
@@ -185,7 +190,7 @@ CBOMkit and cryptosweep run in Docker with `--network none`, at pinned versions.
 
 ## Status & roadmap
 
-groundtruth-pqc is at **v0.3**: Python and Java answer keys, scorer and harness work end to end, with four scanners scored per language and CBOMs checked against the CycloneDX 1.6 schema.
+groundtruth-pqc is at **v0.4**: Python and Java (JCA and Bouncy Castle) answer keys, scorer and harness work end to end, with four scanners scored per language and CBOMs checked against the CycloneDX 1.6 schema.
 
 - [x] **Problem framing:** gap confirmed against the 2026 literature.
 - [x] **Architecture:** answer key → harness → scoring → leaderboard.
@@ -198,7 +203,8 @@ groundtruth-pqc is at **v0.3**: Python and Java answer keys, scorer and harness 
 - [ ] **Bigger Python corpus:** more libraries (PyCryptodome, PyNaCl, `ssl`, JWT libraries) and more cases per category.
 - [x] **First leaderboard:** reproducible results for four scanners.
 - [x] **Java answer key:** 29 cases on standard JCA, including JDK 24+ ML-KEM and ML-DSA.
-- [ ] **Bigger Java corpus:** Bouncy Castle, Spring Security, JWT libraries; cross-check against CryptoAPI-Bench.
+- [x] **Bouncy Castle:** 16 cases on the lightweight API and the BC provider, including BC's own ML-KEM and ML-DSA.
+- [ ] **Bigger Java corpus:** Spring Security, JWT libraries; cross-check against CryptoAPI-Bench.
 - [ ] **More languages:** Go, C.
 - [ ] **More scanners:** Open Quantum Secure, mirasec, qscan and others, via community adapters.
 
@@ -221,6 +227,7 @@ Scanners are downloaded by you and run as-is; none of their code is committed he
 | Semgrep community rules | Semgrep Rules License v1.0 | **source-available, not OSI open source**; used unmodified, never redistributed |
 | CBOMkit / cbomkit-action | Apache-2.0 | bundles SonarSource components under LGPL-3.0 |
 | cryptosweep | MIT | open source |
+| Bouncy Castle (`bcprov-jdk18on` 1.87) | Bouncy Castle License (MIT-style) | only on the compile classpath for the Java cases; downloaded, never committed |
 | CycloneDX 1.6 JSON schemas (`scoring/schemas/`) | Apache-2.0 | vendored for offline validation |
 
 ## Credits

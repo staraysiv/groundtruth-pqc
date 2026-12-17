@@ -3,37 +3,37 @@
   "version": "repo",
   "score": {
     "overall": {
-      "tp": 12,
+      "tp": 13,
       "fp": 6,
-      "fn": 16,
-      "precision": 0.6666666666666666,
-      "recall": 0.42857142857142855,
-      "f1": 0.5217391304347826
+      "fn": 32,
+      "precision": 0.6842105263157895,
+      "recall": 0.28888888888888886,
+      "f1": 0.40625
     },
     "categories": {
       "direct": {
-        "tp": 7,
+        "tp": 8,
         "fp": 0,
-        "fn": 9,
+        "fn": 22,
         "precision": 1.0,
-        "recall": 0.4375,
-        "f1": 0.6086956521739131
+        "recall": 0.26666666666666666,
+        "f1": 0.4210526315789474
       },
       "alias": {
         "tp": 1,
         "fp": 0,
-        "fn": 3,
+        "fn": 4,
         "precision": 1.0,
-        "recall": 0.25,
-        "f1": 0.4
+        "recall": 0.2,
+        "f1": 0.33333333333333337
       },
       "wrapper": {
         "tp": 3,
         "fp": 0,
-        "fn": 2,
+        "fn": 4,
         "precision": 1.0,
-        "recall": 0.6,
-        "f1": 0.7499999999999999
+        "recall": 0.42857142857142855,
+        "f1": 0.6
       },
       "runtime-config": {
         "tp": 1,
@@ -196,6 +196,148 @@
         "false_positives": []
       },
       {
+        "case": "d15_bc_provider_aes",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/d15_bc_provider_aes/Main.java:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d16_bc_rsa_keygen",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@java/d16_bc_rsa_keygen/Main.java:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d17_bc_sha256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA2@java/d17_bc_sha256/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d18_bc_md5",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "MD5@java/d18_bc_md5/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d19_bc_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/d19_bc_aes_gcm/Main.java:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d20_bc_ecdsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d21_bc_ed25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@java/d21_bc_ed25519/Main.java:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d22_bc_x25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@java/d22_bc_x25519/Main.java:14"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d23_bc_hmac_sha1",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/d23_bc_hmac_sha1/Main.java:9",
+          "SHA1@java/d23_bc_hmac_sha1/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d24_bc_chacha20poly1305",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@java/d24_bc_chacha20poly1305/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d25_bc_ml_kem",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@java/d25_bc_ml_kem/Main.java:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d26_bc_ml_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@java/d26_bc_ml_dsa/Main.java:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d27_bc_desede",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "3DES@java/d27_bc_desede/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_constant",
         "category": "alias",
         "tp": 1,
@@ -238,6 +380,17 @@
         "false_positives": []
       },
       {
+        "case": "a05_bc_fully_qualified",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RC4@java/a05_bc_fully_qualified/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "w01_helper_method",
         "category": "wrapper",
         "tp": 1,
@@ -274,6 +427,18 @@
         "fp": 0,
         "misses": [
           "ChaCha20@java/w04_helper_class/Seal.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w05_bc_digest_factory",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "SHA1@java/w05_bc_digest_factory/Main.java:20",
+          "SHA2@java/w05_bc_digest_factory/Main.java:21"
         ],
         "false_positives": []
       },
@@ -345,6 +510,15 @@
       },
       {
         "case": "n05_lookalikes",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n06_bc_utilities_only",
         "category": "negative",
         "tp": 0,
         "fn": 0,
@@ -429,6 +603,12 @@
       "line": 2,
       "family": "ECB",
       "raw_rule": "ecb"
+    },
+    {
+      "file": "java/d20_bc_ecdsa/Main.java",
+      "line": 13,
+      "family": "secp256r1",
+      "raw_rule": "ecc"
     },
     {
       "file": "java/w02_reflection/Main.java",
