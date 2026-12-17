@@ -744,10 +744,10 @@
       "raw_rule": "mac"
     },
     {
-      "file": "python/d03_ed25519/main.py",
-      "line": 3,
-      "family": "Ed25519",
-      "raw_rule": "signature"
+      "file": "python/d12_chacha20poly1305/main.py",
+      "line": 5,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "symmetric"
     },
     {
       "file": "python/d22_pycryptodome_des3/main.py",
@@ -756,45 +756,9 @@
       "raw_rule": "symmetric"
     },
     {
-      "file": "python/d34_liboqs_ml_kem/main.py",
-      "line": 3,
-      "family": "ML-KEM-768",
-      "raw_rule": "keyexchange"
-    },
-    {
-      "file": "python/d12_chacha20poly1305/main.py",
-      "line": 5,
-      "family": "ChaCha20-Poly1305",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "python/d04_x25519/main.py",
-      "line": 3,
-      "family": "X25519",
-      "raw_rule": "keyexchange"
-    },
-    {
-      "file": "python/w08_helper_class_file/vault.py",
-      "line": 8,
-      "family": "ChaCha20-Poly1305",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "python/d21_pycryptodome_rsa/main.py",
-      "line": 3,
-      "family": "RSA",
-      "raw_rule": "signature"
-    },
-    {
-      "file": "python/d13_pyca_scrypt/main.py",
-      "line": 7,
-      "family": "Scrypt",
-      "raw_rule": "kdf"
-    },
-    {
-      "file": "python/d05_md5/main.py",
-      "line": 5,
-      "family": "MD5",
+      "file": "python/d15_rsa_oaep/main.py",
+      "line": 6,
+      "family": "SHA-256",
       "raw_rule": "hash"
     },
     {
@@ -810,8 +774,44 @@
       "raw_rule": "pke"
     },
     {
-      "file": "python/d15_rsa_oaep/main.py",
-      "line": 6,
+      "file": "python/d09_sha256/main.py",
+      "line": 5,
+      "family": "SHA-256",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "python/w08_helper_class_file/vault.py",
+      "line": 8,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "python/d04_x25519/main.py",
+      "line": 3,
+      "family": "X25519",
+      "raw_rule": "keyexchange"
+    },
+    {
+      "file": "python/d08_dh_params/main.py",
+      "line": 3,
+      "family": "DH",
+      "raw_rule": "keyexchange"
+    },
+    {
+      "file": "python/d11_triple_des/main.py",
+      "line": 5,
+      "family": "3DES",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "python/w01_hashlib_new/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "python/d14_pyca_pbkdf2/main.py",
+      "line": 8,
       "family": "SHA-256",
       "raw_rule": "hash"
     },
@@ -822,9 +822,39 @@
       "raw_rule": "kdf"
     },
     {
-      "file": "python/d14_pyca_pbkdf2/main.py",
-      "line": 8,
-      "family": "SHA-256",
+      "file": "python/d21_pycryptodome_rsa/main.py",
+      "line": 3,
+      "family": "RSA",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "python/d13_pyca_scrypt/main.py",
+      "line": 7,
+      "family": "Scrypt",
+      "raw_rule": "kdf"
+    },
+    {
+      "file": "python/d34_liboqs_ml_kem/main.py",
+      "line": 3,
+      "family": "ML-KEM-768",
+      "raw_rule": "keyexchange"
+    },
+    {
+      "file": "python/d03_ed25519/main.py",
+      "line": 3,
+      "family": "Ed25519",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "python/d01_rsa_keygen/main.py",
+      "line": 3,
+      "family": "RSA",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "python/d06_sha1/main.py",
+      "line": 5,
+      "family": "SHA-1",
       "raw_rule": "hash"
     },
     {
@@ -834,46 +864,16 @@
       "raw_rule": "signature"
     },
     {
-      "file": "python/d09_sha256/main.py",
-      "line": 5,
-      "family": "SHA-256",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "python/d11_triple_des/main.py",
-      "line": 5,
-      "family": "3DES",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "python/d24_pycryptodome_pkcs1_15/main.py",
-      "line": 6,
-      "family": "SHA-256",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "python/d06_sha1/main.py",
-      "line": 5,
-      "family": "SHA-1",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "python/w01_hashlib_new/main.py",
-      "line": 5,
-      "family": "MD5",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "python/d17_hashlib_scrypt/main.py",
-      "line": 6,
-      "family": "scrypt",
-      "raw_rule": "kdf"
-    },
-    {
-      "file": "python/d01_rsa_keygen/main.py",
+      "file": "python/d35_liboqs_ml_dsa/main.py",
       "line": 3,
-      "family": "RSA",
+      "family": "ML-DSA-65",
       "raw_rule": "signature"
+    },
+    {
+      "file": "python/d20_pycryptodome_aes/main.py",
+      "line": 4,
+      "family": "AES",
+      "raw_rule": "symmetric"
     },
     {
       "file": "python/d27_pycryptodome_blowfish/main.py",
@@ -888,22 +888,22 @@
       "raw_rule": "symmetric"
     },
     {
-      "file": "python/d08_dh_params/main.py",
-      "line": 3,
-      "family": "DH",
-      "raw_rule": "keyexchange"
+      "file": "python/d17_hashlib_scrypt/main.py",
+      "line": 6,
+      "family": "scrypt",
+      "raw_rule": "kdf"
     },
     {
-      "file": "python/d20_pycryptodome_aes/main.py",
-      "line": 4,
-      "family": "AES",
-      "raw_rule": "symmetric"
+      "file": "python/d05_md5/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "hash"
     },
     {
-      "file": "python/d35_liboqs_ml_dsa/main.py",
-      "line": 3,
-      "family": "ML-DSA-65",
-      "raw_rule": "signature"
+      "file": "python/d24_pycryptodome_pkcs1_15/main.py",
+      "line": 6,
+      "family": "SHA-256",
+      "raw_rule": "hash"
     }
   ]
 }

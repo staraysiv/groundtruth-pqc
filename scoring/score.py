@@ -38,7 +38,7 @@ FAMILY_PATTERNS = [
     ("MD5", r"md5"),
     ("MD4", r"md4"),
     ("MD2", r"md2"),
-    ("SHA1", r"sha-?1\b|^sha1$"),
+    ("SHA1", r"sha-?1(?!\d)|^sha1$"),  # "SHA1Digest" too, but not "SHA-128"
     ("SHA3", r"sha3|sha-3(?!\d)|keccak|shake"),
     ("SHA2", r"sha-?(224|256|384|512)|sha-?2\b"),
     ("AES", r"aes"),

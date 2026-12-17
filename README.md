@@ -7,7 +7,7 @@
 **The answer key for post-quantum cryptography scanners.**<br>
 An open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM.
 
-![status](https://img.shields.io/badge/status-v0.14%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%20C%20%C2%B7%209%20scanners-orange)
+![status](https://img.shields.io/badge/status-v0.15%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%20C%20%C2%B7%2012%20scanners-orange)
 ![scope](https://img.shields.io/badge/scope-source%20code%20crypto%20discovery-0a8c99)
 ![output](https://img.shields.io/badge/scores-CycloneDX%20CBOM-2ea44f)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
@@ -78,12 +78,15 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
 | Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM | JCA | Bouncy Castle | Spring + JWT |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | CBOMkit | action v2.4.0 | 100% | 55% | 71% | 60% | 86% | 40% | 0% | 0 | ✅ | 25/36 | 14/17 | 0/18 |
+| Torvon | 0.1.2 | 100% | 51% | 67% | 62% | 71% | 20% | 0% | 0 | ✅ | 19/36 | 16/17 | 1/18 |
 | CodeQL + Java crypto inventory slices | 2.27.7 | 92% | 34% | 49% | 22% | 43% | 53% | 75% | 0 | — | 23/36 | 1/17 | 0/18 |
 | CryptoScan (CSNP) | 1.5.0 | 78% | 35% | 49% | 31% | 43% | 47% | 25% | 2 | ✅ | 20/36 | 5/17 | 0/18 |
 | Open Quantum Secure (oqs-scanner) | v2.2.1 · ast-grep 0.51.4 | 100% | 31% | 47% | 44% | 0% | 7% | 25% | 0 | ✅ | 16/36 | 1/17 | 5/18 |
+| pqc-cbom-scan | 0.3.0 · `29c5aa6` | 73% | 27% | 39% | 24% | 29% | 40% | 0% | 7 | ✅ | 17/36 | 0/17 | 2/18 |
 | cipherscope | 0.3.0 | 94% | 24% | 38% | 27% | 29% | 13% | 25% | 0 | — | 16/36 | 1/17 | 0/18 |
 | regex baseline | this repo | 73% | 23% | 34% | 18% | 29% | 33% | 25% | 6 | — | 15/36 | 1/17 | 0/18 |
 | cryptosweep | 0.2.0 · `57e542a` | 100% | 14% | 25% | 20% | 14% | 0% | 0% | 0 | ✅ | 10/36 | 0/17 | 0/18 |
+| qcbom-scanner | 0.1.1 | 100% | 7% | 13% | 11% | 0% | 0% | 0% | 0 | ❌ 11 errors | 4/36 | 1/17 | 0/18 |
 | Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 100% | 7% | 13% | 9% | 14% | 0% | 0% | 0 | — | 5/36 | 0/17 | 0/18 |
 | PQSwitch | 1.0.10 | 100% | 3% | 5% | 4% | 0% | 0% | 0% | 0 | — | 2/36 | 0/17 | 0/18 |
 
@@ -99,12 +102,15 @@ The last three columns split recall by library. Spring + JWT covers Spring Secur
 | CryptoScan (CSNP) | 1.5.0 | 86% | 57% | 69% | 55% | 83% | 50% | 50% | 0 | ✅ |
 | cipherscope | 0.3.0 | 100% | 45% | 62% | 50% | 17% | 67% | 0% | 0 | — |
 | Open Quantum Secure (oqs-scanner) | v2.2.1 · ast-grep 0.51.4 | 100% | 34% | 51% | 45% | 0% | 17% | 0% | 0 | ✅ |
+| pqc-cbom-scan | 0.3.0 · `29c5aa6` | 82% | 32% | 46% | 25% | 67% | 50% | 25% | 4 | ✅ |
 | regex baseline | this repo | 70% | 34% | 46% | 25% | 67% | 67% | 25% | 4 | — |
 | cryptosweep | 0.2.0 · `57e542a` | 100% | 27% | 42% | 35% | 0% | 17% | 0% | 0 | ✅ |
 | PQSwitch | 1.0.10 | 100% | 18% | 30% | 10% | 67% | 33% | 0% | 0 | — |
 | Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 86% | 11% | 19% | 12% | 17% | 0% | 0% | 0 | — |
+| qcbom-scanner | 0.1.1 | 100% | 7% | 13% | 8% | 0% | 17% | 0% | 0 | ❌ 16 errors |
 | CBOMkit | action v2.4.0 | no Go support | | | | | | | | |
 | CodeQL | 2.27.7 | no Go crypto query | | | | | | | | |
+| Torvon | 0.1.2 | no Go support | | | | | | | | |
 
 On the 16 `golang.org/x/crypto` cases (ChaCha20-Poly1305, Argon2id, bcrypt, scrypt, NaCl box and sign, Curve25519, Blowfish, MD4, SSH key exchange, ciphers and fingerprints) CryptoScan found 9 of 21 assets and cipherscope 6; no tool saw SSH's hybrid `mlkem768x25519-sha256` key exchange.
 
@@ -122,18 +128,21 @@ In Go the package is the algorithm (`crypto/md5`, `crypto/rsa`), so a finding on
 | CryptoScan (CSNP) | 1.5.0 | 91% | 22% | 35% | 19% | 25% | 18% | 75% | 2 | ✅ |
 | CodeQL + C/C++ crypto inventory query | 2.27.7 | 93% | 15% | 26% | 17% | 12% | 9% | 0% | 0 | — |
 | regex baseline | this repo | 65% | 16% | 26% | 16% | 0% | 18% | 50% | 4 | — |
+| pqc-cbom-scan | 0.3.0 · `29c5aa6` | 71% | 13% | 22% | 10% | 25% | 9% | 50% | 5 | ✅ |
 | PQSwitch | 1.0.10 | 100% | 3% | 6% | 3% | 0% | 9% | 0% | 0 | — |
 | CBOMkit | action v2.4.0 | no C support | | | | | | | | |
 | cryptosweep | 0.2.0 · `57e542a` | no C support | | | | | | | | |
 | Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | no C crypto rules | | | | | | | | |
+| qcbom-scanner | 0.1.1 | no C support | | | | | | | | |
+| Torvon | 0.1.2 | no C support | | | | | | | | |
 
-| Library | assets | cipherscope | Open Quantum Secure | CryptoScan (CSNP) | CodeQL | regex baseline | PQSwitch |
-|---|---|---|---|---|---|---|---|
-| OpenSSL 3.5 | 36 | 16 | 17 | 12 | 14 | 13 | 3 |
-| libsodium | 11 | 7 | 0 | 0 | 0 | 0 | 0 |
-| wolfSSL (including ML-KEM and the X25519MLKEM768 group) | 19 | 3 | 0 | 6 | 0 | 2 | 0 |
-| mbedTLS 4 (PSA Crypto API) | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
-| liboqs (ML-KEM, ML-DSA, SLH-DSA, Falcon) | 7 | 3 | 3 | 2 | 0 | 0 | 0 |
+| Library | assets | cipherscope | Open Quantum Secure | CryptoScan (CSNP) | CodeQL | regex baseline | pqc-cbom-scan | PQSwitch |
+|---|---|---|---|---|---|---|---|---|
+| OpenSSL 3.5 | 36 | 16 | 17 | 12 | 14 | 13 | 9 | 3 |
+| libsodium | 11 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wolfSSL (including ML-KEM and the X25519MLKEM768 group) | 19 | 3 | 0 | 6 | 0 | 2 | 1 | 0 |
+| mbedTLS 4 (PSA Crypto API) | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| liboqs (ML-KEM, ML-DSA, SLH-DSA, Falcon) | 7 | 3 | 3 | 2 | 0 | 0 | 2 | 0 |
 
 CodeQL runs its experimental `cpp/quantum-readiness/cbom/all-cryptographic-algorithms` query; its one false positive is 3DES reported as DES. CBOMkit, cryptosweep and the Semgrep rules don't read C crypto. An `#include` of a single-algorithm header (`openssl/md5.h`) counts as well as the call. v0.14 added 23 mbedTLS and liboqs cases; every score on the earlier 64 stayed the same.
 
@@ -145,6 +154,7 @@ CodeQL runs its experimental `cpp/quantum-readiness/cbom/all-cryptographic-algor
 | Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
 | CryptoScan (CSNP) | 1.5.0 | 90% | 61% | 73% | 62% | 50% | 78% | 40% | 3 | ✅ |
+| pqc-cbom-scan | 0.3.0 · `29c5aa6` | 85% | 56% | 67% | 44% | 50% | 89% | 100% | 6 | ✅ |
 | cipherscope | 0.3.0 | 100% | 43% | 60% | 62% | 0% | 22% | 0% | 0 | — |
 | Open Quantum Secure (oqs-scanner) | v2.2.1 · ast-grep 0.51.4 | 100% | 36% | 53% | 54% | 0% | 11% | 0% | 0 | ✅ |
 | regex baseline | this repo | 77% | 38% | 51% | 31% | 38% | 67% | 40% | 7 | — |
@@ -153,18 +163,20 @@ CodeQL runs its experimental `cpp/quantum-readiness/cbom/all-cryptographic-algor
 | Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 83% | 16% | 27% | 18% | 25% | 11% | 0% | 0 | — |
 | CBOMkit | action v2.4.0 | 100% | 11% | 21% | 15% | 12% | 0% | 0% | 0 | ✅ |
 | PQSwitch | 1.0.10 | 83% | 8% | 15% | 5% | 25% | 11% | 0% | 0 | — |
+| qcbom-scanner | 0.1.1 | 67% | 7% | 12% | 10% | 0% | 0% | 0% | 0 | ❌ 17 errors |
+| Torvon | 0.1.2 | no Python support | | | | | | | | |
 
 Recall by library:
 
-| Library | assets | CryptoScan (CSNP) | cipherscope | Open Quantum Secure | regex baseline | CodeQL | cryptosweep | Semgrep CE | CBOMkit | PQSwitch |
-|---|---|---|---|---|---|---|---|---|---|---|
-| pyca/cryptography | 14 | 10 | 11 | 7 | 6 | 6 | 6 | 2 | 7 | 0 |
-| hashlib, hmac, ssl | 22 | 17 | 7 | 5 | 14 | 16 | 3 | 5 | 0 | 3 |
-| PyCryptodome | 10 | 5 | 5 | 5 | 3 | 0 | 5 | 3 | 0 | 2 |
-| PyNaCl | 4 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| JWT (PyJWT, python-jose) | 7 | 0 | 0 | 3 | 0 | 0 | 3 | 0 | 0 | 0 |
-| liboqs (ML-KEM, ML-DSA) | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| bcrypt, argon2-cffi | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Library | assets | CryptoScan (CSNP) | pqc-cbom-scan | cipherscope | Open Quantum Secure | regex baseline | CodeQL | cryptosweep | Semgrep CE | CBOMkit | PQSwitch | qcbom-scanner |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pyca/cryptography | 14 | 10 | 5 | 11 | 7 | 6 | 6 | 6 | 2 | 7 | 0 | 2 |
+| hashlib, hmac, ssl | 22 | 17 | 17 | 7 | 5 | 14 | 16 | 3 | 5 | 0 | 3 | 0 |
+| PyCryptodome | 10 | 5 | 5 | 5 | 5 | 3 | 0 | 5 | 3 | 0 | 2 | 1 |
+| PyNaCl | 4 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| JWT (PyJWT, python-jose) | 7 | 0 | 5 | 0 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 1 |
+| liboqs (ML-KEM, ML-DSA) | 2 | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| bcrypt, argon2-cffi | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 v0.11 grew Python from 26 cases to 67, and every score on the original 26 stayed the same. CodeQL locates pyca/cryptography algorithms at the `import` line rather than the call; in Python an import needn't be used, so those count as misplaced.
 
@@ -175,35 +187,35 @@ v0.11 grew Python from 26 cases to 67, and every score on the original 26 stayed
 
 [CryptoAPI-Bench](https://github.com/CryptoAPI-Bench/CryptoAPI-Bench) (SecDev 2019) is a Java crypto-misuse benchmark. Its answer key names the weak algorithm in each case, which is an inventory question, so its 67 algorithm-choice cases (broken ciphers and hashes, ECB, weak RSA, weak MACs) make an independent check on our results. Scoring is per case and recall only: a case counts as found if the scanner reports the labelled algorithm anywhere in it.
 
-| CryptoAPI-Bench section | cases | CodeQL | CBOMkit | CryptoScan | regex baseline | Open Quantum Secure | cipherscope | cryptosweep | PQSwitch | Semgrep |
-|---|---|---|---|---|---|---|---|---|---|---|
-| basic | 13 | 9 | 12 | 8 | 5 | 13 | 9 | 7 | 1 | 8 |
-| interprocedural (2 methods) | 11 | 9 | 10 | 6 | 5 | 2 | 2 | 1 | 2 | 0 |
-| interprocedural (3+ methods) | 11 | 9 | 7 | 6 | 5 | 2 | 2 | 1 | 2 | 0 |
-| field sensitive | 10 | 8 | 1 | 5 | 4 | 1 | 1 | 0 | 2 | 0 |
-| interprocedural + field sensitive | 11 | 7 | 2 | 6 | 5 | 2 | 2 | 1 | 1 | 0 |
-| multiple classes | 11 | 9 | 10 | 6 | 5 | 2 | 2 | 1 | 2 | 0 |
-| **all** | **67** | **51 (76%)** | **42 (63%)** | **37 (55%)** | **29 (43%)** | **22 (33%)** | **18 (27%)** | **11 (16%)** | **10 (15%)** | **8 (12%)** |
+| CryptoAPI-Bench section | cases | CodeQL | CBOMkit | Torvon | CryptoScan | regex baseline | pqc-cbom-scan | Open Quantum Secure | cipherscope | cryptosweep | PQSwitch | Semgrep | qcbom-scanner |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| basic | 13 | 9 | 12 | 13 | 8 | 5 | 5 | 13 | 9 | 7 | 1 | 8 | 1 |
+| interprocedural (2 methods) | 11 | 9 | 10 | 11 | 6 | 5 | 5 | 2 | 2 | 1 | 2 | 0 | 1 |
+| interprocedural (3+ methods) | 11 | 9 | 7 | 11 | 6 | 5 | 5 | 2 | 2 | 1 | 2 | 0 | 1 |
+| field sensitive | 10 | 8 | 1 | 1 | 5 | 4 | 4 | 1 | 1 | 0 | 2 | 0 | 0 |
+| interprocedural + field sensitive | 11 | 7 | 2 | 2 | 6 | 5 | 5 | 2 | 2 | 1 | 1 | 0 | 1 |
+| multiple classes | 11 | 9 | 10 | 2 | 6 | 5 | 5 | 2 | 2 | 1 | 2 | 0 | 1 |
+| **all** | **67** | **51 (76%)** | **42 (63%)** | **40 (60%)** | **37 (55%)** | **29 (43%)** | **29 (43%)** | **22 (33%)** | **18 (27%)** | **11 (16%)** | **10 (15%)** | **8 (12%)** | **5 (7%)** |
 
-CodeQL leads here but trails CBOMkit on ours, because CryptoAPI-Bench uses only the JCA and our answer key adds Bouncy Castle, Spring and JWT. Open Quantum Secure found all 13 basic cases but only 9 of the other 54, and cipherscope 9 of 13 and 9 of 54: both report an algorithm where a call names it, and lose it once it travels through a method, a field or another class. CryptoScan holds up better (29 of 54). Regenerate with `.venv/bin/python -m crosscheck.cryptoapi_bench`; full tables are in [`results/crosscheck/`](results/crosscheck/).
+CodeQL leads here but trails CBOMkit on ours, because CryptoAPI-Bench uses only the JCA and our answer key adds Bouncy Castle, Spring and JWT. Torvon follows algorithms through method calls perfectly (35 of 35 basic and interprocedural cases) but loses them in a field (3 of 21) or another class (2 of 11). Open Quantum Secure found all 13 basic cases but only 9 of the other 54, and cipherscope 9 of 13 and 9 of 54: both report an algorithm where a call names it, and lose it once it travels through a method, a field or another class. CryptoScan holds up better (29 of 54). Regenerate with `.venv/bin/python -m crosscheck.cryptoapi_bench`; full tables are in [`results/crosscheck/`](results/crosscheck/).
 
 </details>
 
 Category columns are recall. Regenerate with `python3 -m harness.run --lang java` (or `go`, `c`, `python`); per-case results and run manifests are in [`results/`](results/).
 
 **What it shows so far:**
-- **Real scanners are precise, with one exception.** Eight of the nine raised no false alarm on the negative cases in any language. CryptoScan, like the naive regex, flags algorithm names inside log strings (2–3 per language); the regex also flags comments and docs, 4–7 times per language.
-- **The language decides who wins.** CryptoScan leads Python (F1 73%) and Go (69%), CBOMkit leads Java (71%) and cipherscope leads C (48%). CBOMkit comes last but one on Python (21%): its analysis is built for Java's JCA, and on Python it covers only pyca/cryptography (7 of 14 assets). PQSwitch, last updated in 2025, scores lowest everywhere (5–30%); its default confidence filter drops most of what its rules match.
-- **Post-quantum code is visible to the newer tools, not the older ones.** Across the four languages there are 25 post-quantum assets (ML-KEM, ML-DSA, SLH-DSA, Falcon). CryptoScan found 14, including Bouncy Castle's, which CBOMkit misses although it claims full coverage of Bouncy Castle's lightweight API; Open Quantum Secure found 11, cipherscope 5 (liboqs in Python and C) and CBOMkit 2 (Java's JCA). CodeQL, cryptosweep, Semgrep and PQSwitch found none. No tool found SLH-DSA (liboqs's direct `OQS_SIG_slh_dsa_*` call), and only Open Quantum Secure and cipherscope found Falcon. Hybrid key exchanges stay dark: only Open Quantum Secure reported one (OpenSSL's X25519MLKEM768 TLS group), and no tool found Go's hybrid HPKE, SSH's `mlkem768x25519-sha256` or wolfSSL's hybrid group.
+- **Real scanners are precise, with two exceptions.** Ten of the twelve raised no false alarm on the negative cases in any language. CryptoScan, like the naive regex, flags algorithm names inside log strings (2–3 per language). pqc-cbom-scan matches each line against patterns, so like the regex it also flags comments and docs, 4–7 times per language.
+- **The language decides who wins.** CryptoScan leads Python (F1 73%) and Go (69%), CBOMkit leads Java (71%) and cipherscope leads C (48%). Two of the v0.15 newcomers come second: Torvon on Java (67%), and pqc-cbom-scan, a 10 KB file of patterns, on Python (67%). CBOMkit comes last but one on Python (21%): its analysis is built for Java's JCA, and on Python it covers only pyca/cryptography (7 of 14 assets). PQSwitch, last updated in 2025, scores lowest everywhere (5–30%); its default confidence filter drops most of what its rules match. qcbom-scanner inventories only public-key algorithms (RSA, ECDSA and the like), by design, so its recall stays at 7%; its CBOM declares CycloneDX 1.7, which we don't check, but it would fail 1.7 too (primitives such as `key_generation`, a serial number that isn't a UUID, an extra top-level field).
+- **Post-quantum code is visible to the newer tools, not the older ones.** Across the four languages there are 25 post-quantum assets (ML-KEM, ML-DSA, SLH-DSA, Falcon). CryptoScan found 14, including Bouncy Castle's, which CBOMkit misses although it claims full coverage of Bouncy Castle's lightweight API; pqc-cbom-scan 12 (it matches the names in text), Open Quantum Secure 11, cipherscope 5 (liboqs in Python and C), Torvon 4 (every Java one) and CBOMkit 2 (Java's JCA). CodeQL, cryptosweep, Semgrep, PQSwitch and qcbom-scanner found none. No tool found SLH-DSA (liboqs's direct `OQS_SIG_slh_dsa_*` call), and only Open Quantum Secure and cipherscope found Falcon. Hybrid key exchanges stay dark: only Open Quantum Secure reported one (OpenSSL's X25519MLKEM768 TLS group), and no tool found Go's hybrid HPKE, SSH's `mlkem768x25519-sha256` or wolfSSL's hybrid group.
 - **Beyond each language's main library, coverage is patchy.** In C, cipherscope found 7 of 11 libsodium assets and CryptoScan 6 of 19 wolfSSL assets; everyone else found almost nothing in either, CodeQL included (it models OpenSSL only). mbedTLS 4 is invisible: no tool, not even the regex, found any of its 20 assets, because the PSA Crypto API spells algorithms as `PSA_ALG_SHA_256` or `PSA_KEY_TYPE_AES` and X25519 as `PSA_ECC_FAMILY_MONTGOMERY` at 255 bits. In Go, CryptoScan found 9 of 21 `golang.org/x/crypto` assets.
 - **Python's popular libraries beyond pyca and hashlib are thinly covered.** Only CryptoScan found bcrypt and argon2-cffi (2 of 2); three tools found liboqs (2 of 2); PyNaCl peaked at 1 of 4, PyCryptodome at 5 of 10 and the JWT libraries at 3 of 7 (Open Quantum Secure and cryptosweep).
-- **Library coverage is the hidden variable.** On Bouncy Castle, CBOMkit found 14 of 17 assets, and every other tool found at most one. CodeQL matches CBOMkit on the JCA (23 vs 25 of 36) but sees almost nothing beyond it. A team on Bouncy Castle that picks a JCA-only scanner gets a near-empty inventory with no warning.
+- **Library coverage is the hidden variable.** On Bouncy Castle, Torvon found 16 of 17 assets and CBOMkit 14; every other tool found at most five. CodeQL matches CBOMkit on the JCA (23 vs 25 of 36) but sees almost nothing beyond it. A team on Bouncy Castle that picks a JCA-only scanner gets a near-empty inventory with no warning.
 - **Crypto behind a framework is nearly invisible.** Spring Security password hashing and JWT signing select real algorithms (bcrypt, PBKDF2, HS256, RS256, ES256, AES-GCM) in one readable line. Open Quantum Secure is the only tool that found any: 5 of the 18, all JWT signing algorithms in jjwt and Nimbus. Nobody found Spring Security's. The libraries call JCA inside their own jars, where source scanners don't look, so the algorithm a team actually ships rarely reaches the inventory.
 - **Misuse rules are not an inventory.** Semgrep's JWT rules fired twice on these cases: once correctly (a token decoded without verification) and once wrongly, calling an AES-GCM encrypted token "unsigned". Neither names an algorithm, so neither counts.
 - **An independent corpus agrees, and finds a gap in ours.** On CryptoAPI-Bench the first four tools we scored rank exactly as on our Java answer key. But CBOMkit, which follows algorithms through method calls and across classes (39 of 46), loses them once they pass through a class field (3 of 21). Our answer key had no field-flow case, so v0.6 adds seven. They confirm it: CBOMkit finds an algorithm held in a static field or a field set where it's declared (3 of 8 assets), and loses it when the value arrives through a constructor, a setter, a builder, a record or a field in another class. CBOMkit also never reported MD4, even when called directly. CodeQL is the opposite: it follows fields (15 of 21 field-flow cases on CryptoAPI-Bench, 7 of 8 assets on ours) but finds fewer basic calls.
 - **In Go, plain text search goes surprisingly far.** Go names the package after the algorithm, so the regex baseline caught every import alias and 4 of 5 wrappers, where cryptosweep caught 0 and 1. cryptosweep's Go rules cover asymmetric keys and weak hashes and ciphers, but not AES, SHA-256, HMAC, SHA-3 or the KDFs.
 - **C is covered by the newer tools.** CBOMkit, cryptosweep and the Semgrep rules don't scan C crypto at all, and CodeQL's C/C++ inventory query finds algorithm constructors such as `EVP_sha256()` but none of the algorithms OpenSSL 3 selects by name (`EVP_PKEY_Q_keygen(..., "ML-KEM-768")`, `EVP_CIPHER_fetch`). cipherscope (F1 48%), CryptoScan and Open Quantum Secure all beat it; Open Quantum Secure found the most OpenSSL assets (17 of 36).
-- **Runtime config is mostly missed.** An algorithm in an environment-variable default, a JWT setting, a config file or a numeric HPKE id in JSON went unseen by most tools. CryptoScan found the environment-variable defaults in all four languages (8 of 17 config assets), CodeQL resolved the Java environment default and the `.properties` value (3 of 4 Java config assets), and Open Quantum Secure read the `.properties` value. Config cases count the configured value, the line that reads it, or the crypto call it reaches.
+- **Runtime config is mostly missed.** An algorithm in an environment-variable default, a JWT setting, a config file or a numeric HPKE id in JSON went unseen by most tools. CryptoScan found the environment-variable defaults in all four languages (8 of 17 config assets), and pqc-cbom-scan matched as many (8 of 17), because a name in a config string looks like any other line to it; CodeQL resolved the Java environment default and the `.properties` value (3 of 4 Java config assets), and Open Quantum Secure read the `.properties` value. Config cases count the configured value, the line that reads it, or the crypto call it reaches.
 
 The corpus is small, so treat these as early signals, not verdicts.
 
@@ -279,8 +291,8 @@ git clone https://github.com/maximilliangrand/cryptosweep vendor/cryptosweep
 docker build -f harness/docker/cryptosweep.Dockerfile -t groundtruth/cryptosweep:$(git -C vendor/cryptosweep rev-parse --short HEAD) .
 docker pull ghcr.io/cbomkit/cbomkit-action:v2.4.0
 # CodeQL for C: see the setup note in harness/adapters/codeql.py (879 MB bundle, checksum-verified)
-# Open Quantum Secure, cipherscope, CryptoScan, PQSwitch: macOS arm64 release binaries into vendor/,
-#   one gh command each in the docstring of harness/adapters/{oqs,cipherscope,cryptoscan,pqswitch}.py
+# Open Quantum Secure, cipherscope, CryptoScan, PQSwitch, qcbom-scanner, pqc-cbom-scan, Torvon: release files into vendor/,
+#   one gh command each in the docstring of harness/adapters/{oqs,cipherscope,cryptoscan,pqswitch,qcbom,pqccbomscan,torvon}.py
 brew install libsodium wolfssl mbedtls liboqs   # headers for the C self-check and the CodeQL build
 sh harness/fetch_java_deps.sh   # 6 pinned jars from Maven Central, SHA-1 checked; Java cases compile against them
 git clone https://github.com/CryptoAPI-Bench/CryptoAPI-Bench vendor/cryptoapi-bench && git -C vendor/cryptoapi-bench checkout -q e6b6b50  # cross-check only
@@ -294,11 +306,11 @@ git clone https://github.com/CryptoAPI-Bench/CryptoAPI-Bench vendor/cryptoapi-be
 
 </details>
 
-CBOMkit and cryptosweep run in Docker with `--network none`, at pinned versions. Semgrep runs from the project venv with metrics off and its rules pinned to a commit. CodeQL, Open Quantum Secure, cipherscope, CryptoScan and PQSwitch run on the host from checksum-verified release binaries; none is given a network target, and Open Quantum Secure runs with `--offline` and only its own engines. For Java, CBOMkit asks for compiled code, so its adapter compiles a temporary copy with the JDK inside the CBOMkit image. Scanners that aren't installed are skipped.
+CBOMkit, cryptosweep and Torvon run in Docker with `--network none`, at pinned versions. Semgrep runs from the project venv with metrics off and its rules pinned to a commit. CodeQL, Open Quantum Secure, cipherscope, CryptoScan, PQSwitch, qcbom-scanner and pqc-cbom-scan run on the host from checksum-verified release files; none is given a network target, and Open Quantum Secure runs with `--offline` and only its own engines. For Java, CBOMkit asks for compiled code, so its adapter compiles a temporary copy with the JDK inside the CBOMkit image. Scanners that aren't installed are skipped.
 
 ## Status & roadmap
 
-groundtruth-pqc is at **v0.14**: Python, Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries), Go (standard library, `golang.org/x/crypto`) and C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS, liboqs) answer keys, a CryptoAPI-Bench cross-check, scorer and harness work end to end, with nine scanners scored on the languages they support and CBOMs checked against the CycloneDX 1.6 schema.
+groundtruth-pqc is at **v0.15**: Python, Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries), Go (standard library, `golang.org/x/crypto`) and C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS, liboqs) answer keys, a CryptoAPI-Bench cross-check, scorer and harness work end to end, with twelve scanners scored on the languages they support and CBOMs checked against the CycloneDX 1.6 schema.
 
 - [x] **Problem framing:** gap confirmed against the 2026 literature.
 - [x] **Architecture:** answer key → harness → scoring → leaderboard.
@@ -323,7 +335,8 @@ groundtruth-pqc is at **v0.14**: Python, Java (JCA, Bouncy Castle, Spring Securi
 - [x] **More C libraries:** mbedTLS 4 (PSA Crypto API) and liboqs, including ML-KEM, ML-DSA, SLH-DSA and Falcon.
 - [ ] **BoringSSL:** not in Homebrew; needs a source build.
 - [x] **More scanners:** Open Quantum Secure, cipherscope, CryptoScan and PQSwitch, on all four languages.
-- [ ] **Even more scanners:** qScan, qcbom-scanner, PQBlocks cbom-scanner, pqc-cbom-scan, via community adapters.
+- [x] **Even more scanners:** Torvon (Java), pqc-cbom-scan and qcbom-scanner.
+- [ ] **PQBlocks cbom-scanner:** its release wheel doesn't match the release's own SHA256SUMS, so it waits for a verifiable build.
 
 Out of scope: TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) already covers.
 
@@ -360,6 +373,9 @@ Scanners are downloaded by you and run as-is; none of their code is committed he
 | cipherscope v0.3.0 | MIT | same |
 | CryptoScan v1.5.0 (CSNP) | Apache-2.0 | same |
 | PQSwitch v1.0.10 | MIT | same, plus its rules file from the v1.0.10 tag |
+| qcbom-scanner v0.1.1 | MIT | same |
+| pqc-cbom-scan v0.3.0 (`29c5aa6`) | MIT | its four source files at the tag, each checked against its git blob hash; same |
+| Torvon v0.1.2 | Apache-2.0 | Linux release binary, checksum-verified, run in a local Docker image built from it alone; same |
 | CycloneDX 1.6 JSON schemas (`scoring/schemas/`) | Apache-2.0 | vendored for offline validation |
 
 ## Credits

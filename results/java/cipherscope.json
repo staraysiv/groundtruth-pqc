@@ -802,28 +802,28 @@
       "raw_rule": "signature"
     },
     {
-      "file": "java/a07_instance_field_literal/Main.java",
-      "line": 9,
-      "family": "MD5",
-      "raw_rule": "hash"
-    },
-    {
       "file": "java/c01_env_default/Main.java",
       "line": 9,
       "family": "SHA-1",
       "raw_rule": "hash"
     },
     {
-      "file": "java/d02_ec_keygen/Main.java",
-      "line": 8,
-      "family": "ECDSA",
-      "raw_rule": "signature"
+      "file": "java/a07_instance_field_literal/Main.java",
+      "line": 9,
+      "family": "MD5",
+      "raw_rule": "hash"
     },
     {
-      "file": "java/d02_ec_keygen/Main.java",
+      "file": "java/a01_constant/Main.java",
       "line": 9,
-      "family": "ECDSA-P256",
-      "raw_rule": "signature"
+      "family": "SHA-1",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "java/d11_triple_des/Main.java",
+      "line": 9,
+      "family": "3DES",
+      "raw_rule": "symmetric"
     },
     {
       "file": "java/d01_rsa_keygen/Main.java",
@@ -832,10 +832,22 @@
       "raw_rule": "signature"
     },
     {
-      "file": "java/d11_triple_des/Main.java",
+      "file": "java/d09_sha256/Main.java",
+      "line": 7,
+      "family": "SHA-256",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "java/d02_ec_keygen/Main.java",
       "line": 9,
-      "family": "3DES",
-      "raw_rule": "symmetric"
+      "family": "ECDSA-P256",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "java/d02_ec_keygen/Main.java",
+      "line": 8,
+      "family": "ECDSA",
+      "raw_rule": "signature"
     },
     {
       "file": "java/d14_rsa_signature/Main.java",
@@ -851,15 +863,15 @@
     },
     {
       "file": "java/d15_bc_provider_aes/Main.java",
-      "line": 10,
-      "family": "RSA",
-      "raw_rule": "signature"
-    },
-    {
-      "file": "java/d15_bc_provider_aes/Main.java",
       "line": 12,
       "family": "AES-GCM",
       "raw_rule": "symmetric"
+    },
+    {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 10,
+      "family": "RSA",
+      "raw_rule": "signature"
     },
     {
       "file": "java/d15_bc_provider_aes/Main.java",
@@ -874,14 +886,8 @@
       "raw_rule": "hash"
     },
     {
-      "file": "java/d09_sha256/Main.java",
-      "line": 7,
-      "family": "SHA-256",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "java/a01_constant/Main.java",
-      "line": 9,
+      "file": "java/w09_static_field_init/Main.java",
+      "line": 10,
       "family": "SHA-1",
       "raw_rule": "hash"
     },
@@ -892,10 +898,10 @@
       "raw_rule": "symmetric"
     },
     {
-      "file": "java/d10_hmac/Main.java",
-      "line": 8,
-      "family": "HMAC-SHA256",
-      "raw_rule": "mac"
+      "file": "java/d06_sha1/Main.java",
+      "line": 7,
+      "family": "SHA-1",
+      "raw_rule": "hash"
     },
     {
       "file": "java/d07_aes_gcm/Main.java",
@@ -910,16 +916,10 @@
       "raw_rule": "symmetric"
     },
     {
-      "file": "java/d06_sha1/Main.java",
-      "line": 7,
-      "family": "SHA-1",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "java/w09_static_field_init/Main.java",
-      "line": 10,
-      "family": "SHA-1",
-      "raw_rule": "hash"
+      "file": "java/d10_hmac/Main.java",
+      "line": 8,
+      "family": "HMAC-SHA256",
+      "raw_rule": "mac"
     }
   ]
 }

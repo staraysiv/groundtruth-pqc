@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T20:34:18Z",
+  "timestamp": "2026-12-17T22:32:48Z",
   "corpus_sha256": "0425f4ff15419a0d5d2199a4539b3745e1d03ef8a112956c18b43b3a6ad057ce",
   "language": "c",
   "cases": 87,
@@ -14,6 +14,9 @@
     "oqs-scanner": "v2.2.1 \u00b7 ast-grep 0.51.4",
     "cipherscope": "0.3.0",
     "cryptoscan": "1.5.0",
-    "pqswitch": "1.0.10"
+    "pqswitch": "1.0.10",
+    "qcbom-scanner": "no c support",
+    "pqc-cbom-scan": "0.3.0 \u00b7 `29c5aa6`",
+    "torvon": "no c support"
   }
 }

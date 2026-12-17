@@ -40,7 +40,7 @@ def test_normalize():
               "RS256": "RSA", "RSA-2048": "RSA", "Ed25519": "EdDSA", "X25519": "X25519", "TripleDES": "3DES",
               "DESede": "3DES", "md5": "MD5", "AES-GCM": "AES", "HMAC-SHA256": "HMAC", "ML-KEM-768": "ML-KEM", "ML-DSA-65": "ML-DSA", "DSA-2048": "DSA",
               "PBKDF2WithHmacSHA256": "PBKDF2", "bcrypt": "BCRYPT", "SCRYPT": "SCRYPT", "Argon2id": "ARGON2", "HS256": "HMAC",
-              "Blowfish": "BLOWFISH", "RC2": "RC2", "IDEA": "IDEA", "MD4": "MD4", "MD2": "MD2", "HmacMD5": "HMAC", "HKDF-SHA256": "HKDF", "DES3": "3DES", "ECC": "EC", "SHA-3": "SHA3", "SHA-384": "SHA2", "SHA3-384": "SHA3", "SLH-DSA-SHA2-128s": "SLH-DSA", "SLH_DSA_PURE_SHA2_128S": "SLH-DSA", "SPHINCS+-SHA2-128s-simple": "SLH-DSA", "Falcon-512": "FN-DSA", "FN-DSA-512": "FN-DSA",
+              "Blowfish": "BLOWFISH", "RC2": "RC2", "IDEA": "IDEA", "MD4": "MD4", "MD2": "MD2", "HmacMD5": "HMAC", "HKDF-SHA256": "HKDF", "DES3": "3DES", "ECC": "EC", "SHA-3": "SHA3", "SHA-384": "SHA2", "SHA3-384": "SHA3", "SLH-DSA-SHA2-128s": "SLH-DSA", "SLH_DSA_PURE_SHA2_128S": "SLH-DSA", "SPHINCS+-SHA2-128s-simple": "SLH-DSA", "Falcon-512": "FN-DSA", "FN-DSA-512": "FN-DSA", "SHA1Digest": "SHA1", "SHA256Digest": "SHA2",
               "ECB": None, "": None}
     for raw, fam in expect.items():
         assert normalize_family(raw) == fam, (raw, normalize_family(raw), fam)

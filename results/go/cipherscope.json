@@ -574,27 +574,51 @@
   },
   "findings": [
     {
+      "file": "go/a04_func_value/main.go",
+      "line": 9,
+      "family": "MD5",
+      "raw_rule": "hash"
+    },
+    {
       "file": "go/d08_sha256/main.go",
       "line": 10,
       "family": "SHA-256",
       "raw_rule": "hash"
     },
     {
-      "file": "go/d07_aes_gcm/main.go",
-      "line": 14,
-      "family": "AES",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "go/d07_aes_gcm/main.go",
-      "line": 18,
-      "family": "AES-GCM",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "go/d06_sha1/main.go",
+      "file": "go/d21_ecdh_p256/main.go",
       "line": 10,
-      "family": "SHA-1",
+      "family": "ECDH-P256",
+      "raw_rule": "keyexchange"
+    },
+    {
+      "file": "go/d04_x25519/main.go",
+      "line": 10,
+      "family": "X25519",
+      "raw_rule": "keyexchange"
+    },
+    {
+      "file": "go/d02_ecdsa_p256/main.go",
+      "line": 11,
+      "family": "ECDSA",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "go/d22_x_chacha20poly1305/main.go",
+      "line": 12,
+      "family": "XChaCha20-Poly1305",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "go/d19_rsa_oaep/main.go",
+      "line": 10,
+      "family": "RSA",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "go/d19_rsa_oaep/main.go",
+      "line": 10,
+      "family": "SHA-256",
       "raw_rule": "hash"
     },
     {
@@ -610,68 +634,20 @@
       "raw_rule": "mac"
     },
     {
-      "file": "go/d05_md5/main.go",
-      "line": 10,
-      "family": "MD5",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "go/d25_x_scrypt/main.go",
-      "line": 12,
-      "family": "scrypt",
-      "raw_rule": "kdf"
-    },
-    {
-      "file": "go/a04_func_value/main.go",
+      "file": "go/d29_x_blowfish/main.go",
       "line": 9,
-      "family": "MD5",
+      "family": "Blowfish",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "go/w05_x_hasher_func/main.go",
+      "line": 18,
+      "family": "BLAKE2b",
       "raw_rule": "hash"
-    },
-    {
-      "file": "go/d22_x_chacha20poly1305/main.go",
-      "line": 12,
-      "family": "XChaCha20-Poly1305",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "go/d12_rc4/main.go",
-      "line": 10,
-      "family": "RC4",
-      "raw_rule": "symmetric"
     },
     {
       "file": "go/d17_hkdf/main.go",
       "line": 11,
-      "family": "SHA-256",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "go/d21_ecdh_p256/main.go",
-      "line": 10,
-      "family": "ECDH-P256",
-      "raw_rule": "keyexchange"
-    },
-    {
-      "file": "go/d32_x_ssh_hostkey/main.go",
-      "line": 11,
-      "family": "Ed25519",
-      "raw_rule": "signature"
-    },
-    {
-      "file": "go/d01_rsa_keygen/main.go",
-      "line": 10,
-      "family": "RSA",
-      "raw_rule": "signature"
-    },
-    {
-      "file": "go/w01_dispatch_map/main.go",
-      "line": 12,
-      "family": "MD5",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "go/w01_dispatch_map/main.go",
-      "line": 13,
       "family": "SHA-256",
       "raw_rule": "hash"
     },
@@ -682,34 +658,46 @@
       "raw_rule": "hash"
     },
     {
+      "file": "go/w04_struct_field/main.go",
+      "line": 14,
+      "family": "DES",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "go/d25_x_scrypt/main.go",
+      "line": 12,
+      "family": "scrypt",
+      "raw_rule": "kdf"
+    },
+    {
+      "file": "go/w01_dispatch_map/main.go",
+      "line": 13,
+      "family": "SHA-256",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "go/w01_dispatch_map/main.go",
+      "line": 12,
+      "family": "MD5",
+      "raw_rule": "hash"
+    },
+    {
       "file": "go/d10_triple_des/main.go",
       "line": 9,
       "family": "3DES",
       "raw_rule": "symmetric"
     },
     {
-      "file": "go/d02_ecdsa_p256/main.go",
+      "file": "go/d32_x_ssh_hostkey/main.go",
       "line": 11,
-      "family": "ECDSA",
+      "family": "Ed25519",
       "raw_rule": "signature"
     },
     {
-      "file": "go/d11_des/main.go",
-      "line": 9,
-      "family": "DES",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "go/d23_x_argon2id/main.go",
-      "line": 12,
-      "family": "Argon2",
-      "raw_rule": "kdf"
-    },
-    {
-      "file": "go/d04_x25519/main.go",
+      "file": "go/d06_sha1/main.go",
       "line": 10,
-      "family": "X25519",
-      "raw_rule": "keyexchange"
+      "family": "SHA-1",
+      "raw_rule": "hash"
     },
     {
       "file": "go/w02_helper_file/signer.go",
@@ -718,28 +706,28 @@
       "raw_rule": "signature"
     },
     {
-      "file": "go/w04_struct_field/main.go",
-      "line": 14,
-      "family": "DES",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "go/d29_x_blowfish/main.go",
-      "line": 9,
-      "family": "Blowfish",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "go/d19_rsa_oaep/main.go",
+      "file": "go/d05_md5/main.go",
       "line": 10,
-      "family": "SHA-256",
+      "family": "MD5",
       "raw_rule": "hash"
     },
     {
-      "file": "go/d19_rsa_oaep/main.go",
+      "file": "go/d01_rsa_keygen/main.go",
       "line": 10,
       "family": "RSA",
       "raw_rule": "signature"
+    },
+    {
+      "file": "go/d12_rc4/main.go",
+      "line": 10,
+      "family": "RC4",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "go/d11_des/main.go",
+      "line": 9,
+      "family": "DES",
+      "raw_rule": "symmetric"
     },
     {
       "file": "go/d28_x_curve25519/main.go",
@@ -748,10 +736,22 @@
       "raw_rule": "keyexchange"
     },
     {
-      "file": "go/w05_x_hasher_func/main.go",
+      "file": "go/d07_aes_gcm/main.go",
       "line": 18,
-      "family": "BLAKE2b",
-      "raw_rule": "hash"
+      "family": "AES-GCM",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "go/d07_aes_gcm/main.go",
+      "line": 14,
+      "family": "AES",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "go/d23_x_argon2id/main.go",
+      "line": 12,
+      "family": "Argon2",
+      "raw_rule": "kdf"
     }
   ]
 }
