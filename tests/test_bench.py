@@ -54,6 +54,13 @@ def test_matcher():
     assert s["overall"]["recall"] == 0.0 and s["overall"]["precision"] is None
 
 
+def test_also():
+    cases = [{"id": "m", "category": "wrapper", "dir": "py/m", "assets": [
+        {"file": "py/m/a.py", "lines": [2], "at": [("py/m/a.py", 2), ("py/m/b.py", 7)], "family": "MD5"}]}]
+    assert score([{"file": "py/m/b.py", "line": 7, "family": "MD5"}], cases)["overall"]["tp"] == 1
+    assert score([{"file": "py/m/b.py", "line": 2, "family": "MD5"}], cases)["overall"]["tp"] == 0
+
+
 def test_optional_and_cbom():
     cases = [{"id": "e", "category": "direct", "dir": "py/e", "assets": [
         {"file": "py/e/m.py", "lines": [3], "family": "EdDSA"},
@@ -81,6 +88,7 @@ if __name__ == "__main__":
     test_normalize()
     test_matcher()
     test_optional_and_cbom()
+    test_also()
     test_baseline_regression(cases)
     for lang, cs in (("python", cases), ("java", java)):
         print(f"ok {lang}: {len(cs)} cases, {sum(1 for c in cs for x in c['assets'] if not x.get('optional'))} assets")

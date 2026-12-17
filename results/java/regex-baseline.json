@@ -3,12 +3,12 @@
   "version": "repo",
   "score": {
     "overall": {
-      "tp": 13,
+      "tp": 16,
       "fp": 6,
-      "fn": 50,
-      "precision": 0.6842105263157895,
-      "recall": 0.20634920634920634,
-      "f1": 0.31707317073170727
+      "fn": 55,
+      "precision": 0.7272727272727273,
+      "recall": 0.22535211267605634,
+      "f1": 0.34408602150537637
     },
     "categories": {
       "direct": {
@@ -20,20 +20,20 @@
         "f1": 0.3018867924528302
       },
       "alias": {
-        "tp": 1,
+        "tp": 2,
         "fp": 0,
         "fn": 5,
         "precision": 1.0,
-        "recall": 0.16666666666666666,
-        "f1": 0.2857142857142857
+        "recall": 0.2857142857142857,
+        "f1": 0.4444444444444445
       },
       "wrapper": {
-        "tp": 3,
+        "tp": 5,
         "fp": 0,
-        "fn": 5,
+        "fn": 10,
         "precision": 1.0,
-        "recall": 0.375,
-        "f1": 0.5454545454545454
+        "recall": 0.3333333333333333,
+        "f1": 0.5
       },
       "runtime-config": {
         "tp": 1,
@@ -557,6 +557,15 @@
         "false_positives": []
       },
       {
+        "case": "a07_instance_field_literal",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "w01_helper_method",
         "category": "wrapper",
         "tp": 1,
@@ -616,6 +625,69 @@
         "fp": 0,
         "misses": [
           "BCRYPT@java/w06_spring_delegating/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w07_field_constructor",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w08_field_setter",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w09_static_field_init",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "RSA@java/w09_static_field_init/Main.java:10",
+          "SHA1@java/w09_static_field_init/Main.java:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w10_field_builder",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/w10_field_builder/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w11_field_record",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@java/w11_field_record/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w12_field_other_class",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "PBKDF2@java/w12_field_other_class/Settings.java:4"
         ],
         "false_positives": []
       },
@@ -724,11 +796,23 @@
         "false_positives": []
       }
     ],
-    "unclassified_findings": 1,
-    "redundant_findings": 2,
+    "unclassified_findings": 2,
+    "redundant_findings": 3,
     "out_of_corpus_findings": 0
   },
   "findings": [
+    {
+      "file": "java/w08_field_setter/Main.java",
+      "line": 9,
+      "family": "DES",
+      "raw_rule": "des"
+    },
+    {
+      "file": "java/w08_field_setter/Main.java",
+      "line": 10,
+      "family": "DES",
+      "raw_rule": "des"
+    },
     {
       "file": "java/n04_javadoc/Main.java",
       "line": 7,
@@ -758,6 +842,12 @@
       "line": 7,
       "family": "\"SHA-1\"",
       "raw_rule": "sha1"
+    },
+    {
+      "file": "java/w10_field_builder/Main.java",
+      "line": 8,
+      "family": "ECB",
+      "raw_rule": "ecb"
     },
     {
       "file": "java/n02_log_string/Main.java",
@@ -820,6 +910,12 @@
       "raw_rule": "ecc"
     },
     {
+      "file": "java/w07_field_constructor/Main.java",
+      "line": 7,
+      "family": "\"SHA-1\"",
+      "raw_rule": "sha1"
+    },
+    {
       "file": "java/d04_x25519/Main.java",
       "line": 8,
       "family": "X25519",
@@ -830,6 +926,12 @@
       "line": 11,
       "family": "X25519",
       "raw_rule": "ecc"
+    },
+    {
+      "file": "java/a07_instance_field_literal/Main.java",
+      "line": 6,
+      "family": "MD5",
+      "raw_rule": "md5"
     },
     {
       "file": "java/d11_triple_des/Main.java",

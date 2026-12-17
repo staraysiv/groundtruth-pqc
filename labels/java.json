@@ -2,7 +2,7 @@
  "language": "java",
  "rules": {
   "location": "Each asset sits on the line where its algorithm is determined: the JCA getInstance call, or the literal, constant or config value that selects the algorithm. Java has no import aliases, so the alias category covers constants, fully qualified names and keys that carry their algorithm.",
-  "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct, e.g. the call or the aliased import.",
+  "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct, e.g. the call or the aliased import. An asset can also list lines in another file of the case: \"also\" maps a file name to an anchor there.",
   "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive.",
   "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss.",
   "toolchain": "Standard JCA, Bouncy Castle 1.87 (bcprov-jdk18on, lightweight API and BC provider), Spring Security Crypto 7.2.0, jjwt 0.13.0, Auth0 java-jwt 4.6.2 and Nimbus JOSE+JWT 10.11.1. ML-KEM and ML-DSA through JCA need JDK 24 or later; everything compiles with JDK 17+."
@@ -799,6 +799,22 @@
    ]
   },
   {
+   "id": "a07_instance_field_literal",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "checksumAlgorithm = \"MD5\"",
+      "getInstance(checksumAlgorithm)"
+     ],
+     "family": "MD5",
+     "primitive": "hash",
+     "note": "a non-static final field, unlike a01's static constant"
+    }
+   ]
+  },
+  {
    "id": "w01_helper_method",
    "category": "wrapper",
    "assets": [
@@ -887,6 +903,132 @@
      "family": "BCRYPT",
      "primitive": "kdf",
      "note": "the delegating encoder hashes new passwords with bcrypt by default"
+    }
+   ]
+  },
+  {
+   "id": "w07_field_constructor",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "new Hasher(\"SHA-1\")",
+      "getInstance(algorithm)"
+     ],
+     "family": "SHA1",
+     "primitive": "hash",
+     "note": "the algorithm reaches getInstance through a constructor-set field"
+    }
+   ]
+  },
+  {
+   "id": "w08_field_setter",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "setTransformation(\"DES/CBC/PKCS5Padding\")",
+      "setKeyAlgorithm(\"DES\")",
+      "Cipher.getInstance(transformation)"
+     ],
+     "family": "DES",
+     "primitive": "block-cipher"
+    }
+   ]
+  },
+  {
+   "id": "w09_static_field_init",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "signatureAlgorithm = \"SHA1withRSA\"",
+      "Signature.getInstance(signatureAlgorithm)"
+     ],
+     "family": "RSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "Main.java",
+     "anchor": [
+      "signatureAlgorithm = \"SHA1withRSA\"",
+      "Signature.getInstance(signatureAlgorithm)"
+     ],
+     "family": "SHA1",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "w10_field_builder",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      ".cipher(\"AES/ECB/PKCS5Padding\")",
+      "Cipher.getInstance(cfg.cipher)"
+     ],
+     "family": "AES",
+     "primitive": "block-cipher",
+     "note": "ECB mode; the mode isn't scored"
+    }
+   ]
+  },
+  {
+   "id": "w11_field_record",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "new KeySpec(\"EC\", 256)",
+      "getInstance(spec.algorithm())"
+     ],
+     "family": "EC",
+     "primitive": "keygen",
+     "note": "carried by a record component"
+    }
+   ]
+  },
+  {
+   "id": "w12_field_other_class",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "Settings.java",
+     "anchor": "kdf = \"PBKDF2WithHmacSHA1\"",
+     "family": "PBKDF2",
+     "primitive": "kdf",
+     "note": "an instance field in another file",
+     "also": {
+      "Main.java": "getInstance(settings.kdf)"
+     }
+    },
+    {
+     "file": "Settings.java",
+     "anchor": "kdf = \"PBKDF2WithHmacSHA1\"",
+     "family": "HMAC",
+     "primitive": "mac",
+     "optional": true,
+     "note": "PBKDF2's PRF",
+     "also": {
+      "Main.java": "getInstance(settings.kdf)"
+     }
+    },
+    {
+     "file": "Settings.java",
+     "anchor": "kdf = \"PBKDF2WithHmacSHA1\"",
+     "family": "SHA1",
+     "primitive": "hash",
+     "optional": true,
+     "note": "PBKDF2's PRF hash",
+     "also": {
+      "Main.java": "getInstance(settings.kdf)"
+     }
     }
    ]
   },

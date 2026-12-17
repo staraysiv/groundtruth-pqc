@@ -79,7 +79,11 @@ def load_cases(lang="python"):
         for a in c["assets"]:
             anchors = a["anchor"] if isinstance(a["anchor"], list) else [a["anchor"]]
             rel = f"{lang}/{c['id']}/{a['file']}"
-            assets.append({**a, "file": rel, "lines": _anchor_lines(CORPUS / rel, anchors)})
+            lines = _anchor_lines(CORPUS / rel, anchors)
+            at = [(rel, ln) for ln in lines]  # every (file, line) that counts; "also" adds lines in other files
+            for other, anc in a.get("also", {}).items():
+                at += [(f"{lang}/{c['id']}/{other}", ln) for ln in _anchor_lines(CORPUS / lang / c["id"] / other, [anc])]
+            assets.append({**a, "file": rel, "lines": lines, "at": at})
         cases.append({"id": c["id"], "category": c["category"], "dir": f"{lang}/{c['id']}", "assets": assets})
     return cases
 
@@ -118,9 +122,9 @@ def score(findings, cases):
         tp = fn = 0
         misses = []
         for a in c["assets"]:
-            hit = next((i for i, f in enumerate(clean) if i not in used and f["file"] == a["file"]
-                        and f["family"] == a["family"]
-                        and any(abs(f["line"] - ln) <= LINE_WINDOW for ln in a["lines"])), None)
+            at = a.get("at") or [(a["file"], ln) for ln in a["lines"]]
+            hit = next((i for i, f in enumerate(clean) if i not in used and f["family"] == a["family"]
+                        and any(f["file"] == fl and abs(f["line"] - ln) <= LINE_WINDOW for fl, ln in at)), None)
             if a.get("optional"):
                 if hit is not None:
                     used.add(hit)  # optional: absorbs the finding, counts neither way
