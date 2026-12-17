@@ -1,22 +1,29 @@
-# groundtruth-pqc
+<div align="center">
 
-> **G**raded **R**eproducible **O**pen **U**nbiased **N**egative-aware **D**iscovery benchmark
+<img src="docs/preview/hero.svg" alt="groundtruth-pqc: answer key, harness, scoring, leaderboard" width="100%">
 
-> The answer key for post-quantum cryptography scanners: an open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM (Cryptographic Bill of Materials).
+### Scanners make claims. groundtruth-pqc checks them.
 
-<p align="center">
-  <img src="docs/preview/hero.svg" alt="groundtruth-pqc pipeline: answer key, harness, scoring, leaderboard" width="100%" />
-</p>
+**The answer key for post-quantum cryptography scanners.**<br>
+An open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM.
 
-<p align="center">
-  <em>Answer key (labelled programs) · Harness (pinned, isolated scanner runs) · Scoring (precision, recall, CBOM validity) · Leaderboard (reproducible results)</em>
-</p>
+![status](https://img.shields.io/badge/status-early%20%C2%B7%20design%20stage-orange)
+![scope](https://img.shields.io/badge/scope-source%20code%20crypto%20discovery-0a8c99)
+![output](https://img.shields.io/badge/scores-CycloneDX%20CBOM-2ea44f)
+![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
+![license](https://img.shields.io/badge/license-not%20chosen%20yet-lightgrey)
+
+</div>
 
 ---
 
+Post-quantum migration starts with an inventory, and more than 20 open-source scanners now promise one. They detect RSA and ECC, emit CBOMs, and score your "quantum readiness". **Nobody measures whether they're right.** groundtruth-pqc gives them an answer key and publishes the score.
+
 ## What GROUND is
 
-**G**raded **R**eproducible **O**pen **U**nbiased **N**egative-aware **D**iscovery. Every letter is a design constraint the benchmark is built around:
+> **G**raded **R**eproducible **O**pen **U**nbiased **N**egative-aware **D**iscovery benchmark
+
+Every letter is a design constraint the benchmark is built around:
 
 - **G — Graded:** scanners are scored per category (direct calls, wrappers, aliases, runtime config), not with one vanity number. You see *where* a tool breaks.
 - **R — Reproducible:** every scanner runs at a pinned version in its own container with the network off. Every published number traces to a run manifest with tool versions and a corpus hash.
@@ -25,57 +32,45 @@
 - **N — Negative-aware:** the corpus includes cases with crypto words but no real crypto (comments, strings, misleading names), so false positives are measured, not guessed.
 - **D — Discovery:** the target is cryptographic *discovery*, the first step of every post-quantum migration. You can't migrate what you haven't found.
 
----
+## Why groundtruth-pqc?
 
-## Why this exists
+- **The gap is documented.** A 2026 survey of cryptographic asset discovery ([arXiv:2612.11211](https://arxiv.org/abs/2612.11211)) found no head-to-head accuracy comparison of code-level CBOM or post-quantum scanners. It calls for benchmarks with known answers, empty cases, and crypto hidden behind wrappers and aliases.
+- **The TLS side proved it matters.** [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) ([arXiv:2612.05462](https://arxiv.org/abs/2612.05462)) found real reporting errors in widely used TLS scanners. Source code has no equivalent yet.
+- **Recall with a real denominator.** Misses are counted against the full answer key, not against what a tool chose to report.
+- **False positives are measured.** Negative cases show which tools flag the word "RSA" in a comment.
+- **Format is scored separately from finding crypto.** A valid CycloneDX CBOM that misses half the crypto shouldn't look good, and neither should accurate findings in a broken CBOM.
+- **Built for maintainers too.** Scanner authors get a regression suite and a public score to improve against.
 
-Post-quantum migration starts with an inventory, and **more than 20 open-source scanners now promise one.** They detect RSA and ECC, emit CycloneDX CBOMs, and score your "quantum readiness".
+## How it compares
 
-**Nobody measures whether they're right.** Their accuracy claims live in READMEs.
+An honest comparison. These projects are good at what they do; groundtruth-pqc covers the part none of them does.
 
-The research says the same:
+| | groundtruth-pqc | [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) | CryptoAPI-Bench | Scanner READMEs |
+|---|---|---|---|---|
+| What it tests | code-level crypto inventory scanners | TLS scanners' ML-KEM reporting | Java crypto-API misuse detectors | — |
+| Post-quantum inventory focus | ✅ | ✅ key exchange only | — | ✅ claimed |
+| Source code | ✅ Python first, more languages planned | — | ✅ Java | ✅ claimed |
+| CBOM output scored | ✅ CycloneDX validity | — | — | — |
+| Wrapper and alias cases | ✅ dedicated categories | — | partial | — |
+| Negative cases | ✅ dedicated category | — | — | — |
+| Independent of the tools scored | ✅ | ✅ | ✅ | — self-reported |
+| Maturity | early, design stage | ✅ released dataset | ✅ established (2019) | varies |
 
-- The TLS side has a benchmark: [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) ([arXiv:2612.05462](https://arxiv.org/abs/2612.05462)) found real reporting errors in widely used TLS scanners. It covers TLS endpoints only.
-- A 2026 survey of cryptographic asset discovery ([arXiv:2612.11211](https://arxiv.org/abs/2612.11211)) found **no head-to-head accuracy comparison of code-level CBOM or post-quantum scanners.** It calls for benchmarks with known answers, cases that should come back empty, and crypto hidden behind wrappers and aliases.
+## A look around
 
-**groundtruth-pqc is that benchmark for source code.** It gives scanners an answer key and publishes the score.
+<table>
+  <tr>
+    <td width="50%"><b>Answer key.</b> Labelled test programs, each with a <code>labels.yaml</code> listing every crypto asset: algorithm family, primitive, file, line. Five categories: direct, wrapper, alias, runtime config, negative.</td>
+    <td width="50%"><b>Harness.</b> Each scanner runs at a pinned version in its own container, network off. One adapter per scanner; adding a tool touches nothing else.</td>
+  </tr>
+  <tr>
+    <td width="50%"><b>Scoring.</b> CBOM, SARIF or tool-specific JSON becomes canonical <code>(file, line, algorithm_family, primitive)</code> tuples, matched against the labels. Precision, recall and F1, overall and per category.</td>
+    <td width="50%"><b>Leaderboard.</b> A reproducible results table plus a run manifest: tool versions, corpus hash, timestamps.</td>
+  </tr>
+</table>
 
----
-
-## Features
-
-### Answer key: the heart of the benchmark
-- **Labelled test programs:** each case lists every crypto asset it contains (algorithm family, primitive, file, line).
-- **Five categories:** *direct* calls, *wrapper* (crypto behind a helper), *alias* (renamed imports, misleading names), *runtime config* (algorithm chosen from config or environment), *negative* (crypto words, no crypto).
-- **Hand-written labels:** never derived from any scanner's output.
-
-### Harness
-- **Pinned, isolated runs:** one container per scanner, network off.
-- **One adapter per scanner:** adding a tool touches nothing else.
-- **First targets:** CBOMkit, Semgrep crypto rules, cryptosweep, plus a naive regex baseline (`cryptoscan.py`) the real tools should beat.
-
-### Scoring
-- **Normalizer:** CBOM, SARIF or tool-specific JSON → canonical `(file, line, algorithm_family, primitive)` tuples.
-- **Matcher:** same file, same algorithm family, line within a small window.
-- **Metrics:** precision, recall and F1, overall and per category, against the full answer key, so recall has a real denominator.
-- **CBOM validity:** each CBOM checked against the CycloneDX schema, scored separately from detection.
-
-### Results
-- **Leaderboard:** markdown and HTML.
-- **Run manifest:** tool versions, corpus hash and timestamps for every run.
-
----
-
-## What it looks like
-
-| Stage | What it does |
-|---|---|
-| **Answer key** | Labelled Python programs (Java, Go and C later), each with a `labels.yaml` of expected assets. |
-| **Harness** | Runs each scanner at a pinned version and collects its native output. |
-| **Scoring** | Converts output to a common shape, matches it against the labels, and computes per-category metrics. |
-| **Leaderboard** | Publishes a reproducible results table, like the layout below. |
-
-Leaderboard layout. **No results yet:** the values are placeholders until the first run.
+<details>
+<summary><b>Leaderboard layout</b> (no results yet: the values are placeholders until the first run)</summary>
 
 | Scanner | Version | Precision | Recall | F1 | Wrapper recall | Negative FP rate | Valid CBOM |
 |---|---|---|---|---|---|---|---|
@@ -84,9 +79,22 @@ Leaderboard layout. **No results yet:** the values are placeholders until the fi
 | cryptosweep | pinned | — | — | — | — | — | — |
 | regex baseline | this repo | — | — | — | — | — | — |
 
----
+</details>
 
-## Architecture (one minute)
+<details>
+<summary><b>The five case categories</b>, with examples</summary>
+
+| Category | Example | What it catches |
+|---|---|---|
+| **direct** | `rsa.generate_private_key(key_size=2048)` | baseline detection |
+| **wrapper** | `make_signer()` that calls ECDSA two files away | interprocedural reach |
+| **alias** | `from cryptography.hazmat.primitives.asymmetric import ec as curves` | name-based shortcuts |
+| **runtime config** | algorithm read from `config.yaml` or an environment variable | config-blind tools |
+| **negative** | `# TODO: migrate off RSA` in a comment, no crypto call | false positives |
+
+</details>
+
+## How it works
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
@@ -112,19 +120,24 @@ Leaderboard layout. **No results yet:** the values are placeholders until the fi
 └──────────────────────────────────────────────────────────────────┘
 ```
 
-Full diagram and the reasoning behind each design decision: [docs/architecture.md](docs/architecture.md).
+Repository layout (folders marked *planned* don't exist yet):
 
----
+```
+corpus/       labelled test programs + labels.yaml      (planned)
+harness/      runner + one adapter per scanner          (planned)
+scoring/      normalizer, matcher, metrics, validator   (planned)
+results/      results.json, leaderboard, run manifests  (planned)
+docs/         architecture diagram and design decisions
+cryptoscan.py naive regex baseline the real tools should beat
+```
+
+Full diagram and the reasoning behind each design decision: [docs/architecture.md](docs/architecture.md).
 
 ## Getting started
 
-**Status:** early. The design and the regex baseline are in place; the corpus and harness are next.
+<details open>
+<summary><b>Run the regex baseline</b> (Python 3.10+, stdlib only)</summary>
 
-### Requirements
-- Python 3.10+
-- Docker (for the harness, once it lands)
-
-### Run the baseline
 ```bash
 git clone <this-repo>
 cd groundtruth-pqc
@@ -133,9 +146,13 @@ python3 cryptoscan.py code <dir>
 python3 cryptoscan.py tls example.com
 ```
 
----
+</details>
 
-## Roadmap
+The harness will need Docker once it lands.
+
+## Status & roadmap
+
+groundtruth-pqc is at the **design stage**. The architecture and the regex baseline are in place; the answer key and harness come next.
 
 - [x] **Problem framing:** gap confirmed against the 2026 literature.
 - [x] **Architecture:** answer key → harness → scoring → leaderboard.
@@ -149,15 +166,16 @@ python3 cryptoscan.py tls example.com
 
 Out of scope: TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) already covers.
 
----
+## Help it grow
+
+- **Star the repo.** It helps teams planning a post-quantum migration find evidence instead of READMEs.
+- **Write a test case.** Especially the tricky ones: wrappers, aliases, crypto chosen at runtime, misleading names.
+- **Add a scanner adapter.** One file, and your tool is on the leaderboard.
+- **Maintain a scanner?** Run it against the answer key and open an issue with what you see.
 
 ## Credits
 
 - **Siva Chandra AV:** Security Architect and Researcher.
-
-## License
-
-Not chosen yet.
 
 ## Topics
 
@@ -166,5 +184,5 @@ Not chosen yet.
 ---
 
 <p align="center">
-  <strong>Scanners make claims. groundtruth-pqc checks them.</strong>
+  <strong>You can't migrate what you haven't found.</strong>
 </p>
