@@ -1,6 +1,6 @@
 # Leaderboard: Python
 
-Corpus `5a9a2931363a` · 26 cases, 23 labelled assets · run 2026-12-17T03:29:22Z
+Corpus `2b3485b79673` · 26 cases, 23 labelled assets · run 2026-12-17T08:35:03Z
 
 | Scanner | Version | Precision | Recall | F1 | direct recall | alias recall | wrapper recall | runtime-config recall | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|

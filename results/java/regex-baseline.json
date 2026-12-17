@@ -5,43 +5,43 @@
     "overall": {
       "tp": 13,
       "fp": 6,
-      "fn": 32,
+      "fn": 50,
       "precision": 0.6842105263157895,
-      "recall": 0.28888888888888886,
-      "f1": 0.40625
+      "recall": 0.20634920634920634,
+      "f1": 0.31707317073170727
     },
     "categories": {
       "direct": {
         "tp": 8,
         "fp": 0,
-        "fn": 22,
+        "fn": 37,
         "precision": 1.0,
-        "recall": 0.26666666666666666,
-        "f1": 0.4210526315789474
+        "recall": 0.17777777777777778,
+        "f1": 0.3018867924528302
       },
       "alias": {
         "tp": 1,
         "fp": 0,
-        "fn": 4,
+        "fn": 5,
         "precision": 1.0,
-        "recall": 0.2,
-        "f1": 0.33333333333333337
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857
       },
       "wrapper": {
         "tp": 3,
         "fp": 0,
-        "fn": 4,
+        "fn": 5,
         "precision": 1.0,
-        "recall": 0.42857142857142855,
-        "f1": 0.6
+        "recall": 0.375,
+        "f1": 0.5454545454545454
       },
       "runtime-config": {
         "tp": 1,
         "fp": 0,
-        "fn": 2,
+        "fn": 3,
         "precision": 1.0,
-        "recall": 0.3333333333333333,
-        "f1": 0.5
+        "recall": 0.25,
+        "f1": 0.4
       },
       "negative": {
         "tp": 0,
@@ -338,6 +338,161 @@
         "false_positives": []
       },
       {
+        "case": "d28_spring_bcrypt",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "BCRYPT@java/d28_spring_bcrypt/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d29_spring_pbkdf2",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "PBKDF2@java/d29_spring_pbkdf2/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d30_spring_scrypt",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SCRYPT@java/d30_spring_scrypt/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d31_spring_argon2",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ARGON2@java/d31_spring_argon2/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d32_spring_encryptors",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/d32_spring_encryptors/Main.java:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d33_jjwt_hs256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/d33_jjwt_hs256/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d34_jjwt_rs256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@java/d34_jjwt_rs256/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d35_jjwt_eddsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@java/d35_jjwt_eddsa/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d36_jjwt_jwe_a256gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/d36_jjwt_jwe_a256gcm/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d37_auth0_hmac256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/d37_auth0_hmac256/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d38_auth0_ecdsa256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@java/d38_auth0_ecdsa256/Main.java:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d39_nimbus_hs256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/d39_nimbus_hs256/Main.java:13"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d40_nimbus_rs256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@java/d40_nimbus_rs256/Main.java:13"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d41_nimbus_jwe_rsa_oaep",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "RSA@java/d41_nimbus_jwe_rsa_oaep/Main.java:14",
+          "AES@java/d41_nimbus_jwe_rsa_oaep/Main.java:15"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_constant",
         "category": "alias",
         "tp": 1,
@@ -387,6 +542,17 @@
         "fp": 0,
         "misses": [
           "RC4@java/a05_bc_fully_qualified/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a06_jjwt_alg_constant",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/a06_jjwt_alg_constant/Main.java:8"
         ],
         "false_positives": []
       },
@@ -443,6 +609,17 @@
         "false_positives": []
       },
       {
+        "case": "w06_spring_delegating",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "BCRYPT@java/w06_spring_delegating/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "c01_env_default",
         "category": "runtime-config",
         "tp": 0,
@@ -461,6 +638,17 @@
         "fn": 0,
         "fp": 0,
         "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "c03_jwt_alg_properties",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@java/c03_jwt_alg_properties/jwt.properties:3"
+        ],
         "false_positives": []
       },
       {
@@ -519,6 +707,15 @@
       },
       {
         "case": "n06_bc_utilities_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n07_jwt_decode_only",
         "category": "negative",
         "tp": 0,
         "fn": 0,

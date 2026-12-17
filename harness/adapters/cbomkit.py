@@ -2,9 +2,8 @@
 
 Setup (one-off):
     docker pull ghcr.io/cbomkit/cbomkit-action:v2.4.0
-    # Java cases use Bouncy Castle: fetch the jar the corpus is compiled against
-    mkdir -p vendor/bouncycastle && curl -fLo vendor/bouncycastle/bcprov-jdk18on-1.87.jar \
-        https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.87/bcprov-jdk18on-1.87.jar
+    # Java cases compile against third-party crypto libraries: fetch the pinned jars
+    sh harness/fetch_java_deps.sh
 
 CBOMkit only scans code inside a recognised project, so the adapter scans a temporary copy of the
 corpus dressed as one: a minimal pyproject.toml for Python; for Java a minimal pom.xml, the
@@ -41,7 +40,7 @@ POM = """<project xmlns="http://maven.apache.org/POM/4.0.0">
 </project>
 """
 SRC_PREFIX = {"python": "", "java": "src/main/java/"}
-JAVA_DEPS = Path(__file__).resolve().parents[2] / "vendor" / "bouncycastle"  # mounted read-only as /deps
+JAVA_DEPS = Path(__file__).resolve().parents[2] / "vendor" / "java"  # mounted read-only as /deps
 
 
 def _docker(work, *args, entrypoint=None):
@@ -55,7 +54,7 @@ def _docker(work, *args, entrypoint=None):
 def scan(corpus_root, lang):
     global LAST_CBOM
     if lang == "java" and not any(JAVA_DEPS.glob("*.jar")):
-        raise RuntimeError(f"no Bouncy Castle jar in {JAVA_DEPS}: see the setup note at the top of this file")
+        raise RuntimeError(f"no jars in {JAVA_DEPS}: see the setup note at the top of this file")
     JAVA_DEPS.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "workspace"

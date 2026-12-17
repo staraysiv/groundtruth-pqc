@@ -59,6 +59,6 @@ flowchart LR
 ## Scope
 
 - **First version:** Python corpus, 3 scanners plus the regex baseline (`cryptoscan.py`).
-- **Now:** Python and Java: standard JCA plus Bouncy Castle 1.87. Each case is its own package, so Java tools see 45 distinct classes; CBOMkit gets the Bouncy Castle jar on its classpath.
-- **Later:** CryptoAPI-Bench cross-check and more Java libraries, then Go, C, and binaries.
+- **Now:** Python and Java: standard JCA, Bouncy Castle 1.87, Spring Security Crypto and three JWT libraries. Each case is its own package, so Java tools see 63 distinct classes; CBOMkit gets the pinned jars (`harness/fetch_java_deps.sh`) on its classpath.
+- **Later:** CryptoAPI-Bench cross-check, then Go, C, and binaries.
 - **Out of scope:** TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) already covers.

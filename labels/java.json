@@ -5,7 +5,7 @@
   "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct, e.g. the call or the aliased import.",
   "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive.",
   "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss.",
-  "toolchain": "Standard JCA plus Bouncy Castle 1.87 (bcprov-jdk18on, lightweight API and BC provider). ML-KEM and ML-DSA through JCA need JDK 24 or later; everything compiles with JDK 17+."
+  "toolchain": "Standard JCA, Bouncy Castle 1.87 (bcprov-jdk18on, lightweight API and BC provider), Spring Security Crypto 7.2.0, jjwt 0.13.0, Auth0 java-jwt 4.6.2 and Nimbus JOSE+JWT 10.11.1. ML-KEM and ML-DSA through JCA need JDK 24 or later; everything compiles with JDK 17+."
  },
  "cases": [
   {
@@ -409,6 +409,306 @@
    ]
   },
   {
+   "id": "d28_spring_bcrypt",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "new BCryptPasswordEncoder(",
+     "family": "BCRYPT",
+     "primitive": "kdf"
+    }
+   ]
+  },
+  {
+   "id": "d29_spring_pbkdf2",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "SecretKeyFactoryAlgorithm.PBKDF2WithHmacSHA256)",
+     "family": "PBKDF2",
+     "primitive": "kdf"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "SecretKeyFactoryAlgorithm.PBKDF2WithHmacSHA256)",
+     "family": "HMAC",
+     "primitive": "mac",
+     "optional": true,
+     "note": "the PRF inside PBKDF2"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "SecretKeyFactoryAlgorithm.PBKDF2WithHmacSHA256)",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "the hash inside the PRF"
+    }
+   ]
+  },
+  {
+   "id": "d30_spring_scrypt",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "SCryptPasswordEncoder.defaultsForSpringSecurity_v5_8()",
+     "family": "SCRYPT",
+     "primitive": "kdf"
+    }
+   ]
+  },
+  {
+   "id": "d31_spring_argon2",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8()",
+     "family": "ARGON2",
+     "primitive": "kdf"
+    }
+   ]
+  },
+  {
+   "id": "d32_spring_encryptors",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "Encryptors.stronger(",
+     "family": "AES",
+     "primitive": "aead",
+     "note": "AES-256-GCM"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "Encryptors.stronger(",
+     "family": "PBKDF2",
+     "primitive": "kdf",
+     "optional": true,
+     "note": "the key is derived from the password with PBKDF2"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "Encryptors.stronger(",
+     "family": "HMAC",
+     "primitive": "mac",
+     "optional": true,
+     "note": "PBKDF2's PRF"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "Encryptors.stronger(",
+     "family": "SHA1",
+     "primitive": "hash",
+     "optional": true,
+     "note": "PBKDF2's PRF is HMAC-SHA1"
+    }
+   ]
+  },
+  {
+   "id": "d33_jjwt_hs256",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "Jwts.SIG.HS256",
+     "family": "HMAC",
+     "primitive": "mac"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "Jwts.SIG.HS256",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "HS256 is HMAC-SHA-256"
+    }
+   ]
+  },
+  {
+   "id": "d34_jjwt_rs256",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "Jwts.SIG.RS256",
+     "family": "RSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "Jwts.SIG.RS256",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "RS256 is RSASSA-PKCS1-v1_5 with SHA-256"
+    }
+   ]
+  },
+  {
+   "id": "d35_jjwt_eddsa",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "Jwts.SIG.EdDSA",
+     "family": "EdDSA",
+     "primitive": "signature",
+     "note": "jjwt generates Ed25519 keys by default"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "Jwts.SIG.EdDSA",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "Ed25519 uses SHA-512 internally"
+    }
+   ]
+  },
+  {
+   "id": "d36_jjwt_jwe_a256gcm",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "Jwts.ENC.A256GCM",
+     "family": "AES",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "d37_auth0_hmac256",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "Algorithm.HMAC256(",
+     "family": "HMAC",
+     "primitive": "mac"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "Algorithm.HMAC256(",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "HMAC-SHA-256"
+    }
+   ]
+  },
+  {
+   "id": "d38_auth0_ecdsa256",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "Algorithm.ECDSA256(",
+     "family": "EC",
+     "primitive": "signature",
+     "note": "ES256: ECDSA on P-256"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "Algorithm.ECDSA256(",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "ES256 hashes with SHA-256"
+    }
+   ]
+  },
+  {
+   "id": "d39_nimbus_hs256",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "JWSAlgorithm.HS256",
+      "new MACSigner("
+     ],
+     "family": "HMAC",
+     "primitive": "mac"
+    },
+    {
+     "file": "Main.java",
+     "anchor": [
+      "JWSAlgorithm.HS256",
+      "new MACSigner("
+     ],
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "HMAC-SHA-256"
+    }
+   ]
+  },
+  {
+   "id": "d40_nimbus_rs256",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "JWSAlgorithm.RS256",
+      "new RSASSASigner("
+     ],
+     "family": "RSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "Main.java",
+     "anchor": [
+      "JWSAlgorithm.RS256",
+      "new RSASSASigner("
+     ],
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "RS256 hashes with SHA-256"
+    }
+   ]
+  },
+  {
+   "id": "d41_nimbus_jwe_rsa_oaep",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "JWEAlgorithm.RSA_OAEP_256",
+      "new RSAEncrypter("
+     ],
+     "family": "RSA",
+     "primitive": "key-encapsulation",
+     "note": "RSA-OAEP-256 key wrap"
+    },
+    {
+     "file": "Main.java",
+     "anchor": [
+      "JWEAlgorithm.RSA_OAEP_256",
+      "new RSAEncrypter("
+     ],
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "OAEP with SHA-256"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "EncryptionMethod.A256GCM",
+     "family": "AES",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
    "id": "a01_constant",
    "category": "alias",
    "assets": [
@@ -474,6 +774,27 @@
      "anchor": "new org.bouncycastle.crypto.engines.RC4Engine()",
      "family": "RC4",
      "primitive": "stream-cipher"
+    }
+   ]
+  },
+  {
+   "id": "a06_jjwt_alg_constant",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "TOKEN_ALG = \"HS512\"",
+     "family": "HMAC",
+     "primitive": "mac",
+     "note": "the algorithm id is looked up in jjwt's registry"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "TOKEN_ALG = \"HS512\"",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "HMAC-SHA-512"
     }
    ]
   },
@@ -557,6 +878,19 @@
    ]
   },
   {
+   "id": "w06_spring_delegating",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "PasswordEncoderFactories.createDelegatingPasswordEncoder()",
+     "family": "BCRYPT",
+     "primitive": "kdf",
+     "note": "the delegating encoder hashes new passwords with bcrypt by default"
+    }
+   ]
+  },
+  {
    "id": "c01_env_default",
    "category": "runtime-config",
    "assets": [
@@ -593,6 +927,26 @@
    ]
   },
   {
+   "id": "c03_jwt_alg_properties",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "jwt.properties",
+     "anchor": "jwt.signing-alg=RS256",
+     "family": "RSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "jwt.properties",
+     "anchor": "jwt.signing-alg=RS256",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "RS256 hashes with SHA-256"
+    }
+   ]
+  },
+  {
    "id": "n01_comment",
    "category": "negative",
    "assets": []
@@ -619,6 +973,11 @@
   },
   {
    "id": "n06_bc_utilities_only",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n07_jwt_decode_only",
    "category": "negative",
    "assets": []
   }
