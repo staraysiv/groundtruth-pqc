@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-17T09:18:59Z",
-  "corpus_sha256": "ba0b2e7aa4923a46620b7225d968ce3d17a67202a98c937f1203a548f424df6c",
+  "timestamp": "2026-12-17T10:20:26Z",
+  "corpus_sha256": "ff7eeb0bb4cf3989f0ee55d336720c443717e4fab450044704be144d3704785c",
   "language": "java",
   "cases": 70,
   "assets": 71,
@@ -9,6 +9,7 @@
     "regex-baseline": "repo",
     "semgrep": "1.189.0 \u00b7 rules bcee624",
     "cryptosweep": "0.2.0 \u00b7 57e542a",
-    "cbomkit": "action v2.4.0 \u00b7 sha256:e8a8cfbfbfe4"
+    "cbomkit": "action v2.4.0 \u00b7 sha256:e8a8cfbfbfe4",
+    "codeql": "2.27.7 \u00b7 experimental crypto inventory"
   }
 }

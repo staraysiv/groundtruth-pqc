@@ -1,10 +1,11 @@
 # Leaderboard: Java
 
-Corpus `ba0b2e7aa492` · 70 cases, 71 labelled assets · run 2026-12-17T09:18:59Z
+Corpus `ff7eeb0bb4cf` · 70 cases, 71 labelled assets · run 2026-12-17T10:20:26Z
 
 | Scanner | Version | Precision | Recall | F1 | direct recall | alias recall | wrapper recall | runtime-config recall | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
 | cbomkit | action v2.4.0 · sha256:e8a8cfbfbfe4 | 100% | 55% | 71% | 60% | 86% | 40% | 0% | 0 | ✅ |
+| codeql | 2.27.7 · experimental crypto inventory | 92% | 34% | 49% | 22% | 43% | 53% | 75% | 0 | — |
 | regex-baseline | repo | 73% | 23% | 34% | 18% | 29% | 33% | 25% | 6 | — |
 | cryptosweep | 0.2.0 · 57e542a | 100% | 14% | 25% | 20% | 14% | 0% | 0% | 0 | ✅ |
 | semgrep | 1.189.0 · rules bcee624 | 100% | 7% | 13% | 9% | 14% | 0% | 0% | 0 | — |

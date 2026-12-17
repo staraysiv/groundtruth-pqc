@@ -1,7 +1,7 @@
 {
  "language": "java",
  "rules": {
-  "location": "Each asset sits on the line where its algorithm is determined: the JCA getInstance call, or the literal, constant or config value that selects the algorithm. Java has no import aliases, so the alias category covers constants, fully qualified names and keys that carry their algorithm.",
+  "location": "Each asset sits on the line where its algorithm is determined: the JCA getInstance call, or the literal, constant or config value that selects the algorithm. Java has no import aliases, so the alias category covers constants, fully qualified names and keys that carry their algorithm. Runtime config: the configured value, the line that reads it, and the crypto call it reaches are all equally correct locations.",
   "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct, e.g. the call or the aliased import. An asset can also list lines in another file of the case: \"also\" maps a file name to an anchor there.",
   "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive.",
   "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss.",
@@ -1040,7 +1040,8 @@
      "file": "Main.java",
      "anchor": [
       "\"SHA1withRSA\"",
-      "Signature.getInstance(alg)"
+      "Signature.getInstance(alg)",
+      "KeyPairGenerator.getInstance(keyType)"
      ],
      "family": "RSA",
      "primitive": "signature"
@@ -1064,7 +1065,13 @@
      "file": "crypto.properties",
      "anchor": "cipher.transformation=DES",
      "family": "DES",
-     "primitive": "block-cipher"
+     "primitive": "block-cipher",
+     "also": {
+      "Main.java": [
+       "p.getProperty(\"cipher.transformation\")",
+       "Cipher.getInstance(transform)"
+      ]
+     }
     }
    ]
   },
@@ -1076,7 +1083,12 @@
      "file": "jwt.properties",
      "anchor": "jwt.signing-alg=RS256",
      "family": "RSA",
-     "primitive": "signature"
+     "primitive": "signature",
+     "also": {
+      "Main.java": [
+       "props.getProperty(\"jwt.signing-alg\")"
+      ]
+     }
     },
     {
      "file": "jwt.properties",
@@ -1084,7 +1096,12 @@
      "family": "SHA2",
      "primitive": "hash",
      "optional": true,
-     "note": "RS256 hashes with SHA-256"
+     "note": "RS256 hashes with SHA-256",
+     "also": {
+      "Main.java": [
+       "props.getProperty(\"jwt.signing-alg\")"
+      ]
+     }
     }
    ]
   },

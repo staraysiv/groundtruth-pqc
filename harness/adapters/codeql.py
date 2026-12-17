@@ -1,14 +1,21 @@
-"""Adapter for CodeQL with its C/C++ crypto inventory query (cpp/quantum-readiness/cbom/all-cryptographic-algorithms).
+"""Adapter for CodeQL with its experimental crypto inventory queries (C, Python, Java).
 
 Setup (one-off, macOS; pick the bundle for your OS):
     B=https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7
     curl -fLO $B/codeql-bundle-osx64.tar.zst && curl -fLO $B/codeql-bundle-osx64.tar.zst.checksum.txt
     shasum -a 256 -c codeql-bundle-osx64.tar.zst.checksum.txt && zstd -dc codeql-bundle-osx64.tar.zst | tar -xf - -C vendor
 
+Queries, all run unmodified from the bundle:
+    C       cpp/quantum-readiness/cbom/all-cryptographic-algorithms
+    Python  py/quantum-readiness/cbom/all-cryptographic-algorithms
+    Java    java/quantum/slices/known-*-algorithm (Java has no single all-algorithms query)
+CodeQL has no crypto inventory query for Go.
+
 The queries are MIT; the CodeQL CLI is under the GitHub CodeQL Terms and Conditions (free for
-research and open-source code), so it is downloaded by you and never committed. CodeQL needs a build
-to see C code: the adapter compiles a temporary copy of each case with clang against OpenSSL 3.5
-headers (OPENSSL_INCLUDE, default Homebrew's openssl@3.5) while CodeQL traces the compiler.
+research and open-source code), so it is downloaded by you and never committed. C needs a build: the
+adapter compiles a temporary copy of each case with clang against OpenSSL 3.5 headers (OPENSSL_INCLUDE,
+default Homebrew's openssl@3.5) while CodeQL traces the compiler. Java is compiled the same way, with
+the bundle's own JDK 25 against the jars in vendor/java. Python is extracted without a build.
 # ponytail: runs on the host like Semgrep, not in a network-off container.
 """
 import json
@@ -21,18 +28,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BIN = ROOT / "vendor" / "codeql" / "codeql"
-QUERY = "experimental/cryptography/inventory/new_models/AllCryptoAlgorithms.ql"
+PACKS = ROOT / "vendor" / "codeql" / "qlpacks" / "codeql"
+JAVAC = ROOT / "vendor" / "codeql" / "tools" / "osx64" / "java-aarch64" / "bin" / "javac"  # the bundle's JDK 25
+JAVA_DEPS = ROOT / "vendor" / "java"  # the same jars CBOMkit compiles against (harness/fetch_java_deps.sh)
 INCLUDE = Path(os.environ.get("OPENSSL_INCLUDE", "/opt/homebrew/opt/openssl@3.5/include"))
+INVENTORY = "experimental/cryptography/inventory/new_models/AllCryptoAlgorithms.ql"
+SLICES = "experimental/quantum/InventorySlices/Known{}Algorithm.ql"
+QUERIES = {"c": ("cpp", [INVENTORY]), "python": ("python", [INVENTORY]),
+           "java": ("java", [SLICES.format(k) for k in
+                             ("Asymmetric", "Cipher", "EllipticCurve", "Hashing", "KeyDerivation", "SymmetricCipher")])}
 
 NAME = "codeql"
-LANGS = ("c",)
+LANGS = tuple(QUERIES)
 
 
 def _version():
     if not BIN.exists():
         return "not installed"
     out = subprocess.run([BIN, "version", "--format=json"], capture_output=True, text=True).stdout
-    return f"{json.loads(out)['version']} · cpp-queries inventory"
+    return f"{json.loads(out)['version']} · experimental crypto inventory"
 
 
 VERSION = _version()
@@ -42,6 +56,7 @@ def _run(*args):
     r = subprocess.run([str(BIN), *map(str, args)], capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(f"codeql {args[0]} failed ({r.returncode}): {(r.stderr or r.stdout)[-1500:]}")
+    return r.stdout
 
 
 def _xcrun(*args):
@@ -51,29 +66,53 @@ def _xcrun(*args):
     return r.stdout.strip() or None
 
 
+def _c_build(src):
+    # CodeQL's tracer runs under Rosetta on Apple silicon: it can't load the arm64-only xcrun shim
+    # or follow SIP-protected /bin/sh, so each compile is its own --command naming the real clang
+    # and the SDK. One object per file: every case is its own program.
+    cc = _xcrun("--find", "clang") or "clang"
+    sdk = _xcrun("--show-sdk-path")
+    cmds = []
+    for f in sorted(src.glob("*/*.c")):
+        argv = [cc, "-c", *(["-isysroot", sdk] if sdk else []), "-Wno-deprecated-declarations",
+                f"-I{INCLUDE}", f"-I{f.parent}", str(f), "-o", f"{f}.o"]
+        cmds.append("--command=" + " ".join(shlex.quote(a) for a in argv))
+    return cmds
+
+
+def _java_build(src, classes):
+    # Buildless Java needs a JDK on PATH and has no classpath, so library types would go unresolved:
+    # compile each case with the bundle's javac against the pinned jars, as the CBOMkit adapter does.
+    javac = JAVAC if JAVAC.exists() else Path(shutil.which("javac") or "javac")
+    cmds = []
+    for d in sorted(p for p in src.iterdir() if p.is_dir()):
+        args = src.parent / f"{d.name}.javac"  # an @argfile: CodeQL passes shell quotes through literally
+        args.write_text("\n".join(f'"{a}"' for a in
+                                   ["-nowarn", "-cp", f"{JAVA_DEPS}/*", "-d", classes / d.name, *sorted(d.glob("*.java"))]))
+        cmds.append(f"--command={shlex.quote(str(javac))} @{shlex.quote(str(args))}")
+    return cmds
+
+
 def scan(corpus_root, lang):
-    query = next((ROOT / "vendor" / "codeql" / "qlpacks" / "codeql").glob(f"cpp-queries/*/{QUERY}"))
-    with tempfile.TemporaryDirectory() as tmp:
-        src, db, sarif = Path(tmp) / "src", Path(tmp) / "db", Path(tmp) / "out.sarif"
-        shutil.copytree(corpus_root, src)
-        # CodeQL's tracer runs under Rosetta on Apple silicon: it can't load the arm64-only xcrun shim
-        # or follow SIP-protected /bin/sh, so each compile is its own --command naming the real clang
-        # and the SDK. One object per file: every case is its own program.
-        cc = _xcrun("--find", "clang") or "clang"
-        sdk = _xcrun("--show-sdk-path")
-        cmds = []
-        for f in sorted(src.glob("*/*.c")):
-            argv = [cc, "-c", *(["-isysroot", sdk] if sdk else []), "-Wno-deprecated-declarations",
-                    f"-I{INCLUDE}", f"-I{f.parent}", str(f), "-o", f"{f}.o"]
-            cmds.append("--command=" + " ".join(shlex.quote(a) for a in argv))
-        _run("database", "create", db, "--language=cpp", f"--source-root={src}", *cmds, "--overwrite")
-        _run("database", "analyze", db, query, "--format=sarif-latest", f"--output={sarif}", "--threads=0")
-        results = json.loads(sarif.read_text())["runs"][0]["results"]
+    pack, queries = QUERIES[lang]
     findings = []
-    for r in results:
-        loc = r["locations"][0]["physicalLocation"]
-        # results at one location share a message: "AES256\nUse of algorithm GCM" is two algorithms
-        for name in r["message"]["text"].removeprefix("Use of algorithm ").split("\nUse of algorithm "):
-            findings.append({"file": loc["artifactLocation"]["uri"], "line": loc["region"]["startLine"],
-                             "family": name, "raw_rule": r.get("ruleId")})
+    with tempfile.TemporaryDirectory() as tmp:
+        src, db = Path(tmp).resolve() / "src", Path(tmp) / "db"  # resolved: macOS reports /private/var
+        shutil.copytree(corpus_root, src)
+        build = {"c": lambda: _c_build(src), "java": lambda: _java_build(src, Path(tmp) / "classes"),
+                 "python": lambda: ["--build-mode=none"]}[lang]()
+        _run("database", "create", db, f"--language={pack}",
+             f"--source-root={src}", *build, "--overwrite")
+        for q in queries:
+            path = next(PACKS.glob(f"{pack}-queries/*/{q}"))
+            bqrs = Path(tmp) / f"{path.stem}.bqrs"
+            _run("query", "run", f"--database={db}", f"--output={bqrs}", "--threads=0", path)
+            rows = json.loads(_run("bqrs", "decode", "--format=json", "--entities=url", bqrs))["#select"]["tuples"]
+            for element, name, *_ in rows:  # select <element>, <algorithm name or message>
+                url = element.get("url") if isinstance(element, dict) else None
+                if not url or not url.get("uri", "").startswith("file://"):
+                    continue  # no source location (e.g. an element inside a library jar)
+                findings.append({"file": os.path.relpath(url["uri"].removeprefix("file://"), src),
+                                 "line": url["startLine"], "family": str(name).removeprefix("Use of algorithm "),
+                                 "raw_rule": f"{pack}/{path.stem}"})
     return findings

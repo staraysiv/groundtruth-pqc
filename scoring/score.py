@@ -83,7 +83,8 @@ def load_cases(lang="python"):
             lines = _anchor_lines(CORPUS / rel, anchors)
             at = [(rel, ln) for ln in lines]  # every (file, line) that counts; "also" adds lines in other files
             for other, anc in a.get("also", {}).items():
-                at += [(f"{lang}/{c['id']}/{other}", ln) for ln in _anchor_lines(CORPUS / lang / c["id"] / other, [anc])]
+                ancs = anc if isinstance(anc, list) else [anc]
+                at += [(f"{lang}/{c['id']}/{other}", ln) for ln in _anchor_lines(CORPUS / lang / c["id"] / other, ancs)]
             assets.append({**a, "file": rel, "lines": lines, "at": at})
         cases.append({"id": c["id"], "category": c["category"], "dir": f"{lang}/{c['id']}", "assets": assets})
     return cases

@@ -1,9 +1,10 @@
 # Leaderboard: Python
 
-Corpus `2b3485b79673` · 26 cases, 23 labelled assets · run 2026-12-17T08:35:03Z
+Corpus `ff7eeb0bb4cf` · 26 cases, 23 labelled assets · run 2026-12-17T10:19:35Z
 
 | Scanner | Version | Precision | Recall | F1 | direct recall | alias recall | wrapper recall | runtime-config recall | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
+| codeql | 2.27.7 · experimental crypto inventory | 94% | 70% | 80% | 58% | 100% | 100% | 0% | 0 | — |
 | regex-baseline | repo | 68% | 65% | 67% | 67% | 50% | 80% | 50% | 7 | — |
 | cryptosweep | 0.2.0 · 57e542a | 100% | 35% | 52% | 58% | 0% | 20% | 0% | 0 | ✅ |
 | semgrep | 1.189.0 · rules bcee624 | 100% | 30% | 47% | 33% | 50% | 20% | 0% | 0 | — |

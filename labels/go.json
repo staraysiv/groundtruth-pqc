@@ -1,7 +1,7 @@
 {
  "language": "go",
  "rules": {
-  "location": "Each asset sits on the line where its algorithm is determined: the crypto call, or the literal or config value that selects the algorithm. In Go the package is the algorithm (crypto/md5, crypto/rsa), so its import line is an equally correct location.",
+  "location": "Each asset sits on the line where its algorithm is determined: the crypto call, or the literal or config value that selects the algorithm. In Go the package is the algorithm (crypto/md5, crypto/rsa), so its import line is an equally correct location. Runtime config: the configured value, the line that reads it, and the crypto call it reaches are all equally correct locations.",
   "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct, e.g. the call or the import.",
   "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive. Non-cryptographic checksums (hash/crc32, hash/fnv) and random bytes alone are not assets.",
   "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss.",
@@ -550,7 +550,11 @@
    "assets": [
     {
      "file": "main.go",
-     "anchor": "v = \"0x0041\"",
+     "anchor": [
+      "v = \"0x0041\"",
+      "os.Getenv(\"HPKE_KEM\")",
+      "hpke.NewKEM("
+     ],
      "family": "ML-KEM",
      "primitive": "kem",
      "note": "HPKE KEM id 0x0041 is ML-KEM-768"
@@ -566,7 +570,13 @@
      "anchor": "\"aead_id\": 1",
      "family": "AES",
      "primitive": "aead",
-     "note": "HPKE AEAD id 1 is AES-128-GCM"
+     "note": "HPKE AEAD id 1 is AES-128-GCM",
+     "also": {
+      "main.go": [
+       "json.Unmarshal(raw, &cfg)",
+       "hpke.NewAEAD(cfg.AEAD)"
+      ]
+     }
     }
    ]
   },

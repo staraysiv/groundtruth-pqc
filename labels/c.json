@@ -1,7 +1,7 @@
 {
  "language": "c",
  "rules": {
-  "location": "Each asset sits on the line where its algorithm is determined: the call or algorithm constant (EVP_sha1(), RSA_generate_key_ex), or the name, literal or config value that selects it. An #include of a header named after one algorithm (openssl/md5.h, openssl/rsa.h) is an equally correct location.",
+  "location": "Each asset sits on the line where its algorithm is determined: the call or algorithm constant (EVP_sha1(), RSA_generate_key_ex), or the name, literal or config value that selects it. An #include of a header named after one algorithm (openssl/md5.h, openssl/rsa.h) is an equally correct location. Runtime config: the configured value, the line that reads it, and the crypto call it reaches are all equally correct locations.",
   "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct.",
   "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive. Non-cryptographic hashes, random bytes alone and Base64 are not assets.",
   "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss.",
@@ -465,7 +465,8 @@
      "file": "main.c",
      "anchor": [
       "name = \"SHA1\"",
-      "EVP_MD_fetch(NULL, name, NULL)"
+      "EVP_MD_fetch(NULL, name, NULL)",
+      "getenv(\"APP_DIGEST\")"
      ],
      "family": "SHA1",
      "primitive": "hash"
@@ -480,7 +481,13 @@
      "file": "crypto.conf",
      "anchor": "cipher = aes-128-cbc",
      "family": "AES",
-     "primitive": "block-cipher"
+     "primitive": "block-cipher",
+     "also": {
+      "main.c": [
+       "sscanf(line, \"cipher = %63s\", name)",
+       "EVP_get_cipherbyname(name)"
+      ]
+     }
     }
    ]
   },

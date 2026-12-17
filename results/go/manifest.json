@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-17T09:31:41Z",
-  "corpus_sha256": "8ae97e3d03b72cadb49020244d49bfc64f864f05653254b7e6062f25b5e6a988",
+  "timestamp": "2026-12-17T10:19:49Z",
+  "corpus_sha256": "ff7eeb0bb4cf3989f0ee55d336720c443717e4fab450044704be144d3704785c",
   "language": "go",
   "cases": 35,
   "assets": 35,
@@ -9,6 +9,7 @@
     "regex-baseline": "repo",
     "semgrep": "1.189.0 \u00b7 rules bcee624",
     "cryptosweep": "0.2.0 \u00b7 57e542a",
-    "cbomkit": "no go support"
+    "cbomkit": "no go support",
+    "codeql": "no go support"
   }
 }
