@@ -30,5 +30,4 @@ python3 cryptoscan.py code <dir>
 
 ## Credits
 
-- **Siva Chandra AV:** architect. Problem framing, research direction, benchmark design and decisions.
-- **Claude Code (Anthropic):** developer. Implementation under the architect's direction.
+- **Siva Chandra AV:** Architect and Security Researcher.
