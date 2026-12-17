@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from harness.adapters import baseline  # noqa: E402
+from harness.adapters.codeql import C_INCLUDES  # noqa: E402
 from scoring.score import CORPUS, load_cases, normalize_family, score, validate_cbom  # noqa: E402
 
 
@@ -25,10 +26,10 @@ def test_answer_key(lang):
         py_compile.compile(str(p), doraise=True)
     if lang == "go" and shutil.which("go"):  # the cheap check: vet type-checks every case
         subprocess.run(["go", "vet", "./..."], cwd=CORPUS / "go", check=True)
-    inc = Path(os.environ.get("OPENSSL_INCLUDE", "/opt/homebrew/opt/openssl@3.5/include"))
-    if lang == "c" and shutil.which("clang") and inc.exists():  # syntax-check every case against OpenSSL 3.5
+    if lang == "c" and shutil.which("clang") and all(i.exists() for i in C_INCLUDES):  # syntax-check every case
         for p in (CORPUS / "c").rglob("*.c"):
-            subprocess.run(["clang", "-fsyntax-only", "-Wno-deprecated-declarations", f"-I{inc}", f"-I{p.parent}", str(p)], check=True)
+            subprocess.run(["clang", "-fsyntax-only", "-Wno-deprecated-declarations", *(f"-I{i}" for i in C_INCLUDES),
+                            f"-I{p.parent}", str(p)], check=True)
     for p in (CORPUS / lang).rglob("*.java"):  # javac runs in the CBOMkit adapter; here, the cheap check
         assert p.read_text().startswith(f"package {p.parent.name};"), f"{p}: package must match its case dir"
     return cases

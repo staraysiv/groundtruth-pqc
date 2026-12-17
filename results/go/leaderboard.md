@@ -1,12 +1,12 @@
 # Leaderboard: Go
 
-Corpus `ff7eeb0bb4cf` · 35 cases, 35 labelled assets · run 2026-12-17T10:19:49Z
+Corpus `000a3836d46b` · 51 cases, 56 labelled assets · run 2026-12-17T11:38:30Z
 
 | Scanner | Version | Precision | Recall | F1 | direct recall | alias recall | wrapper recall | runtime-config recall | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
-| cryptosweep | 0.2.0 · 57e542a | 100% | 37% | 54% | 50% | 0% | 20% | 0% | 0 | ✅ |
-| regex-baseline | repo | 65% | 43% | 52% | 29% | 100% | 80% | 0% | 4 | — |
-| semgrep | 1.189.0 · rules bcee624 | 86% | 17% | 29% | 21% | 25% | 0% | 0% | 0 | — |
+| regex-baseline | repo | 70% | 34% | 46% | 25% | 67% | 67% | 25% | 4 | — |
+| cryptosweep | 0.2.0 · 57e542a | 100% | 27% | 42% | 35% | 0% | 17% | 0% | 0 | ✅ |
+| semgrep | 1.189.0 · rules bcee624 | 86% | 11% | 19% | 12% | 17% | 0% | 0% | 0 | — |
 | cbomkit | no go support | | | | | | | | | |
 | codeql | no go support | | | | | | | | | |
 

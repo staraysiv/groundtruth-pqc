@@ -5,32 +5,32 @@
     "overall": {
       "tp": 6,
       "fp": 1,
-      "fn": 29,
+      "fn": 50,
       "precision": 0.8571428571428571,
-      "recall": 0.17142857142857143,
-      "f1": 0.2857142857142857
+      "recall": 0.10714285714285714,
+      "f1": 0.19047619047619047
     },
     "categories": {
       "direct": {
         "tp": 5,
         "fp": 1,
-        "fn": 19,
+        "fn": 35,
         "precision": 0.8333333333333334,
-        "recall": 0.20833333333333334,
-        "f1": 0.33333333333333337
+        "recall": 0.125,
+        "f1": 0.21739130434782608
       },
       "alias": {
         "tp": 1,
         "fp": 0,
-        "fn": 3,
+        "fn": 5,
         "precision": 1.0,
-        "recall": 0.25,
-        "f1": 0.4
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857
       },
       "wrapper": {
         "tp": 0,
         "fp": 0,
-        "fn": 5,
+        "fn": 6,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -38,7 +38,7 @@
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 2,
+        "fn": 4,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -280,6 +280,132 @@
         "false_positives": []
       },
       {
+        "case": "d22_x_chacha20poly1305",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@go/d22_x_chacha20poly1305/main.go:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d23_x_argon2id",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ARGON2@go/d23_x_argon2id/main.go:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d24_x_bcrypt",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "BCRYPT@go/d24_x_bcrypt/main.go:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d25_x_scrypt",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SCRYPT@go/d25_x_scrypt/main.go:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d26_x_nacl_box",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@go/d26_x_nacl_box/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d27_x_nacl_sign",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@go/d27_x_nacl_sign/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d28_x_curve25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@go/d28_x_curve25519/main.go:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d29_x_blowfish",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "BLOWFISH@go/d29_x_blowfish/main.go:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d30_x_md4",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "MD4@go/d30_x_md4/main.go:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d31_x_ssh_kex",
+        "category": "direct",
+        "tp": 0,
+        "fn": 5,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@go/d31_x_ssh_kex/main.go:11",
+          "X25519@go/d31_x_ssh_kex/main.go:11",
+          "DH@go/d31_x_ssh_kex/main.go:11",
+          "SHA1@go/d31_x_ssh_kex/main.go:11",
+          "AES@go/d31_x_ssh_kex/main.go:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d32_x_ssh_hostkey",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "EdDSA@go/d32_x_ssh_hostkey/main.go:11",
+          "MD5@go/d32_x_ssh_hostkey/main.go:19"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_import_alias",
         "category": "alias",
         "tp": 1,
@@ -318,6 +444,28 @@
         "fp": 0,
         "misses": [
           "MD5@go/a04_func_value/main.go:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a05_x_import_alias",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SCRYPT@go/a05_x_import_alias/main.go:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a06_ssh_cipher_literal",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@go/a06_ssh_cipher_literal/main.go:8"
         ],
         "false_positives": []
       },
@@ -367,6 +515,17 @@
         "false_positives": []
       },
       {
+        "case": "w05_x_hasher_func",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "MD4@go/w05_x_hasher_func/main.go:17"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "c01_env_hpke_kem",
         "category": "runtime-config",
         "tp": 0,
@@ -385,6 +544,18 @@
         "fp": 0,
         "misses": [
           "AES@go/c02_json_config/config.json:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c03_env_ssh_kex",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "DH@go/c03_env_ssh_kex/main.go:12",
+          "SHA1@go/c03_env_ssh_kex/main.go:12"
         ],
         "false_positives": []
       },
@@ -423,9 +594,18 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n05_x_unused_names",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
       }
     ],
-    "unclassified_findings": 0,
+    "unclassified_findings": 1,
     "redundant_findings": 0,
     "out_of_corpus_findings": 0
   },
@@ -471,6 +651,12 @@
       "line": 10,
       "family": "use-of-rc4",
       "raw_rule": "vendor.semgrep-rules.go.lang.security.audit.crypto.use-of-rc4"
+    },
+    {
+      "file": "go/d31_x_ssh_kex/main.go",
+      "line": 14,
+      "family": "avoid-ssh-insecure-ignore-host-key",
+      "raw_rule": "vendor.semgrep-rules.go.lang.security.audit.crypto.avoid-ssh-insecure-ignore-host-key"
     }
   ]
 }

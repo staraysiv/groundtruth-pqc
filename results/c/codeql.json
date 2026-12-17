@@ -5,29 +5,21 @@
     "overall": {
       "tp": 14,
       "fp": 1,
-      "fn": 22,
+      "fn": 52,
       "precision": 0.9333333333333333,
-      "recall": 0.3888888888888889,
-      "f1": 0.5490196078431373
+      "recall": 0.21212121212121213,
+      "f1": 0.345679012345679
     },
     "categories": {
       "direct": {
         "tp": 12,
         "fp": 1,
-        "fn": 12,
+        "fn": 36,
         "precision": 0.9230769230769231,
-        "recall": 0.5,
-        "f1": 0.6486486486486487
+        "recall": 0.25,
+        "f1": 0.39344262295081966
       },
       "alias": {
-        "tp": 1,
-        "fp": 0,
-        "fn": 3,
-        "precision": 1.0,
-        "recall": 0.25,
-        "f1": 0.4
-      },
-      "wrapper": {
         "tp": 1,
         "fp": 0,
         "fn": 5,
@@ -35,10 +27,18 @@
         "recall": 0.16666666666666666,
         "f1": 0.2857142857142857
       },
+      "wrapper": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.1111111111111111,
+        "f1": 0.19999999999999998
+      },
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 2,
+        "fn": 3,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -277,6 +277,230 @@
         "false_positives": []
       },
       {
+        "case": "d23_sodium_box",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@c/d23_sodium_box/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d24_sodium_sign",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@c/d24_sodium_sign/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d25_sodium_xchacha20",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@c/d25_sodium_xchacha20/main.c:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d26_sodium_aes256gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/d26_sodium_aes256gcm/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d27_sodium_argon2id",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ARGON2@c/d27_sodium_argon2id/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d28_sodium_scrypt",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SCRYPT@c/d28_sodium_scrypt/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d29_sodium_hmac_sha256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "HMAC@c/d29_sodium_hmac_sha256/main.c:8",
+          "SHA2@c/d29_sodium_hmac_sha256/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d30_sodium_kx",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@c/d30_sodium_kx/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d31_wolf_rsa_keygen",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@c/d31_wolf_rsa_keygen/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d32_wolf_ecc_keygen",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@c/d32_wolf_ecc_keygen/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d33_wolf_ed25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@c/d33_wolf_ed25519/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d34_wolf_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/d34_wolf_aes_gcm/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d35_wolf_des3",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "3DES@c/d35_wolf_des3/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d36_wolf_md5",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "MD5@c/d36_wolf_md5/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d37_wolf_sha3",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA3@c/d37_wolf_sha3/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d38_wolf_hmac",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "HMAC@c/d38_wolf_hmac/main.c:9",
+          "SHA2@c/d38_wolf_hmac/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d39_wolf_pbkdf2",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "PBKDF2@c/d39_wolf_pbkdf2/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d40_wolf_chacha20_poly1305",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@c/d40_wolf_chacha20_poly1305/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d41_wolf_ml_kem",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d41_wolf_ml_kem/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d42_wolf_tls_hybrid",
+        "category": "direct",
+        "tp": 0,
+        "fn": 3,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d42_wolf_tls_hybrid/main.c:9",
+          "X25519@c/d42_wolf_tls_hybrid/main.c:9",
+          "AES@c/d42_wolf_tls_hybrid/main.c:10"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_macro",
         "category": "alias",
         "tp": 1,
@@ -315,6 +539,28 @@
         "fp": 0,
         "misses": [
           "SHA1@c/a04_nid/main.c:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a05_wolf_hash_type",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA1@c/a05_wolf_hash_type/main.c:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a06_sodium_macro",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/a06_sodium_macro/main.c:4"
         ],
         "false_positives": []
       },
@@ -373,6 +619,29 @@
         "false_positives": []
       },
       {
+        "case": "w06_sodium_helper_file",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@c/w06_sodium_helper_file/vault.c:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w07_wolf_hmac_param",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "HMAC@c/w07_wolf_hmac_param/main.c:15",
+          "MD5@c/w07_wolf_hmac_param/main.c:15"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "c01_env_default",
         "category": "runtime-config",
         "tp": 0,
@@ -391,6 +660,17 @@
         "fp": 0,
         "misses": [
           "AES@c/c02_config_file/crypto.conf:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c03_env_wolf_groups",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@c/c03_env_wolf_groups/main.c:9"
         ],
         "false_positives": []
       },
@@ -432,6 +712,15 @@
       },
       {
         "case": "n05_encoding_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n06_sodium_utils_only",
         "category": "negative",
         "tp": 0,
         "fn": 0,
@@ -568,13 +857,13 @@
     {
       "file": "c/d17_chacha20_poly1305/main.c",
       "line": 11,
-      "family": "CHACHA20POLY1305",
+      "family": "POLY1305",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
       "file": "c/d17_chacha20_poly1305/main.c",
       "line": 11,
-      "family": "POLY1305",
+      "family": "CHACHA20POLY1305",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {

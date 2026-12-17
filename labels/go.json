@@ -5,7 +5,7 @@
   "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct, e.g. the call or the import.",
   "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive. Non-cryptographic checksums (hash/crc32, hash/fnv) and random bytes alone are not assets.",
   "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss.",
-  "toolchain": "Go standard library only; crypto/mlkem and crypto/hpke need Go 1.26 or later, crypto/mldsa Go 1.27. Every case is its own main package in one module (corpus/go/go.mod)."
+  "toolchain": "Go standard library and golang.org/x/crypto (pinned in corpus/go/go.mod); crypto/mlkem and crypto/hpke need Go 1.26 or later, crypto/mldsa Go 1.27. Every case is its own main package in one module (corpus/go/go.mod)."
  },
  "cases": [
   {
@@ -414,6 +414,219 @@
    ]
   },
   {
+   "id": "d22_x_chacha20poly1305",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "chacha20poly1305.NewX(key)",
+      "\"golang.org/x/crypto/chacha20poly1305\""
+     ],
+     "family": "ChaCha20",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "d23_x_argon2id",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "argon2.IDKey(",
+      "\"golang.org/x/crypto/argon2\""
+     ],
+     "family": "ARGON2",
+     "primitive": "kdf"
+    }
+   ]
+  },
+  {
+   "id": "d24_x_bcrypt",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "bcrypt.GenerateFromPassword(",
+      "\"golang.org/x/crypto/bcrypt\""
+     ],
+     "family": "BCRYPT",
+     "primitive": "kdf"
+    }
+   ]
+  },
+  {
+   "id": "d25_x_scrypt",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "scrypt.Key(",
+      "\"golang.org/x/crypto/scrypt\""
+     ],
+     "family": "SCRYPT",
+     "primitive": "kdf"
+    }
+   ]
+  },
+  {
+   "id": "d26_x_nacl_box",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "box.GenerateKey(",
+      "\"golang.org/x/crypto/nacl/box\""
+     ],
+     "family": "X25519",
+     "primitive": "key-agreement",
+     "note": "crypto_box: Curve25519, XSalsa20, Poly1305"
+    }
+   ]
+  },
+  {
+   "id": "d27_x_nacl_sign",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "sign.GenerateKey(",
+      "\"golang.org/x/crypto/nacl/sign\""
+     ],
+     "family": "EdDSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "main.go",
+     "anchor": "sign.GenerateKey(",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "Ed25519 uses SHA-512 internally"
+    }
+   ]
+  },
+  {
+   "id": "d28_x_curve25519",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "curve25519.X25519(",
+      "\"golang.org/x/crypto/curve25519\""
+     ],
+     "family": "X25519",
+     "primitive": "key-agreement"
+    }
+   ]
+  },
+  {
+   "id": "d29_x_blowfish",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "blowfish.NewCipher(",
+      "\"golang.org/x/crypto/blowfish\""
+     ],
+     "family": "BLOWFISH",
+     "primitive": "block-cipher"
+    }
+   ]
+  },
+  {
+   "id": "d30_x_md4",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "md4.New()",
+      "\"golang.org/x/crypto/md4\""
+     ],
+     "family": "MD4",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "d31_x_ssh_kex",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": "ssh.KeyExchangeMLKEM768X25519",
+     "family": "ML-KEM",
+     "primitive": "kem",
+     "note": "hybrid mlkem768x25519-sha256"
+    },
+    {
+     "file": "main.go",
+     "anchor": "ssh.KeyExchangeMLKEM768X25519",
+     "family": "X25519",
+     "primitive": "key-agreement",
+     "note": "the classical half of the hybrid"
+    },
+    {
+     "file": "main.go",
+     "anchor": "ssh.InsecureKeyExchangeDH1SHA1",
+     "family": "DH",
+     "primitive": "key-agreement",
+     "note": "diffie-hellman-group1-sha1"
+    },
+    {
+     "file": "main.go",
+     "anchor": "ssh.InsecureKeyExchangeDH1SHA1",
+     "family": "SHA1",
+     "primitive": "hash",
+     "note": "the exchange hash"
+    },
+    {
+     "file": "main.go",
+     "anchor": "ssh.CipherAES256GCM",
+     "family": "AES",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "d32_x_ssh_hostkey",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "ed25519.GenerateKey(",
+      "\"crypto/ed25519\""
+     ],
+     "family": "EdDSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "main.go",
+     "anchor": "ed25519.GenerateKey(",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "Ed25519 uses SHA-512 internally"
+    },
+    {
+     "file": "main.go",
+     "anchor": "ssh.FingerprintLegacyMD5(",
+     "family": "MD5",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
    "id": "a01_import_alias",
    "category": "alias",
    "assets": [
@@ -471,6 +684,37 @@
      ],
      "family": "MD5",
      "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "a05_x_import_alias",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "kdf.Key(",
+      "kdf \"golang.org/x/crypto/scrypt\""
+     ],
+     "family": "SCRYPT",
+     "primitive": "kdf"
+    }
+   ]
+  },
+  {
+   "id": "a06_ssh_cipher_literal",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "legacyCipher = \"aes128-ctr\"",
+      "Ciphers: []string{legacyCipher}"
+     ],
+     "family": "AES",
+     "primitive": "block-cipher",
+     "note": "SSH algorithm names are plain strings"
     }
    ]
   },
@@ -545,6 +789,22 @@
    ]
   },
   {
+   "id": "w05_x_hasher_func",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "digest(md4.New",
+      "\"golang.org/x/crypto/md4\""
+     ],
+     "family": "MD4",
+     "primitive": "hash",
+     "note": "the constructor is passed as a value"
+    }
+   ]
+  },
+  {
    "id": "c01_env_hpke_kem",
    "category": "runtime-config",
    "assets": [
@@ -581,6 +841,32 @@
    ]
   },
   {
+   "id": "c03_env_ssh_kex",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "kex = \"diffie-hellman-group14-sha1\"",
+      "os.Getenv(\"SSH_KEX\")",
+      "KeyExchanges: []string{kex}"
+     ],
+     "family": "DH",
+     "primitive": "key-agreement"
+    },
+    {
+     "file": "main.go",
+     "anchor": [
+      "kex = \"diffie-hellman-group14-sha1\"",
+      "os.Getenv(\"SSH_KEX\")",
+      "KeyExchanges: []string{kex}"
+     ],
+     "family": "SHA1",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
    "id": "n01_comment",
    "category": "negative",
    "assets": []
@@ -597,6 +883,11 @@
   },
   {
    "id": "n04_rand_only",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n05_x_unused_names",
    "category": "negative",
    "assets": []
   }
