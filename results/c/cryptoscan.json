@@ -3,45 +3,45 @@
   "version": "1.5.0",
   "score": {
     "overall": {
-      "tp": 18,
+      "tp": 20,
       "fp": 2,
-      "fn": 48,
-      "precision": 0.9,
-      "recall": 0.2727272727272727,
-      "f1": 0.41860465116279066
+      "fn": 73,
+      "precision": 0.9090909090909091,
+      "recall": 0.21505376344086022,
+      "f1": 0.3478260869565218
     },
     "categories": {
       "direct": {
         "tp": 13,
         "fp": 0,
-        "fn": 35,
+        "fn": 57,
         "precision": 1.0,
-        "recall": 0.2708333333333333,
-        "f1": 0.4262295081967213
+        "recall": 0.18571428571428572,
+        "f1": 0.3132530120481928
       },
       "alias": {
-        "tp": 1,
+        "tp": 2,
         "fp": 0,
-        "fn": 5,
+        "fn": 6,
         "precision": 1.0,
-        "recall": 0.16666666666666666,
-        "f1": 0.2857142857142857
+        "recall": 0.25,
+        "f1": 0.4
       },
       "wrapper": {
         "tp": 2,
         "fp": 0,
-        "fn": 7,
+        "fn": 9,
         "precision": 1.0,
-        "recall": 0.2222222222222222,
-        "f1": 0.3636363636363636
+        "recall": 0.18181818181818182,
+        "f1": 0.3076923076923077
       },
       "runtime-config": {
-        "tp": 2,
+        "tp": 3,
         "fp": 0,
         "fn": 1,
         "precision": 1.0,
-        "recall": 0.6666666666666666,
-        "f1": 0.8
+        "recall": 0.75,
+        "f1": 0.8571428571428571
       },
       "negative": {
         "tp": 0,
@@ -497,6 +497,188 @@
         "false_positives": []
       },
       {
+        "case": "d43_mbed_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/d43_mbed_aes_gcm/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d44_mbed_sha256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA2@c/d44_mbed_sha256/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d45_mbed_md5",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "MD5@c/d45_mbed_md5/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d46_mbed_hmac",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "HMAC@c/d46_mbed_hmac/main.c:11",
+          "SHA2@c/d46_mbed_hmac/main.c:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d47_mbed_ecdsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "EC@c/d47_mbed_ecdsa/main.c:11",
+          "SHA2@c/d47_mbed_ecdsa/main.c:13"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d48_mbed_rsa_pss",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "RSA@c/d48_mbed_rsa_pss/main.c:11",
+          "SHA2@c/d48_mbed_rsa_pss/main.c:13"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d49_mbed_x25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@c/d49_mbed_x25519/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d50_mbed_chacha20_poly1305",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@c/d50_mbed_chacha20_poly1305/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d51_mbed_pbkdf2",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "PBKDF2@c/d51_mbed_pbkdf2/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d52_mbed_hkdf",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "HKDF@c/d52_mbed_hkdf/main.c:8",
+          "SHA2@c/d52_mbed_hkdf/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d53_mbed_sha3",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA3@c/d53_mbed_sha3/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d54_mbed_tls_config",
+        "category": "direct",
+        "tp": 0,
+        "fn": 3,
+        "fp": 0,
+        "misses": [
+          "AES@c/d54_mbed_tls_config/main.c:5",
+          "X25519@c/d54_mbed_tls_config/main.c:6",
+          "EC@c/d54_mbed_tls_config/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d55_oqs_ml_kem",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d55_oqs_ml_kem/main.c:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d56_oqs_ml_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@c/d56_oqs_ml_dsa/main.c:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d57_oqs_slh_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SLH-DSA@c/d57_oqs_slh_dsa/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d58_oqs_falcon",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "FN-DSA@c/d58_oqs_falcon/main.c:5"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_macro",
         "category": "alias",
         "tp": 0,
@@ -557,6 +739,26 @@
         "fp": 0,
         "misses": [
           "AES@c/a06_sodium_macro/main.c:4"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a07_oqs_name_string",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a08_mbed_alg_macro",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA1@c/a08_mbed_alg_macro/main.c:4"
         ],
         "false_positives": []
       },
@@ -636,6 +838,28 @@
         "false_positives": []
       },
       {
+        "case": "w08_oqs_kem_param",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/w08_oqs_kem_param/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w09_mbed_helper_file",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/w09_mbed_helper_file/tagger.c:11"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "c01_env_default",
         "category": "runtime-config",
         "tp": 1,
@@ -657,6 +881,15 @@
       },
       {
         "case": "c03_env_wolf_groups",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "c04_env_oqs_kem",
         "category": "runtime-config",
         "tp": 1,
         "fn": 0,
@@ -720,9 +953,27 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n07_oqs_random_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n08_mbed_base64",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
       }
     ],
-    "unclassified_findings": 3,
+    "unclassified_findings": 10,
     "redundant_findings": 5,
     "out_of_corpus_findings": 0,
     "cbom": {
@@ -871,6 +1122,18 @@
       "raw_rule": "PQC-MLKEM-001-5-36"
     },
     {
+      "file": "c/a07_oqs_name_string/main.c",
+      "line": 4,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-4-24"
+    },
+    {
+      "file": "c/c04_env_oqs_kem/main.c",
+      "line": 8,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-8-30"
+    },
+    {
       "file": "c/d13_ml_kem/main.c",
       "line": 6,
       "family": "ML-KEM",
@@ -889,10 +1152,52 @@
       "raw_rule": "HYBRID-001-10-40"
     },
     {
+      "file": "c/d43_mbed_aes_gcm/main.c",
+      "line": 10,
+      "family": "Certificate Key Usage",
+      "raw_rule": "CERT-KEYUSAGE-001-10-12"
+    },
+    {
+      "file": "c/d46_mbed_hmac/main.c",
+      "line": 10,
+      "family": "Certificate Key Usage",
+      "raw_rule": "CERT-KEYUSAGE-001-10-12"
+    },
+    {
+      "file": "c/d47_mbed_ecdsa/main.c",
+      "line": 10,
+      "family": "Certificate Key Usage",
+      "raw_rule": "CERT-KEYUSAGE-001-10-12"
+    },
+    {
+      "file": "c/d48_mbed_rsa_pss/main.c",
+      "line": 10,
+      "family": "Certificate Key Usage",
+      "raw_rule": "CERT-KEYUSAGE-001-10-12"
+    },
+    {
+      "file": "c/d49_mbed_x25519/main.c",
+      "line": 10,
+      "family": "Certificate Key Usage",
+      "raw_rule": "CERT-KEYUSAGE-001-10-12"
+    },
+    {
+      "file": "c/d50_mbed_chacha20_poly1305/main.c",
+      "line": 10,
+      "family": "Certificate Key Usage",
+      "raw_rule": "CERT-KEYUSAGE-001-10-12"
+    },
+    {
       "file": "c/w05_name_param/main.c",
       "line": 10,
       "family": "ML-DSA",
       "raw_rule": "PQC-MLDSA-001-10-28"
+    },
+    {
+      "file": "c/w09_mbed_helper_file/tagger.c",
+      "line": 10,
+      "family": "Certificate Key Usage",
+      "raw_rule": "CERT-KEYUSAGE-001-10-12"
     },
     {
       "file": "c/d42_wolf_tls_hybrid/main.c",

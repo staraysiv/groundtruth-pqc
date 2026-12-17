@@ -13,7 +13,7 @@ CodeQL has no crypto inventory query for Go.
 
 The queries are MIT; the CodeQL CLI is under the GitHub CodeQL Terms and Conditions (free for
 research and open-source code), so it is downloaded by you and never committed. C needs a build: the
-adapter compiles a temporary copy of each case with clang against the OpenSSL 3.5, libsodium and wolfSSL headers
+adapter compiles a temporary copy of each case with clang against the OpenSSL 3.5, libsodium, wolfSSL, mbedTLS and liboqs headers
 (C_INCLUDES, default Homebrew's) while CodeQL traces the compiler. Java is compiled the same way, with
 the bundle's own JDK 25 against the jars in vendor/java. Python is extracted without a build.
 # ponytail: runs on the host like Semgrep, not in a network-off container.
@@ -31,9 +31,9 @@ BIN = ROOT / "vendor" / "codeql" / "codeql"
 PACKS = ROOT / "vendor" / "codeql" / "qlpacks" / "codeql"
 JAVAC = ROOT / "vendor" / "codeql" / "tools" / "osx64" / "java-aarch64" / "bin" / "javac"  # the bundle's JDK 25
 JAVA_DEPS = ROOT / "vendor" / "java"  # the same jars CBOMkit compiles against (harness/fetch_java_deps.sh)
-# Header trees for the C corpus, colon-separated in C_INCLUDES; default: Homebrew openssl@3.5, libsodium, wolfssl.
+# Header trees for the C corpus, colon-separated in C_INCLUDES; default: Homebrew openssl@3.5, libsodium, wolfssl, mbedtls, liboqs.
 C_INCLUDES = [Path(p) for p in os.environ.get("C_INCLUDES", ":".join(
-    f"/opt/homebrew/opt/{f}/include" for f in ("openssl@3.5", "libsodium", "wolfssl"))).split(":")]
+    f"/opt/homebrew/opt/{f}/include" for f in ("openssl@3.5", "libsodium", "wolfssl", "mbedtls", "liboqs"))).split(":")]
 INVENTORY = "experimental/cryptography/inventory/new_models/AllCryptoAlgorithms.ql"
 SLICES = "experimental/quantum/InventorySlices/Known{}Algorithm.ql"
 QUERIES = {"c": ("cpp", [INVENTORY]), "python": ("python", [INVENTORY]),

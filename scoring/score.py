@@ -19,6 +19,8 @@ LINE_WINDOW = 1  # a finding within +/-1 line of the label counts, for multi-lin
 FAMILY_PATTERNS = [
     ("ML-KEM", r"ml-?kem|kyber"),
     ("ML-DSA", r"ml-?dsa|dilithium"),  # before DSA: "ML-DSA-65" must not read as DSA
+    ("SLH-DSA", r"slh[-_]?dsa|sphincs"),  # before DSA and SHA2: "SLH-DSA-SHA2-128s"
+    ("FN-DSA", r"fn[-_]?dsa|falcon"),
     ("PBKDF2", r"pbkdf2?"),  # before HMAC: "PBKDF2WithHmacSHA256" is a KDF
     ("BCRYPT", r"bcrypt"),
     ("SCRYPT", r"scrypt"),

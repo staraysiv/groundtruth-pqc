@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-17T11:51:53Z",
-  "corpus_sha256": "000a3836d46b42710b4ec35461181b2c31663d1e6588dfc396749cd3e28ffcac",
+  "timestamp": "2026-12-17T20:34:18Z",
+  "corpus_sha256": "0425f4ff15419a0d5d2199a4539b3745e1d03ef8a112956c18b43b3a6ad057ce",
   "language": "c",
-  "cases": 64,
-  "assets": 66,
+  "cases": 87,
+  "assets": 93,
   "python": "3.10.7",
   "scanners": {
     "regex-baseline": "repo",
