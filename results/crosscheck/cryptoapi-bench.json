@@ -637,6 +637,113 @@
         "InsecureAsymmetricCipherABMCCase1",
         "InsecureAsymmetricCipherBBCase1"
       ]
+    },
+    "oqs-scanner": {
+      "version": "v2.2.1 \u00b7 ast-grep 0.51.4",
+      "hits": [
+        "BrokenCryptoBBCase1",
+        "BrokenCryptoBBCase2",
+        "BrokenCryptoBBCase3",
+        "BrokenCryptoBBCase4",
+        "BrokenCryptoBBCase5",
+        "BrokenHashBBCase1",
+        "BrokenHashBBCase2",
+        "BrokenHashBBCase3",
+        "BrokenHashBBCase4",
+        "BrokenMacBBCase1",
+        "BrokenMacBBCase2",
+        "EcbInSymmCryptoABICase1",
+        "EcbInSymmCryptoABICase2",
+        "EcbInSymmCryptoABICase3",
+        "EcbInSymmCryptoABMCCase1",
+        "EcbInSymmCryptoABSCase1",
+        "EcbInSymmCryptoBBCase1",
+        "InsecureAsymmetricCipherABICase1",
+        "InsecureAsymmetricCipherABICase2",
+        "InsecureAsymmetricCipherABICase3",
+        "InsecureAsymmetricCipherABMCCase1",
+        "InsecureAsymmetricCipherBBCase1"
+      ]
+    },
+    "cipherscope": {
+      "version": "0.3.0",
+      "hits": [
+        "BrokenCryptoBBCase1",
+        "BrokenCryptoBBCase3",
+        "BrokenCryptoBBCase4",
+        "BrokenHashBBCase1",
+        "BrokenHashBBCase2",
+        "BrokenMacBBCase1",
+        "BrokenMacBBCase2",
+        "EcbInSymmCryptoABICase1",
+        "EcbInSymmCryptoABICase2",
+        "EcbInSymmCryptoABICase3",
+        "EcbInSymmCryptoABMCCase1",
+        "EcbInSymmCryptoABSCase1",
+        "EcbInSymmCryptoBBCase1",
+        "InsecureAsymmetricCipherABICase1",
+        "InsecureAsymmetricCipherABICase2",
+        "InsecureAsymmetricCipherABICase3",
+        "InsecureAsymmetricCipherABMCCase1",
+        "InsecureAsymmetricCipherBBCase1"
+      ]
+    },
+    "cryptoscan": {
+      "version": "1.5.0",
+      "hits": [
+        "BrokenCryptoABICase12",
+        "BrokenCryptoABICase13",
+        "BrokenCryptoABICase2",
+        "BrokenCryptoABICase3",
+        "BrokenCryptoABICase6",
+        "BrokenCryptoABICase7",
+        "BrokenCryptoABMCCase2",
+        "BrokenCryptoABMCCase3",
+        "BrokenCryptoABSCase2",
+        "BrokenCryptoABSCase3",
+        "BrokenCryptoBBCase2",
+        "BrokenCryptoBBCase3",
+        "BrokenHashABICase1",
+        "BrokenHashABICase10",
+        "BrokenHashABICase2",
+        "BrokenHashABICase5",
+        "BrokenHashABICase6",
+        "BrokenHashABICase9",
+        "BrokenHashABMCCase1",
+        "BrokenHashABMCCase2",
+        "BrokenHashABSCase1",
+        "BrokenHashABSCase2",
+        "BrokenHashBBCase1",
+        "BrokenHashBBCase2",
+        "BrokenMacBBCase1",
+        "BrokenMacBBCase2",
+        "EcbInSymmCryptoABICase1",
+        "EcbInSymmCryptoABICase2",
+        "EcbInSymmCryptoABICase3",
+        "EcbInSymmCryptoABMCCase1",
+        "EcbInSymmCryptoABSCase1",
+        "EcbInSymmCryptoBBCase1",
+        "InsecureAsymmetricCipherABICase1",
+        "InsecureAsymmetricCipherABICase2",
+        "InsecureAsymmetricCipherABICase3",
+        "InsecureAsymmetricCipherABMCCase1",
+        "InsecureAsymmetricCipherBBCase1"
+      ]
+    },
+    "pqswitch": {
+      "version": "1.0.10",
+      "hits": [
+        "BrokenHashABICase1",
+        "BrokenHashABICase10",
+        "BrokenHashABICase2",
+        "BrokenHashABICase6",
+        "BrokenHashABICase9",
+        "BrokenHashABMCCase1",
+        "BrokenHashABMCCase2",
+        "BrokenHashABSCase1",
+        "BrokenHashABSCase2",
+        "BrokenHashBBCase2"
+      ]
     }
   }
 }

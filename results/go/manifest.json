@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T11:38:30Z",
+  "timestamp": "2026-12-17T11:51:48Z",
   "corpus_sha256": "000a3836d46b42710b4ec35461181b2c31663d1e6588dfc396749cd3e28ffcac",
   "language": "go",
   "cases": 51,
@@ -10,6 +10,10 @@
     "semgrep": "1.189.0 \u00b7 rules bcee624",
     "cryptosweep": "0.2.0 \u00b7 57e542a",
     "cbomkit": "no go support",
-    "codeql": "no go support"
+    "codeql": "no go support",
+    "oqs-scanner": "v2.2.1 \u00b7 ast-grep 0.51.4",
+    "cipherscope": "0.3.0",
+    "cryptoscan": "1.5.0",
+    "pqswitch": "1.0.10"
   }
 }

@@ -1,0 +1,1077 @@
+{
+  "scanner": "cryptoscan",
+  "version": "1.5.0",
+  "score": {
+    "overall": {
+      "tp": 37,
+      "fp": 4,
+      "fn": 24,
+      "precision": 0.9024390243902439,
+      "recall": 0.6065573770491803,
+      "f1": 0.7254901960784315
+    },
+    "categories": {
+      "direct": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 15,
+        "precision": 1.0,
+        "recall": 0.6153846153846154,
+        "f1": 0.761904761904762
+      },
+      "alias": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.8,
+        "recall": 0.5,
+        "f1": 0.6153846153846154
+      },
+      "wrapper": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.7777777777777778,
+        "f1": 0.8750000000000001
+      },
+      "runtime-config": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714285714285715
+      },
+      "negative": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "cases": [
+      {
+        "case": "d01_rsa_keygen",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d02_ec_keygen",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d03_ed25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d04_x25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@python/d04_x25519/main.py:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d05_md5",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d06_sha1",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d07_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@python/d07_aes_gcm/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d08_dh_params",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "DH@python/d08_dh_params/main.py:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d09_sha256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA2@python/d09_sha256/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d10_hmac",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "HMAC@python/d10_hmac/main.py:6",
+          "SHA2@python/d10_hmac/main.py:6"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d11_triple_des",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d12_chacha20poly1305",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d13_pyca_scrypt",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d14_pyca_pbkdf2",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d15_rsa_oaep",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d16_hashlib_pbkdf2",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d17_hashlib_scrypt",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d18_sha3",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d19_ssl_ecdh_curve",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d20_pycryptodome_aes",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@python/d20_pycryptodome_aes/main.py:4"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d21_pycryptodome_rsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d22_pycryptodome_des3",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "3DES@python/d22_pycryptodome_des3/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d23_pycryptodome_md5",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d24_pycryptodome_pkcs1_15",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "RSA@python/d24_pycryptodome_pkcs1_15/main.py:7",
+          "SHA2@python/d24_pycryptodome_pkcs1_15/main.py:6"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d25_pycryptodome_chacha20",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d26_pycryptodome_ecc",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d27_pycryptodome_blowfish",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d28_nacl_box_keys",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@python/d28_nacl_box_keys/main.py:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d29_nacl_signing",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@python/d29_nacl_signing/main.py:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d30_nacl_argon2",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d31_pyjwt_hs256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@python/d31_pyjwt_hs256/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d32_pyjwt_rs256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@python/d32_pyjwt_rs256/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d33_jose_es256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@python/d33_jose_es256/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d34_liboqs_ml_kem",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d35_liboqs_ml_dsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d36_bcrypt",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d37_argon2_cffi",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a01_rsa_alias",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 1,
+        "misses": [
+          "RSA@python/a01_rsa_alias/main.py:3"
+        ],
+        "false_positives": [
+          "RSA@python/a01_rsa_alias/main.py:1"
+        ]
+      },
+      {
+        "case": "a02_hashlib_alias",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a03_renamed_import",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a04_ec_renamed",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a05_pycryptodome_alias",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "3DES@python/a05_pycryptodome_alias/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a06_jwt_alg_constant",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@python/a06_jwt_alg_constant/main.py:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a07_function_alias",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a08_nacl_alias",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@python/a08_nacl_alias/main.py:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w01_hashlib_new",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w02_getattr",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w03_dispatch_table",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA2@python/w03_dispatch_table/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w04_helper_module",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w05_class_field",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w06_dataclass_default",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@python/w06_dataclass_default/main.py:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w07_partial",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w08_helper_class_file",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "c01_env_default",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "c02_config_file",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@python/c02_config_file/settings.json:4"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c03_toml_config",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA2@python/c03_toml_config/config.toml:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c04_cli_default",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "c05_env_jwt",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@python/c05_env_jwt/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "n01_comment",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n02_log_string",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 3,
+        "misses": [],
+        "false_positives": [
+          "EC@python/n02_log_string/main.py:7",
+          "SHA1@python/n02_log_string/main.py:7",
+          "3DES@python/n02_log_string/main.py:7"
+        ]
+      },
+      {
+        "case": "n03_misleading_names",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n04_docstring",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n05_lookalikes",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n06_secrets_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n07_encoding_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n08_checksums",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n09_jwt_no_verify",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      }
+    ],
+    "unclassified_findings": 5,
+    "redundant_findings": 13,
+    "out_of_corpus_findings": 0,
+    "cbom": {
+      "valid": true,
+      "errors": 0,
+      "first_error": null
+    }
+  },
+  "findings": [
+    {
+      "file": "python/d23_pycryptodome_md5/main.py",
+      "line": 1,
+      "family": "MD5",
+      "raw_rule": "MD5-001"
+    },
+    {
+      "file": "python/a02_hashlib_alias/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "MD5-001-5-12"
+    },
+    {
+      "file": "python/c04_cli_default/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "MD5-001-5-39"
+    },
+    {
+      "file": "python/d05_md5/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "MD5-001-5-11"
+    },
+    {
+      "file": "python/d23_pycryptodome_md5/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "MD5-001-5-11"
+    },
+    {
+      "file": "python/w01_hashlib_new/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "MD5-001-5-24"
+    },
+    {
+      "file": "python/w03_dispatch_table/main.py",
+      "line": 4,
+      "family": "MD5",
+      "raw_rule": "MD5-001-4-14"
+    },
+    {
+      "file": "python/w05_class_field/main.py",
+      "line": 12,
+      "family": "MD5",
+      "raw_rule": "MD5-001-12-15"
+    },
+    {
+      "file": "python/a01_rsa_alias/main.py",
+      "line": 1,
+      "family": "RSA",
+      "raw_rule": "RSA-001"
+    },
+    {
+      "file": "python/a03_renamed_import/main.py",
+      "line": 1,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001"
+    },
+    {
+      "file": "python/a04_ec_renamed/main.py",
+      "line": 1,
+      "family": "SECP384R1",
+      "raw_rule": "ECC-001"
+    },
+    {
+      "file": "python/d01_rsa_keygen/main.py",
+      "line": 1,
+      "family": "RSA",
+      "raw_rule": "RSA-001"
+    },
+    {
+      "file": "python/d03_ed25519/main.py",
+      "line": 1,
+      "family": "ed25519",
+      "raw_rule": "ECC-001"
+    },
+    {
+      "file": "python/d15_rsa_oaep/main.py",
+      "line": 2,
+      "family": "RSA",
+      "raw_rule": "RSA-001-2-63"
+    },
+    {
+      "file": "python/d15_rsa_oaep/main.py",
+      "line": 5,
+      "family": "RSA",
+      "raw_rule": "RSA-001-5-25"
+    },
+    {
+      "file": "python/d21_pycryptodome_rsa/main.py",
+      "line": 1,
+      "family": "RSA",
+      "raw_rule": "RSA-001"
+    },
+    {
+      "file": "python/d26_pycryptodome_ecc/main.py",
+      "line": 1,
+      "family": "ECC",
+      "raw_rule": "ECC-001"
+    },
+    {
+      "file": "python/a07_function_alias/main.py",
+      "line": 3,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-3-11"
+    },
+    {
+      "file": "python/c01_env_default/main.py",
+      "line": 4,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-4-45"
+    },
+    {
+      "file": "python/d01_rsa_keygen/main.py",
+      "line": 3,
+      "family": "RSA",
+      "raw_rule": "RSA-001-3-14"
+    },
+    {
+      "file": "python/d02_ec_keygen/main.py",
+      "line": 3,
+      "family": "SECP256R1",
+      "raw_rule": "ECC-001-3-41"
+    },
+    {
+      "file": "python/d03_ed25519/main.py",
+      "line": 3,
+      "family": "ed25519",
+      "raw_rule": "ECC-001-3-14"
+    },
+    {
+      "file": "python/d06_sha1/main.py",
+      "line": 5,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-5-11"
+    },
+    {
+      "file": "python/d11_triple_des/main.py",
+      "line": 5,
+      "family": "3DES",
+      "raw_rule": "3DES-001-5-27"
+    },
+    {
+      "file": "python/d19_ssl_ecdh_curve/main.py",
+      "line": 4,
+      "family": "prime256v1",
+      "raw_rule": "ECC-001-4-24"
+    },
+    {
+      "file": "python/d21_pycryptodome_rsa/main.py",
+      "line": 3,
+      "family": "RSA",
+      "raw_rule": "RSA-001-3-6"
+    },
+    {
+      "file": "python/d26_pycryptodome_ecc/main.py",
+      "line": 3,
+      "family": "ECC",
+      "raw_rule": "ECC-001-3-6"
+    },
+    {
+      "file": "python/n02_log_string/main.py",
+      "line": 7,
+      "family": "ECDSA",
+      "raw_rule": "ECC-001-7-29"
+    },
+    {
+      "file": "python/n02_log_string/main.py",
+      "line": 7,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-7-36"
+    },
+    {
+      "file": "python/n02_log_string/main.py",
+      "line": 7,
+      "family": "3DES",
+      "raw_rule": "3DES-001-7-45"
+    },
+    {
+      "file": "python/w02_getattr/main.py",
+      "line": 5,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-5-29"
+    },
+    {
+      "file": "python/w04_helper_module/main.py",
+      "line": 3,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-3-45"
+    },
+    {
+      "file": "python/w07_partial/main.py",
+      "line": 4,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-4-46"
+    },
+    {
+      "file": "python/d27_pycryptodome_blowfish/main.py",
+      "line": 1,
+      "family": "Blowfish",
+      "raw_rule": "BLOWFISH-001"
+    },
+    {
+      "file": "python/d27_pycryptodome_blowfish/main.py",
+      "line": 4,
+      "family": "Blowfish",
+      "raw_rule": "BLOWFISH-001-4-9"
+    },
+    {
+      "file": "python/d12_chacha20poly1305/main.py",
+      "line": 3,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-3-56"
+    },
+    {
+      "file": "python/d13_pyca_scrypt/main.py",
+      "line": 3,
+      "family": "scrypt",
+      "raw_rule": "KDF-SCRYPT-001-3-40"
+    },
+    {
+      "file": "python/d14_pyca_pbkdf2/main.py",
+      "line": 4,
+      "family": "PBKDF2",
+      "raw_rule": "KDF-PBKDF2-001-4-40"
+    },
+    {
+      "file": "python/d25_pycryptodome_chacha20/main.py",
+      "line": 1,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001"
+    },
+    {
+      "file": "python/d36_bcrypt/main.py",
+      "line": 1,
+      "family": "bcrypt",
+      "raw_rule": "KDF-BCRYPT-001"
+    },
+    {
+      "file": "python/d37_argon2_cffi/main.py",
+      "line": 1,
+      "family": "Argon2",
+      "raw_rule": "KDF-ARGON2-001"
+    },
+    {
+      "file": "python/w08_helper_class_file/vault.py",
+      "line": 3,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-3-56"
+    },
+    {
+      "file": "python/d12_chacha20poly1305/main.py",
+      "line": 5,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-5-7"
+    },
+    {
+      "file": "python/d13_pyca_scrypt/main.py",
+      "line": 7,
+      "family": "scrypt",
+      "raw_rule": "KDF-SCRYPT-001-7-10"
+    },
+    {
+      "file": "python/d14_pyca_pbkdf2/main.py",
+      "line": 8,
+      "family": "PBKDF2",
+      "raw_rule": "KDF-PBKDF2-001-8-10"
+    },
+    {
+      "file": "python/d16_hashlib_pbkdf2/main.py",
+      "line": 6,
+      "family": "PBKDF2",
+      "raw_rule": "KDF-PBKDF2-001-6-19"
+    },
+    {
+      "file": "python/d17_hashlib_scrypt/main.py",
+      "line": 6,
+      "family": "scrypt",
+      "raw_rule": "KDF-SCRYPT-001-6-19"
+    },
+    {
+      "file": "python/d18_sha3/main.py",
+      "line": 5,
+      "family": "SHA-3",
+      "raw_rule": "HASH-SHA3-001-5-19"
+    },
+    {
+      "file": "python/d25_pycryptodome_chacha20/main.py",
+      "line": 4,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-4-9"
+    },
+    {
+      "file": "python/d30_nacl_argon2/main.py",
+      "line": 7,
+      "family": "Argon2",
+      "raw_rule": "KDF-ARGON2-001-7-18"
+    },
+    {
+      "file": "python/d36_bcrypt/main.py",
+      "line": 5,
+      "family": "bcrypt",
+      "raw_rule": "KDF-BCRYPT-001-5-11"
+    },
+    {
+      "file": "python/w08_helper_class_file/vault.py",
+      "line": 8,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-8-21"
+    },
+    {
+      "file": "python/a01_rsa_alias/main.py",
+      "line": 3,
+      "family": "Hardcoded Key Size",
+      "raw_rule": "KEYSIZE-001-3-65"
+    },
+    {
+      "file": "python/d01_rsa_keygen/main.py",
+      "line": 3,
+      "family": "Hardcoded Key Size",
+      "raw_rule": "KEYSIZE-001-3-62"
+    },
+    {
+      "file": "python/d08_dh_params/main.py",
+      "line": 3,
+      "family": "Hardcoded Key Size",
+      "raw_rule": "KEYSIZE-001-3-49"
+    },
+    {
+      "file": "python/d34_liboqs_ml_kem/main.py",
+      "line": 3,
+      "family": "Post-Quantum Crypto Library",
+      "raw_rule": "PQC-LIB-001-3-5"
+    },
+    {
+      "file": "python/d34_liboqs_ml_kem/main.py",
+      "line": 3,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-3-5"
+    },
+    {
+      "file": "python/d35_liboqs_ml_dsa/main.py",
+      "line": 3,
+      "family": "Post-Quantum Crypto Library",
+      "raw_rule": "PQC-LIB-001-3-5"
+    },
+    {
+      "file": "python/d35_liboqs_ml_dsa/main.py",
+      "line": 3,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-3-5"
+    }
+  ]
+}

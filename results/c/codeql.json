@@ -755,13 +755,13 @@
     {
       "file": "c/d07_aes_gcm/main.c",
       "line": 11,
-      "family": "AES256",
+      "family": "GCM",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
       "file": "c/d07_aes_gcm/main.c",
       "line": 11,
-      "family": "GCM",
+      "family": "AES256",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {

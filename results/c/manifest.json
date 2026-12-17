@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T11:38:34Z",
+  "timestamp": "2026-12-17T11:51:53Z",
   "corpus_sha256": "000a3836d46b42710b4ec35461181b2c31663d1e6588dfc396749cd3e28ffcac",
   "language": "c",
   "cases": 64,
@@ -10,6 +10,10 @@
     "semgrep": "no c support",
     "cryptosweep": "no c support",
     "cbomkit": "no c support",
-    "codeql": "2.27.7 \u00b7 experimental crypto inventory"
+    "codeql": "2.27.7 \u00b7 experimental crypto inventory",
+    "oqs-scanner": "v2.2.1 \u00b7 ast-grep 0.51.4",
+    "cipherscope": "0.3.0",
+    "cryptoscan": "1.5.0",
+    "pqswitch": "1.0.10"
   }
 }

@@ -750,66 +750,6 @@
   },
   "findings": [
     {
-      "file": "python/a01_rsa_alias/main.py",
-      "line": 1,
-      "family": "RSA",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/a01_rsa_alias/main.py",
-      "line": 3,
-      "family": "RSA",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/a01_rsa_alias/main.py",
-      "line": 3,
-      "family": "RSA",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/d05_md5/main.py",
-      "line": 5,
-      "family": "MD5",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/w05_class_field/main.py",
-      "line": 9,
-      "family": "UNKNOWN",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/w05_class_field/main.py",
-      "line": 12,
-      "family": "MD5",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/w01_hashlib_new/main.py",
-      "line": 5,
-      "family": "MD5",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/c04_cli_default/main.py",
-      "line": 7,
-      "family": "UNKNOWN",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/d14_pyca_pbkdf2/main.py",
-      "line": 8,
-      "family": "SHA256",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/d14_pyca_pbkdf2/main.py",
-      "line": 4,
-      "family": "PBKDF2HMAC",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
       "file": "python/d08_dh_params/main.py",
       "line": 1,
       "family": "DIFFIEHELLMAN",
@@ -825,12 +765,6 @@
       "file": "python/d08_dh_params/main.py",
       "line": 3,
       "family": "DIFFIEHELLMAN",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/d18_sha3/main.py",
-      "line": 5,
-      "family": "SHA3256",
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
@@ -846,21 +780,39 @@
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
-      "file": "python/a03_renamed_import/main.py",
+      "file": "python/d01_rsa_keygen/main.py",
       "line": 1,
-      "family": "SHA1",
+      "family": "RSA",
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
-      "file": "python/a07_function_alias/main.py",
+      "file": "python/d01_rsa_keygen/main.py",
       "line": 3,
-      "family": "SHA1",
+      "family": "RSA",
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
-      "file": "python/a04_ec_renamed/main.py",
-      "line": 4,
-      "family": "SECP384R1",
+      "file": "python/d01_rsa_keygen/main.py",
+      "line": 3,
+      "family": "RSA",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/d07_aes_gcm/main.py",
+      "line": 3,
+      "family": "AES",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/d07_aes_gcm/main.py",
+      "line": 3,
+      "family": "GCM",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/w02_getattr/main.py",
+      "line": 5,
+      "family": "SHA1",
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
@@ -870,15 +822,51 @@
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
-      "file": "python/d13_pyca_scrypt/main.py",
+      "file": "python/d12_chacha20poly1305/main.py",
       "line": 3,
-      "family": "SCRYPT",
+      "family": "CHACHA20POLY1305",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/a04_ec_renamed/main.py",
+      "line": 4,
+      "family": "SECP384R1",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/d06_sha1/main.py",
+      "line": 5,
+      "family": "SHA1",
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
       "file": "python/a02_hashlib_alias/main.py",
       "line": 5,
       "family": "MD5",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/a07_function_alias/main.py",
+      "line": 3,
+      "family": "SHA1",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/d17_hashlib_scrypt/main.py",
+      "line": 6,
+      "family": "SCRYPT",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/d17_hashlib_scrypt/main.py",
+      "line": 6,
+      "family": "SCRYPT",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/w04_helper_module/main.py",
+      "line": 3,
+      "family": "SHA1",
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
@@ -894,63 +882,9 @@
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
-      "file": "python/d17_hashlib_scrypt/main.py",
-      "line": 6,
-      "family": "SCRYPT",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/d17_hashlib_scrypt/main.py",
-      "line": 6,
-      "family": "SCRYPT",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
       "file": "python/d02_ec_keygen/main.py",
       "line": 3,
       "family": "SECP256R1",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/w04_helper_module/main.py",
-      "line": 3,
-      "family": "SHA1",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/c03_toml_config/main.py",
-      "line": 9,
-      "family": "UNKNOWN",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/d12_chacha20poly1305/main.py",
-      "line": 3,
-      "family": "CHACHA20POLY1305",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/d09_sha256/main.py",
-      "line": 5,
-      "family": "SHA256",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/d01_rsa_keygen/main.py",
-      "line": 1,
-      "family": "RSA",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/d01_rsa_keygen/main.py",
-      "line": 3,
-      "family": "RSA",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/d01_rsa_keygen/main.py",
-      "line": 3,
-      "family": "RSA",
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
@@ -984,15 +918,87 @@
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
-      "file": "python/d07_aes_gcm/main.py",
-      "line": 3,
-      "family": "AES",
+      "file": "python/w01_hashlib_new/main.py",
+      "line": 5,
+      "family": "MD5",
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
-      "file": "python/d07_aes_gcm/main.py",
+      "file": "python/d09_sha256/main.py",
+      "line": 5,
+      "family": "SHA256",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/d18_sha3/main.py",
+      "line": 5,
+      "family": "SHA3256",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/d13_pyca_scrypt/main.py",
       "line": 3,
-      "family": "GCM",
+      "family": "SCRYPT",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/a01_rsa_alias/main.py",
+      "line": 1,
+      "family": "RSA",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/a01_rsa_alias/main.py",
+      "line": 3,
+      "family": "RSA",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/a01_rsa_alias/main.py",
+      "line": 3,
+      "family": "RSA",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/w05_class_field/main.py",
+      "line": 9,
+      "family": "UNKNOWN",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/w05_class_field/main.py",
+      "line": 12,
+      "family": "MD5",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/d14_pyca_pbkdf2/main.py",
+      "line": 8,
+      "family": "SHA256",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/d14_pyca_pbkdf2/main.py",
+      "line": 4,
+      "family": "PBKDF2HMAC",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/d05_md5/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/c04_cli_default/main.py",
+      "line": 7,
+      "family": "UNKNOWN",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/c03_toml_config/main.py",
+      "line": 9,
+      "family": "UNKNOWN",
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
@@ -1008,14 +1014,8 @@
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {
-      "file": "python/d06_sha1/main.py",
-      "line": 5,
-      "family": "SHA1",
-      "raw_rule": "python/AllCryptoAlgorithms"
-    },
-    {
-      "file": "python/w02_getattr/main.py",
-      "line": 5,
+      "file": "python/a03_renamed_import/main.py",
+      "line": 1,
       "family": "SHA1",
       "raw_rule": "python/AllCryptoAlgorithms"
     },

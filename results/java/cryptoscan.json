@@ -1,0 +1,1086 @@
+{
+  "scanner": "cryptoscan",
+  "version": "1.5.0",
+  "score": {
+    "overall": {
+      "tp": 25,
+      "fp": 7,
+      "fn": 46,
+      "precision": 0.78125,
+      "recall": 0.352112676056338,
+      "f1": 0.48543689320388345
+    },
+    "categories": {
+      "direct": {
+        "tp": 14,
+        "fp": 5,
+        "fn": 31,
+        "precision": 0.7368421052631579,
+        "recall": 0.3111111111111111,
+        "f1": 0.4375
+      },
+      "alias": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "f1": 0.6
+      },
+      "wrapper": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.4666666666666667,
+        "f1": 0.6363636363636364
+      },
+      "runtime-config": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "negative": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "cases": [
+      {
+        "case": "d01_rsa_keygen",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d02_ec_keygen",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d03_ed25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d04_x25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@java/d04_x25519/Main.java:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d05_md5",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d06_sha1",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d07_aes_gcm",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d08_dh_params",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "DH@java/d08_dh_params/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d09_sha256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA2@java/d09_sha256/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d10_hmac",
+        "category": "direct",
+        "tp": 1,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA2@java/d10_hmac/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d11_triple_des",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 2,
+        "misses": [
+          "3DES@java/d11_triple_des/Main.java:9"
+        ],
+        "false_positives": [
+          "DES@java/d11_triple_des/Main.java:8",
+          "DES@java/d11_triple_des/Main.java:9"
+        ]
+      },
+      {
+        "case": "d12_ml_kem",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d13_ml_dsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d14_rsa_signature",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "RSA@java/d14_rsa_signature/Main.java:9",
+          "SHA2@java/d14_rsa_signature/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d15_bc_provider_aes",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d16_bc_rsa_keygen",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@java/d16_bc_rsa_keygen/Main.java:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d17_bc_sha256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA2@java/d17_bc_sha256/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d18_bc_md5",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "MD5@java/d18_bc_md5/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d19_bc_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/d19_bc_aes_gcm/Main.java:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d20_bc_ecdsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d21_bc_ed25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@java/d21_bc_ed25519/Main.java:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d22_bc_x25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@java/d22_bc_x25519/Main.java:14"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d23_bc_hmac_sha1",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/d23_bc_hmac_sha1/Main.java:9",
+          "SHA1@java/d23_bc_hmac_sha1/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d24_bc_chacha20poly1305",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d25_bc_ml_kem",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d26_bc_ml_dsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d27_bc_desede",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "3DES@java/d27_bc_desede/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d28_spring_bcrypt",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 1,
+        "misses": [
+          "BCRYPT@java/d28_spring_bcrypt/Main.java:7"
+        ],
+        "false_positives": [
+          "BCRYPT@java/d28_spring_bcrypt/Main.java:3"
+        ]
+      },
+      {
+        "case": "d29_spring_pbkdf2",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "PBKDF2@java/d29_spring_pbkdf2/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d30_spring_scrypt",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 1,
+        "misses": [
+          "SCRYPT@java/d30_spring_scrypt/Main.java:7"
+        ],
+        "false_positives": [
+          "SCRYPT@java/d30_spring_scrypt/Main.java:3"
+        ]
+      },
+      {
+        "case": "d31_spring_argon2",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 1,
+        "misses": [
+          "ARGON2@java/d31_spring_argon2/Main.java:7"
+        ],
+        "false_positives": [
+          "ARGON2@java/d31_spring_argon2/Main.java:3"
+        ]
+      },
+      {
+        "case": "d32_spring_encryptors",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/d32_spring_encryptors/Main.java:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d33_jjwt_hs256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/d33_jjwt_hs256/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d34_jjwt_rs256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@java/d34_jjwt_rs256/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d35_jjwt_eddsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@java/d35_jjwt_eddsa/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d36_jjwt_jwe_a256gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/d36_jjwt_jwe_a256gcm/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d37_auth0_hmac256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/d37_auth0_hmac256/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d38_auth0_ecdsa256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@java/d38_auth0_ecdsa256/Main.java:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d39_nimbus_hs256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/d39_nimbus_hs256/Main.java:13"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d40_nimbus_rs256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@java/d40_nimbus_rs256/Main.java:13"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d41_nimbus_jwe_rsa_oaep",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "RSA@java/d41_nimbus_jwe_rsa_oaep/Main.java:14",
+          "AES@java/d41_nimbus_jwe_rsa_oaep/Main.java:15"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a01_constant",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a02_nested_constants",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/a02_nested_constants/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a03_fully_qualified",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a04_key_algorithm",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/a04_key_algorithm/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a05_bc_fully_qualified",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RC4@java/a05_bc_fully_qualified/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a06_jjwt_alg_constant",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/a06_jjwt_alg_constant/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a07_instance_field_literal",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w01_helper_method",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w02_reflection",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w03_dispatch_enum",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA2@java/w03_dispatch_enum/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w04_helper_class",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w05_bc_digest_factory",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "SHA1@java/w05_bc_digest_factory/Main.java:20",
+          "SHA2@java/w05_bc_digest_factory/Main.java:21"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w06_spring_delegating",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "BCRYPT@java/w06_spring_delegating/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w07_field_constructor",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w08_field_setter",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "DES@java/w08_field_setter/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w09_static_field_init",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@java/w09_static_field_init/Main.java:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w10_field_builder",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w11_field_record",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@java/w11_field_record/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w12_field_other_class",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "PBKDF2@java/w12_field_other_class/Settings.java:4"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c01_env_default",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@java/c01_env_default/Main.java:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c02_properties_file",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "DES@java/c02_properties_file/crypto.properties:2"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c03_jwt_alg_properties",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@java/c03_jwt_alg_properties/jwt.properties:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "n01_comment",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n02_log_string",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 2,
+        "misses": [],
+        "false_positives": [
+          "MD5@java/n02_log_string/Main.java:10",
+          "RSA@java/n02_log_string/Main.java:9"
+        ]
+      },
+      {
+        "case": "n03_misleading_names",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n04_javadoc",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n05_lookalikes",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n06_bc_utilities_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n07_jwt_decode_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      }
+    ],
+    "unclassified_findings": 14,
+    "redundant_findings": 2,
+    "out_of_corpus_findings": 0,
+    "cbom": {
+      "valid": true,
+      "errors": 0,
+      "first_error": null
+    }
+  },
+  "findings": [
+    {
+      "file": "java/a07_instance_field_literal/Main.java",
+      "line": 6,
+      "family": "MD5",
+      "raw_rule": "MD5-001-6-46"
+    },
+    {
+      "file": "java/c01_env_default/Main.java",
+      "line": 9,
+      "family": "Weak Certificate Signature (SHA-1)",
+      "raw_rule": "CERT-SIGALG-WEAK-001-9-79"
+    },
+    {
+      "file": "java/d05_md5/Main.java",
+      "line": 7,
+      "family": "MD5",
+      "raw_rule": "MD5-001-7-19"
+    },
+    {
+      "file": "java/d11_triple_des/Main.java",
+      "line": 8,
+      "family": "DES",
+      "raw_rule": "DES-001-8-44"
+    },
+    {
+      "file": "java/n02_log_string/Main.java",
+      "line": 10,
+      "family": "MD5",
+      "raw_rule": "MD5-001-10-44"
+    },
+    {
+      "file": "java/w01_helper_method/Main.java",
+      "line": 11,
+      "family": "MD5",
+      "raw_rule": "MD5-001-11-35"
+    },
+    {
+      "file": "java/w02_reflection/Main.java",
+      "line": 9,
+      "family": "Weak Cipher Suite",
+      "raw_rule": "CIPHER-001-9-15"
+    },
+    {
+      "file": "java/w02_reflection/Main.java",
+      "line": 9,
+      "family": "RC4",
+      "raw_rule": "RC4-001-9-46"
+    },
+    {
+      "file": "java/w03_dispatch_enum/Main.java",
+      "line": 7,
+      "family": "MD5",
+      "raw_rule": "MD5-001-7-16"
+    },
+    {
+      "file": "java/w09_static_field_init/Main.java",
+      "line": 10,
+      "family": "Weak Certificate Signature (SHA-1)",
+      "raw_rule": "CERT-SIGALG-WEAK-001-10-30"
+    },
+    {
+      "file": "java/a01_constant/Main.java",
+      "line": 6,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-6-51"
+    },
+    {
+      "file": "java/a03_fully_qualified/Main.java",
+      "line": 5,
+      "family": "DSA",
+      "raw_rule": "DSA-001-5-32"
+    },
+    {
+      "file": "java/d01_rsa_keygen/Main.java",
+      "line": 7,
+      "family": "RSA",
+      "raw_rule": "RSA-001-7-61"
+    },
+    {
+      "file": "java/d02_ec_keygen/Main.java",
+      "line": 9,
+      "family": "secp256r1",
+      "raw_rule": "ECC-001-9-47"
+    },
+    {
+      "file": "java/d03_ed25519/Main.java",
+      "line": 7,
+      "family": "Ed25519",
+      "raw_rule": "ECC-001-7-61"
+    },
+    {
+      "file": "java/d06_sha1/Main.java",
+      "line": 7,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-7-19"
+    },
+    {
+      "file": "java/d20_bc_ecdsa/Main.java",
+      "line": 13,
+      "family": "secp256r1",
+      "raw_rule": "ECC-001-13-60"
+    },
+    {
+      "file": "java/n02_log_string/Main.java",
+      "line": 9,
+      "family": "RSA",
+      "raw_rule": "RSA-001-9-37"
+    },
+    {
+      "file": "java/w07_field_constructor/Main.java",
+      "line": 7,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-7-36"
+    },
+    {
+      "file": "java/c03_jwt_alg_properties/Main.java",
+      "line": 4,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-4-32"
+    },
+    {
+      "file": "java/d34_jjwt_rs256/Main.java",
+      "line": 4,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-4-32"
+    },
+    {
+      "file": "java/d35_jjwt_eddsa/Main.java",
+      "line": 4,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-4-32"
+    },
+    {
+      "file": "java/c03_jwt_alg_properties/Main.java",
+      "line": 13,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-13-8"
+    },
+    {
+      "file": "java/d14_rsa_signature/Main.java",
+      "line": 9,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-9-45"
+    },
+    {
+      "file": "java/d34_jjwt_rs256/Main.java",
+      "line": 9,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-9-8"
+    },
+    {
+      "file": "java/d35_jjwt_eddsa/Main.java",
+      "line": 9,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-9-8"
+    },
+    {
+      "file": "java/w09_static_field_init/Main.java",
+      "line": 7,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-7-26"
+    },
+    {
+      "file": "java/w09_static_field_init/Main.java",
+      "line": 15,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-15-46"
+    },
+    {
+      "file": "java/d11_triple_des/Main.java",
+      "line": 9,
+      "family": "DES",
+      "raw_rule": "DES-001-9-39"
+    },
+    {
+      "file": "java/w10_field_builder/Main.java",
+      "line": 8,
+      "family": "AES-ECB",
+      "raw_rule": "AES-ECB-8-62"
+    },
+    {
+      "file": "java/d24_bc_chacha20poly1305/Main.java",
+      "line": 3,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-3-37"
+    },
+    {
+      "file": "java/d28_spring_bcrypt/Main.java",
+      "line": 3,
+      "family": "bcrypt",
+      "raw_rule": "KDF-BCRYPT-001-3-43"
+    },
+    {
+      "file": "java/d30_spring_scrypt/Main.java",
+      "line": 3,
+      "family": "scrypt",
+      "raw_rule": "KDF-SCRYPT-001-3-43"
+    },
+    {
+      "file": "java/d31_spring_argon2/Main.java",
+      "line": 3,
+      "family": "Argon2",
+      "raw_rule": "KDF-ARGON2-001-3-43"
+    },
+    {
+      "file": "java/d10_hmac/Main.java",
+      "line": 8,
+      "family": "HMAC-SHA2",
+      "raw_rule": "MAC-HMAC-SHA2-001-8-35"
+    },
+    {
+      "file": "java/d24_bc_chacha20poly1305/Main.java",
+      "line": 9,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-9-8"
+    },
+    {
+      "file": "java/w04_helper_class/Seal.java",
+      "line": 8,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-8-45"
+    },
+    {
+      "file": "java/w04_helper_class/Seal.java",
+      "line": 8,
+      "family": "Poly1305",
+      "raw_rule": "MAC-POLY1305-001-8-54"
+    },
+    {
+      "file": "java/w04_helper_class/Seal.java",
+      "line": 11,
+      "family": "ChaCha20",
+      "raw_rule": "SYM-CHACHA20-001-11-44"
+    },
+    {
+      "file": "java/d04_x25519/Main.java",
+      "line": 4,
+      "family": "Certificate Key Usage",
+      "raw_rule": "CERT-KEYUSAGE-001-4-20"
+    },
+    {
+      "file": "java/d07_aes_gcm/Main.java",
+      "line": 13,
+      "family": "AES-GCM",
+      "raw_rule": "SYM-AESGCM-001-13-39"
+    },
+    {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 12,
+      "family": "AES-GCM",
+      "raw_rule": "SYM-AESGCM-001-12-39"
+    },
+    {
+      "file": "java/d04_x25519/Main.java",
+      "line": 11,
+      "family": "Certificate Key Usage",
+      "raw_rule": "CERT-KEYUSAGE-001-11-8"
+    },
+    {
+      "file": "java/d12_ml_kem/Main.java",
+      "line": 7,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-7-61"
+    },
+    {
+      "file": "java/d13_ml_dsa/Main.java",
+      "line": 7,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-7-61"
+    },
+    {
+      "file": "java/d25_bc_ml_kem/Main.java",
+      "line": 12,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-12-86"
+    },
+    {
+      "file": "java/d26_bc_ml_dsa/Main.java",
+      "line": 12,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-12-86"
+    },
+    {
+      "file": "java/n07_jwt_decode_only/Main.java",
+      "line": 9,
+      "family": "Certificate Subject/Issuer",
+      "raw_rule": "CERT-SUBJECT-001-9-77"
+    }
+  ]
+}

@@ -1,0 +1,904 @@
+{
+  "scanner": "cryptoscan",
+  "version": "1.5.0",
+  "score": {
+    "overall": {
+      "tp": 18,
+      "fp": 2,
+      "fn": 48,
+      "precision": 0.9,
+      "recall": 0.2727272727272727,
+      "f1": 0.41860465116279066
+    },
+    "categories": {
+      "direct": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 35,
+        "precision": 1.0,
+        "recall": 0.2708333333333333,
+        "f1": 0.4262295081967213
+      },
+      "alias": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857
+      },
+      "wrapper": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.2222222222222222,
+        "f1": 0.3636363636363636
+      },
+      "runtime-config": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "negative": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "cases": [
+      {
+        "case": "d01_rsa_keygen",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d02_ec_keygen",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d03_ed25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d04_x25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@c/d04_x25519/main.c:6"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d05_md5_legacy",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d06_sha1_evp",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA1@c/d06_sha1_evp/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d07_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/d07_aes_gcm/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d08_sha256_oneshot",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA2@c/d08_sha256_oneshot/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d09_hmac_sha256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "HMAC@c/d09_hmac_sha256/main.c:11",
+          "SHA2@c/d09_hmac_sha256/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d10_triple_des",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "3DES@c/d10_triple_des/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d11_des_legacy",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "DES@c/d11_des_legacy/main.c:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d12_rc4",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RC4@c/d12_rc4/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d13_ml_kem",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d14_ml_dsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d15_sha3",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA3@c/d15_sha3/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d16_pbkdf2",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "PBKDF2@c/d16_pbkdf2/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d17_chacha20_poly1305",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@c/d17_chacha20_poly1305/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d18_dh_params",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "DH@c/d18_dh_params/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d19_ecdsa_legacy",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d20_rsa_legacy",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d21_cipher_fetch",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/d21_cipher_fetch/main.c:6"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d22_tls_hybrid_groups",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d22_tls_hybrid_groups/main.c:10",
+          "X25519@c/d22_tls_hybrid_groups/main.c:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d23_sodium_box",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@c/d23_sodium_box/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d24_sodium_sign",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@c/d24_sodium_sign/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d25_sodium_xchacha20",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@c/d25_sodium_xchacha20/main.c:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d26_sodium_aes256gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/d26_sodium_aes256gcm/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d27_sodium_argon2id",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ARGON2@c/d27_sodium_argon2id/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d28_sodium_scrypt",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SCRYPT@c/d28_sodium_scrypt/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d29_sodium_hmac_sha256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "HMAC@c/d29_sodium_hmac_sha256/main.c:8",
+          "SHA2@c/d29_sodium_hmac_sha256/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d30_sodium_kx",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@c/d30_sodium_kx/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d31_wolf_rsa_keygen",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d32_wolf_ecc_keygen",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d33_wolf_ed25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d34_wolf_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/d34_wolf_aes_gcm/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d35_wolf_des3",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "3DES@c/d35_wolf_des3/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d36_wolf_md5",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "MD5@c/d36_wolf_md5/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d37_wolf_sha3",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA3@c/d37_wolf_sha3/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d38_wolf_hmac",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "HMAC@c/d38_wolf_hmac/main.c:9",
+          "SHA2@c/d38_wolf_hmac/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d39_wolf_pbkdf2",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "PBKDF2@c/d39_wolf_pbkdf2/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d40_wolf_chacha20_poly1305",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d41_wolf_ml_kem",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d41_wolf_ml_kem/main.c:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d42_wolf_tls_hybrid",
+        "category": "direct",
+        "tp": 1,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d42_wolf_tls_hybrid/main.c:9",
+          "X25519@c/d42_wolf_tls_hybrid/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a01_macro",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA1@c/a01_macro/main.c:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a02_string_constant",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a03_function_pointer",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "MD5@c/a03_function_pointer/main.c:6"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a04_nid",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA1@c/a04_nid/main.c:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a05_wolf_hash_type",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA1@c/a05_wolf_hash_type/main.c:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a06_sodium_macro",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/a06_sodium_macro/main.c:4"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w01_helper_func",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "MD5@c/w01_helper_func/main.c:15"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w02_helper_file",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w03_dispatch_table",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "MD5@c/w03_dispatch_table/main.c:11",
+          "SHA2@c/w03_dispatch_table/main.c:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w04_struct_field",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "3DES@c/w04_struct_field/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w05_name_param",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w06_sodium_helper_file",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@c/w06_sodium_helper_file/vault.c:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w07_wolf_hmac_param",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "HMAC@c/w07_wolf_hmac_param/main.c:15",
+          "MD5@c/w07_wolf_hmac_param/main.c:15"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c01_env_default",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "c02_config_file",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/c02_config_file/crypto.conf:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c03_env_wolf_groups",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n01_comment",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n02_log_string",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 2,
+        "misses": [],
+        "false_positives": [
+          "RSA@c/n02_log_string/main.c:4",
+          "SHA1@c/n02_log_string/main.c:4"
+        ]
+      },
+      {
+        "case": "n03_misleading_names",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n04_rand_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n05_encoding_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n06_sodium_utils_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      }
+    ],
+    "unclassified_findings": 3,
+    "redundant_findings": 5,
+    "out_of_corpus_findings": 0,
+    "cbom": {
+      "valid": true,
+      "errors": 0,
+      "first_error": null
+    }
+  },
+  "findings": [
+    {
+      "file": "c/d05_md5_legacy/main.c",
+      "line": 9,
+      "family": "MD5",
+      "raw_rule": "MD5-001-9-4"
+    },
+    {
+      "file": "c/d21_cipher_fetch/main.c",
+      "line": 6,
+      "family": "Weak Cipher Suite",
+      "raw_rule": "CIPHER-001-6-16"
+    },
+    {
+      "file": "c/c01_env_default/main.c",
+      "line": 11,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-11-16"
+    },
+    {
+      "file": "c/c03_env_wolf_groups/main.c",
+      "line": 9,
+      "family": "secp256r1",
+      "raw_rule": "ECC-001-9-34"
+    },
+    {
+      "file": "c/d01_rsa_keygen/main.c",
+      "line": 6,
+      "family": "RSA",
+      "raw_rule": "RSA-001-6-51"
+    },
+    {
+      "file": "c/d02_ec_keygen/main.c",
+      "line": 6,
+      "family": "P-256",
+      "raw_rule": "ECC-001-6-57"
+    },
+    {
+      "file": "c/d03_ed25519/main.c",
+      "line": 6,
+      "family": "ED25519",
+      "raw_rule": "ECC-001-6-51"
+    },
+    {
+      "file": "c/d20_rsa_legacy/main.c",
+      "line": 7,
+      "family": "RSA",
+      "raw_rule": "RSA-001-7-4"
+    },
+    {
+      "file": "c/d20_rsa_legacy/main.c",
+      "line": 10,
+      "family": "RSA",
+      "raw_rule": "RSA-001-10-29"
+    },
+    {
+      "file": "c/d20_rsa_legacy/main.c",
+      "line": 14,
+      "family": "RSA",
+      "raw_rule": "RSA-001-14-13"
+    },
+    {
+      "file": "c/n02_log_string/main.c",
+      "line": 4,
+      "family": "RSA",
+      "raw_rule": "RSA-001-4-30"
+    },
+    {
+      "file": "c/n02_log_string/main.c",
+      "line": 4,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-4-52"
+    },
+    {
+      "file": "c/w02_helper_file/keys.c",
+      "line": 4,
+      "family": "P-384",
+      "raw_rule": "ECC-001-4-48"
+    },
+    {
+      "file": "c/d05_md5_legacy/main.c",
+      "line": 3,
+      "family": "MD5",
+      "raw_rule": "MD5-001-3-18"
+    },
+    {
+      "file": "c/d19_ecdsa_legacy/main.c",
+      "line": 4,
+      "family": "ecdsa",
+      "raw_rule": "ECC-001-4-18"
+    },
+    {
+      "file": "c/d20_rsa_legacy/main.c",
+      "line": 4,
+      "family": "RSA",
+      "raw_rule": "RSA-001-4-18"
+    },
+    {
+      "file": "c/d20_rsa_legacy/main.c",
+      "line": 12,
+      "family": "RSA",
+      "raw_rule": "RSA-001-12-28"
+    },
+    {
+      "file": "c/d31_wolf_rsa_keygen/main.c",
+      "line": 3,
+      "family": "RSA",
+      "raw_rule": "RSA-001-3-28"
+    },
+    {
+      "file": "c/d32_wolf_ecc_keygen/main.c",
+      "line": 2,
+      "family": "ecc",
+      "raw_rule": "ECC-001-2-28"
+    },
+    {
+      "file": "c/d33_wolf_ed25519/main.c",
+      "line": 2,
+      "family": "ed25519",
+      "raw_rule": "ECC-001-2-28"
+    },
+    {
+      "file": "c/d42_wolf_tls_hybrid/main.c",
+      "line": 10,
+      "family": "AES-GCM",
+      "raw_rule": "SYM-AESGCM-001-10-44"
+    },
+    {
+      "file": "c/d40_wolf_chacha20_poly1305/main.c",
+      "line": 2,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-2-28"
+    },
+    {
+      "file": "c/a02_string_constant/main.c",
+      "line": 5,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-5-36"
+    },
+    {
+      "file": "c/d13_ml_kem/main.c",
+      "line": 6,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-6-51"
+    },
+    {
+      "file": "c/d14_ml_dsa/main.c",
+      "line": 6,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-6-51"
+    },
+    {
+      "file": "c/d22_tls_hybrid_groups/main.c",
+      "line": 10,
+      "family": "Hybrid-KEM",
+      "raw_rule": "HYBRID-001-10-40"
+    },
+    {
+      "file": "c/w05_name_param/main.c",
+      "line": 10,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-10-28"
+    },
+    {
+      "file": "c/d42_wolf_tls_hybrid/main.c",
+      "line": 10,
+      "family": "TLS",
+      "raw_rule": "TLS-002-10-38"
+    }
+  ]
+}
