@@ -139,7 +139,7 @@ Full diagram and the reasoning behind each design decision: [docs/architecture.m
 <summary><b>Run the regex baseline</b> (Python 3.10+, stdlib only)</summary>
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/staraysiv/groundtruth-pqc.git
 cd groundtruth-pqc
 python3 test_cryptoscan.py
 python3 cryptoscan.py code <dir>
