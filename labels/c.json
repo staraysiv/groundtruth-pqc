@@ -260,7 +260,8 @@
      "file": "main.c",
      "anchor": [
       "\"DH\", NULL",
-      "openssl/dh.h"
+      "openssl/dh.h",
+      "EVP_PKEY_CTX_set_dh_paramgen_prime_len("
      ],
      "family": "DH",
      "primitive": "key-agreement"

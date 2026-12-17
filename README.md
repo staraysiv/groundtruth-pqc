@@ -7,7 +7,7 @@
 **The answer key for post-quantum cryptography scanners.**<br>
 An open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM.
 
-![status](https://img.shields.io/badge/status-v0.8%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%20C%20%C2%B7%204%20scanners-orange)
+![status](https://img.shields.io/badge/status-v0.9%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%20C%20%C2%B7%205%20scanners-orange)
 ![scope](https://img.shields.io/badge/scope-source%20code%20crypto%20discovery-0a8c99)
 ![output](https://img.shields.io/badge/scores-CycloneDX%20CBOM-2ea44f)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
@@ -101,16 +101,17 @@ In Go the package is the algorithm (`crypto/md5`, `crypto/rsa`), so a finding on
 </details>
 
 <details open>
-<summary><b>Leaderboard: C</b> (v0.8: 38 cases, 36 labelled assets; OpenSSL 3.5, including ML-KEM, ML-DSA and the X25519MLKEM768 TLS group)</summary>
+<summary><b>Leaderboard: C</b> (v0.9: 38 cases, 36 labelled assets; OpenSSL 3.5, including ML-KEM, ML-DSA and the X25519MLKEM768 TLS group)</summary>
 
 | Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
+| CodeQL + C/C++ crypto inventory query | 2.27.7 | 93% | 39% | 55% | 50% | 25% | 17% | 0% | 0 | — |
 | regex baseline | this repo | 76% | 36% | 49% | 42% | 0% | 33% | 50% | 4 | — |
 | CBOMkit | action v2.4.0 | no C support | | | | | | | | |
 | cryptosweep | 0.2.0 · `57e542a` | no C support | | | | | | | | |
 | Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | no C crypto rules | | | | | | | | |
 
-None of the three real scanners reads C crypto, so the C answer key is ready for the C-capable tools that come next. An `#include` of a single-algorithm header (`openssl/md5.h`) counts as well as the call.
+CodeQL runs its experimental `cpp/quantum-readiness/cbom/all-cryptographic-algorithms` query; its one false positive is 3DES reported as DES. The other three real scanners don't read C crypto. An `#include` of a single-algorithm header (`openssl/md5.h`) counts as well as the call.
 
 </details>
 
@@ -156,7 +157,7 @@ Category columns are recall. Regenerate with `python3 -m harness.run --lang java
 - **Misuse rules are not an inventory.** Semgrep's JWT rules fired twice on these cases: once correctly (a token decoded without verification) and once wrongly, calling an AES-GCM encrypted token "unsigned". Neither names an algorithm, so neither counts.
 - **An independent corpus agrees, and finds a gap in ours.** On CryptoAPI-Bench the four tools rank exactly as on our Java answer key. But CBOMkit, which follows algorithms through method calls and across classes (39 of 46), loses them once they pass through a class field (3 of 21). Our answer key had no field-flow case, so v0.6 adds seven. They confirm it: CBOMkit finds an algorithm held in a static field or a field set where it's declared (3 of 8 assets), and loses it when the value arrives through a constructor, a setter, a builder, a record or a field in another class. CBOMkit also never reported MD4, even when called directly.
 - **In Go, plain text search goes surprisingly far.** Go names the package after the algorithm, so the regex baseline caught every import alias and 4 of 5 wrappers, where cryptosweep caught 0 and 1. cryptosweep's Go rules cover asymmetric keys and weak hashes and ciphers, but not AES, SHA-256, HMAC, SHA-3 or the KDFs.
-- **C, the language OpenSSL is written in, has no coverage at all.** CBOMkit, cryptosweep and the Semgrep rules don't scan C crypto, so the only score on the C answer key is the regex baseline's. Most TLS stacks, VPNs and embedded firmware are C, and OpenSSL 3.5 already ships ML-KEM, ML-DSA and hybrid TLS groups.
+- **C, the language OpenSSL is written in, is barely covered.** CBOMkit, cryptosweep and the Semgrep rules don't scan C crypto at all. CodeQL's C/C++ inventory query does, and beats the naive regex only narrowly (F1 55% vs 49%). It finds algorithm constructors such as `EVP_sha256()` and the legacy `MD5()` and `RSA_generate_key_ex`, but none of the algorithms OpenSSL 3 selects by name (`EVP_PKEY_Q_keygen(..., "ML-KEM-768")`, `EVP_CIPHER_fetch`), so it misses RSA, EC, Ed25519, X25519, ML-KEM, ML-DSA and the hybrid TLS group in modern code.
 - **Nobody handles runtime config.** An algorithm in an environment-variable default, a JWT setting, a `.properties` file or a numeric HPKE id in JSON went unseen by every real tool in every language it scans.
 
 The corpus is small, so treat these as early signals, not verdicts.
@@ -185,7 +186,7 @@ The corpus is small, so treat these as early signals, not verdicts.
 ┌────────────────────▼─────────────────────────────────────────────┐
 │                         Harness (harness/)                       │
 │   pinned versions · one container per scanner · network off      │
-│   adapters: CBOMkit · Semgrep · cryptosweep · regex baseline     │
+│   adapters: CBOMkit · CodeQL · Semgrep · cryptosweep · regex     │
 └────────────────────┬─────────────────────────────────────────────┘
                      │ raw scanner output            labels ───┐
 ┌────────────────────▼─────────────────────────────────────────▼───┐
@@ -232,6 +233,7 @@ git clone --depth 1 https://github.com/semgrep/semgrep-rules vendor/semgrep-rule
 git clone https://github.com/maximilliangrand/cryptosweep vendor/cryptosweep
 docker build -f harness/docker/cryptosweep.Dockerfile -t groundtruth/cryptosweep:$(git -C vendor/cryptosweep rev-parse --short HEAD) .
 docker pull ghcr.io/cbomkit/cbomkit-action:v2.4.0
+# CodeQL for C: see the setup note in harness/adapters/codeql.py (879 MB bundle, checksum-verified)
 sh harness/fetch_java_deps.sh   # 6 pinned jars from Maven Central, SHA-1 checked; Java cases compile against them
 git clone https://github.com/CryptoAPI-Bench/CryptoAPI-Bench vendor/cryptoapi-bench && git -C vendor/cryptoapi-bench checkout -q e6b6b50  # cross-check only
 
@@ -248,7 +250,7 @@ CBOMkit and cryptosweep run in Docker with `--network none`, at pinned versions.
 
 ## Status & roadmap
 
-groundtruth-pqc is at **v0.8**: Python, Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries), Go and C (OpenSSL 3.5) answer keys, a CryptoAPI-Bench cross-check, scorer and harness work end to end, with four scanners scored per language and CBOMs checked against the CycloneDX 1.6 schema.
+groundtruth-pqc is at **v0.8**: Python, Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries), Go and C (OpenSSL 3.5) answer keys, a CryptoAPI-Bench cross-check, scorer and harness work end to end, with five scanners scored on the languages they support and CBOMs checked against the CycloneDX 1.6 schema.
 
 - [x] **Problem framing:** gap confirmed against the 2026 literature.
 - [x] **Architecture:** answer key → harness → scoring → leaderboard.
@@ -267,7 +269,8 @@ groundtruth-pqc is at **v0.8**: Python, Java (JCA, Bouncy Castle, Spring Securit
 - [x] **Field-flow cases:** 7 cases where the algorithm travels through a class field, the gap the cross-check found.
 - [x] **Go answer key:** 35 cases on the Go 1.27 standard library, including ML-KEM, ML-DSA and hybrid HPKE.
 - [x] **C answer key:** 38 cases on OpenSSL 3.5, EVP and legacy APIs, including ML-KEM, ML-DSA and hybrid TLS groups.
-- [ ] **C-capable scanners:** none of the current four reads C crypto.
+- [x] **C-capable scanner:** CodeQL with its C/C++ crypto inventory query.
+- [ ] **CodeQL on the other languages:** its Python and Java crypto queries.
 - [ ] **More libraries:** Go's `golang.org/x/crypto`, libsodium, wolfSSL.
 - [ ] **More scanners:** Open Quantum Secure, mirasec, qscan and others, via community adapters.
 
@@ -290,6 +293,8 @@ Scanners are downloaded by you and run as-is; none of their code is committed he
 | Semgrep community rules | Semgrep Rules License v1.0 | **source-available, not OSI open source**; used unmodified, never redistributed |
 | CBOMkit / cbomkit-action | Apache-2.0 | bundles SonarSource components under LGPL-3.0 |
 | cryptosweep | MIT | open source |
+| CodeQL CLI | GitHub CodeQL Terms and Conditions | **free for research and open-source code, not open source**; downloaded by you, never committed |
+| CodeQL queries (`github/codeql`) | MIT | run unmodified from the bundle |
 | Bouncy Castle (`bcprov-jdk18on` 1.87) | Bouncy Castle License (MIT-style) | only on the compile classpath for the Java cases; downloaded, never committed |
 | Spring Security Crypto 7.2.0, jjwt 0.13.0, Nimbus JOSE+JWT 10.11.1 | Apache-2.0 | same |
 | Auth0 java-jwt 4.6.2 | MIT | same |

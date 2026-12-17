@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-17T09:48:25Z",
-  "corpus_sha256": "61b4208104b9b8ae754067cf4ad231a78a36de302ae50b9d336bff77acaed479",
+  "timestamp": "2026-12-17T10:08:15Z",
+  "corpus_sha256": "e63aab8cd18b1ed9a573bfdeb2b820f2d127a5bb0e696a2686ce957281ac2422",
   "language": "c",
   "cases": 38,
   "assets": 36,
@@ -9,6 +9,7 @@
     "regex-baseline": "repo",
     "semgrep": "no c support",
     "cryptosweep": "no c support",
-    "cbomkit": "no c support"
+    "cbomkit": "no c support",
+    "codeql": "2.27.7 \u00b7 cpp-queries inventory"
   }
 }
