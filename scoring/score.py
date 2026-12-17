@@ -33,12 +33,17 @@ FAMILY_PATTERNS = [
     ("DSA", r"\bdsa\b|^dsa$"),
     ("RSA", r"rsa|^rs(256|384|512)$|^ps(256|384|512)$"),
     ("MD5", r"md5"),
+    ("MD4", r"md4"),
+    ("MD2", r"md2"),
     ("SHA1", r"sha-?1\b|^sha1$"),
     ("SHA3", r"sha3|keccak|shake"),
     ("SHA2", r"sha-?(224|256|384|512)|sha-?2\b"),
     ("AES", r"aes"),
     ("ChaCha20", r"chacha"),
     ("RC4", r"rc4|arcfour"),
+    ("RC2", r"\brc2"),
+    ("BLOWFISH", r"blowfish"),
+    ("IDEA", r"\bidea\b"),
 ]
 _COMPILED = [(fam, re.compile(p, re.I)) for fam, p in FAMILY_PATTERNS]
 

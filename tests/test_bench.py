@@ -30,6 +30,7 @@ def test_normalize():
               "RS256": "RSA", "RSA-2048": "RSA", "Ed25519": "EdDSA", "X25519": "X25519", "TripleDES": "3DES",
               "DESede": "3DES", "md5": "MD5", "AES-GCM": "AES", "HMAC-SHA256": "HMAC", "ML-KEM-768": "ML-KEM", "ML-DSA-65": "ML-DSA", "DSA-2048": "DSA",
               "PBKDF2WithHmacSHA256": "PBKDF2", "bcrypt": "BCRYPT", "SCRYPT": "SCRYPT", "Argon2id": "ARGON2", "HS256": "HMAC",
+              "Blowfish": "BLOWFISH", "RC2": "RC2", "IDEA": "IDEA", "MD4": "MD4", "MD2": "MD2", "HmacMD5": "HMAC",
               "ECB": None, "": None}
     for raw, fam in expect.items():
         assert normalize_family(raw) == fam, (raw, normalize_family(raw), fam)

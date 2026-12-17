@@ -1,0 +1,586 @@
+{
+  "source": "CryptoAPI-Bench e6b6b50",
+  "cases": [
+    {
+      "id": "EcbInSymmCryptoBBCase1",
+      "group": "ECB mode",
+      "section": "basic",
+      "ours": "direct",
+      "family": "AES"
+    },
+    {
+      "id": "BrokenCryptoBBCase1",
+      "group": "broken cipher",
+      "section": "basic",
+      "ours": "direct",
+      "family": "DES"
+    },
+    {
+      "id": "BrokenCryptoBBCase2",
+      "group": "broken cipher",
+      "section": "basic",
+      "ours": "direct",
+      "family": "BLOWFISH"
+    },
+    {
+      "id": "BrokenCryptoBBCase3",
+      "group": "broken cipher",
+      "section": "basic",
+      "ours": "direct",
+      "family": "RC4"
+    },
+    {
+      "id": "BrokenCryptoBBCase4",
+      "group": "broken cipher",
+      "section": "basic",
+      "ours": "direct",
+      "family": "RC2"
+    },
+    {
+      "id": "BrokenCryptoBBCase5",
+      "group": "broken cipher",
+      "section": "basic",
+      "ours": "direct",
+      "family": "IDEA"
+    },
+    {
+      "id": "InsecureAsymmetricCipherBBCase1",
+      "group": "weak RSA",
+      "section": "basic",
+      "ours": "direct",
+      "family": "RSA"
+    },
+    {
+      "id": "BrokenHashBBCase1",
+      "group": "broken hash",
+      "section": "basic",
+      "ours": "direct",
+      "family": "SHA1"
+    },
+    {
+      "id": "BrokenHashBBCase2",
+      "group": "broken hash",
+      "section": "basic",
+      "ours": "direct",
+      "family": "MD5"
+    },
+    {
+      "id": "BrokenHashBBCase3",
+      "group": "broken hash",
+      "section": "basic",
+      "ours": "direct",
+      "family": "MD4"
+    },
+    {
+      "id": "BrokenHashBBCase4",
+      "group": "broken hash",
+      "section": "basic",
+      "ours": "direct",
+      "family": "MD2"
+    },
+    {
+      "id": "BrokenMacBBCase1",
+      "group": "broken MAC",
+      "section": "basic",
+      "ours": "direct",
+      "family": "HMAC"
+    },
+    {
+      "id": "BrokenMacBBCase2",
+      "group": "broken MAC",
+      "section": "basic",
+      "ours": "direct",
+      "family": "HMAC"
+    },
+    {
+      "id": "EcbInSymmCryptoABICase1",
+      "group": "ECB mode",
+      "section": "interprocedural (2 methods)",
+      "ours": "wrapper",
+      "family": "AES"
+    },
+    {
+      "id": "BrokenCryptoABICase1",
+      "group": "broken cipher",
+      "section": "interprocedural (2 methods)",
+      "ours": "wrapper",
+      "family": "DES"
+    },
+    {
+      "id": "BrokenCryptoABICase2",
+      "group": "broken cipher",
+      "section": "interprocedural (2 methods)",
+      "ours": "wrapper",
+      "family": "BLOWFISH"
+    },
+    {
+      "id": "BrokenCryptoABICase3",
+      "group": "broken cipher",
+      "section": "interprocedural (2 methods)",
+      "ours": "wrapper",
+      "family": "RC4"
+    },
+    {
+      "id": "BrokenCryptoABICase4",
+      "group": "broken cipher",
+      "section": "interprocedural (2 methods)",
+      "ours": "wrapper",
+      "family": "RC2"
+    },
+    {
+      "id": "BrokenCryptoABICase9",
+      "group": "broken cipher",
+      "section": "interprocedural (2 methods)",
+      "ours": "wrapper",
+      "family": "IDEA"
+    },
+    {
+      "id": "InsecureAsymmetricCipherABICase1",
+      "group": "weak RSA",
+      "section": "interprocedural (2 methods)",
+      "ours": "wrapper",
+      "family": "RSA"
+    },
+    {
+      "id": "BrokenHashABICase1",
+      "group": "broken hash",
+      "section": "interprocedural (2 methods)",
+      "ours": "wrapper",
+      "family": "SHA1"
+    },
+    {
+      "id": "BrokenHashABICase2",
+      "group": "broken hash",
+      "section": "interprocedural (2 methods)",
+      "ours": "wrapper",
+      "family": "MD5"
+    },
+    {
+      "id": "BrokenHashABICase3",
+      "group": "broken hash",
+      "section": "interprocedural (2 methods)",
+      "ours": "wrapper",
+      "family": "MD4"
+    },
+    {
+      "id": "BrokenHashABICase4",
+      "group": "broken hash",
+      "section": "interprocedural (2 methods)",
+      "ours": "wrapper",
+      "family": "MD2"
+    },
+    {
+      "id": "EcbInSymmCryptoABICase3",
+      "group": "ECB mode",
+      "section": "interprocedural (3+ methods)",
+      "ours": "wrapper",
+      "family": "AES"
+    },
+    {
+      "id": "BrokenCryptoABICase11",
+      "group": "broken cipher",
+      "section": "interprocedural (3+ methods)",
+      "ours": "wrapper",
+      "family": "DES"
+    },
+    {
+      "id": "BrokenCryptoABICase12",
+      "group": "broken cipher",
+      "section": "interprocedural (3+ methods)",
+      "ours": "wrapper",
+      "family": "BLOWFISH"
+    },
+    {
+      "id": "BrokenCryptoABICase13",
+      "group": "broken cipher",
+      "section": "interprocedural (3+ methods)",
+      "ours": "wrapper",
+      "family": "RC4"
+    },
+    {
+      "id": "BrokenCryptoABICase14",
+      "group": "broken cipher",
+      "section": "interprocedural (3+ methods)",
+      "ours": "wrapper",
+      "family": "RC2"
+    },
+    {
+      "id": "BrokenCryptoABICase15",
+      "group": "broken cipher",
+      "section": "interprocedural (3+ methods)",
+      "ours": "wrapper",
+      "family": "IDEA"
+    },
+    {
+      "id": "InsecureAsymmetricCipherABICase3",
+      "group": "weak RSA",
+      "section": "interprocedural (3+ methods)",
+      "ours": "wrapper",
+      "family": "RSA"
+    },
+    {
+      "id": "BrokenHashABICase9",
+      "group": "broken hash",
+      "section": "interprocedural (3+ methods)",
+      "ours": "wrapper",
+      "family": "SHA1"
+    },
+    {
+      "id": "BrokenHashABICase10",
+      "group": "broken hash",
+      "section": "interprocedural (3+ methods)",
+      "ours": "wrapper",
+      "family": "MD5"
+    },
+    {
+      "id": "BrokenHashABICase11",
+      "group": "broken hash",
+      "section": "interprocedural (3+ methods)",
+      "ours": "wrapper",
+      "family": "MD4"
+    },
+    {
+      "id": "BrokenHashABICase12",
+      "group": "broken hash",
+      "section": "interprocedural (3+ methods)",
+      "ours": "wrapper",
+      "family": "MD2"
+    },
+    {
+      "id": "EcbInSymmCryptoABSCase1",
+      "group": "ECB mode",
+      "section": "field sensitive",
+      "ours": "wrapper",
+      "family": "AES"
+    },
+    {
+      "id": "BrokenCryptoABSCase1",
+      "group": "broken cipher",
+      "section": "field sensitive",
+      "ours": "wrapper",
+      "family": "DES"
+    },
+    {
+      "id": "BrokenCryptoABSCase2",
+      "group": "broken cipher",
+      "section": "field sensitive",
+      "ours": "wrapper",
+      "family": "BLOWFISH"
+    },
+    {
+      "id": "BrokenCryptoABSCase3",
+      "group": "broken cipher",
+      "section": "field sensitive",
+      "ours": "wrapper",
+      "family": "RC4"
+    },
+    {
+      "id": "BrokenCryptoABSCase4",
+      "group": "broken cipher",
+      "section": "field sensitive",
+      "ours": "wrapper",
+      "family": "RC2"
+    },
+    {
+      "id": "BrokenCryptoABSCase5",
+      "group": "broken cipher",
+      "section": "field sensitive",
+      "ours": "wrapper",
+      "family": "IDEA"
+    },
+    {
+      "id": "BrokenHashABSCase1",
+      "group": "broken hash",
+      "section": "field sensitive",
+      "ours": "wrapper",
+      "family": "SHA1"
+    },
+    {
+      "id": "BrokenHashABSCase2",
+      "group": "broken hash",
+      "section": "field sensitive",
+      "ours": "wrapper",
+      "family": "MD5"
+    },
+    {
+      "id": "BrokenHashABSCase3",
+      "group": "broken hash",
+      "section": "field sensitive",
+      "ours": "wrapper",
+      "family": "MD4"
+    },
+    {
+      "id": "BrokenHashABSCase4",
+      "group": "broken hash",
+      "section": "field sensitive",
+      "ours": "wrapper",
+      "family": "MD2"
+    },
+    {
+      "id": "EcbInSymmCryptoABICase2",
+      "group": "ECB mode",
+      "section": "interprocedural + field sensitive",
+      "ours": "wrapper",
+      "family": "AES"
+    },
+    {
+      "id": "BrokenCryptoABICase5",
+      "group": "broken cipher",
+      "section": "interprocedural + field sensitive",
+      "ours": "wrapper",
+      "family": "DES"
+    },
+    {
+      "id": "BrokenCryptoABICase6",
+      "group": "broken cipher",
+      "section": "interprocedural + field sensitive",
+      "ours": "wrapper",
+      "family": "BLOWFISH"
+    },
+    {
+      "id": "BrokenCryptoABICase7",
+      "group": "broken cipher",
+      "section": "interprocedural + field sensitive",
+      "ours": "wrapper",
+      "family": "RC4"
+    },
+    {
+      "id": "BrokenCryptoABICase8",
+      "group": "broken cipher",
+      "section": "interprocedural + field sensitive",
+      "ours": "wrapper",
+      "family": "RC2"
+    },
+    {
+      "id": "BrokenCryptoABICase10",
+      "group": "broken cipher",
+      "section": "interprocedural + field sensitive",
+      "ours": "wrapper",
+      "family": "IDEA"
+    },
+    {
+      "id": "InsecureAsymmetricCipherABICase2",
+      "group": "weak RSA",
+      "section": "interprocedural + field sensitive",
+      "ours": "wrapper",
+      "family": "RSA"
+    },
+    {
+      "id": "BrokenHashABICase5",
+      "group": "broken hash",
+      "section": "interprocedural + field sensitive",
+      "ours": "wrapper",
+      "family": "SHA1"
+    },
+    {
+      "id": "BrokenHashABICase6",
+      "group": "broken hash",
+      "section": "interprocedural + field sensitive",
+      "ours": "wrapper",
+      "family": "MD5"
+    },
+    {
+      "id": "BrokenHashABICase7",
+      "group": "broken hash",
+      "section": "interprocedural + field sensitive",
+      "ours": "wrapper",
+      "family": "MD4"
+    },
+    {
+      "id": "BrokenHashABICase8",
+      "group": "broken hash",
+      "section": "interprocedural + field sensitive",
+      "ours": "wrapper",
+      "family": "MD2"
+    },
+    {
+      "id": "EcbInSymmCryptoABMCCase1",
+      "group": "ECB mode",
+      "section": "multiple classes",
+      "ours": "wrapper",
+      "family": "AES"
+    },
+    {
+      "id": "BrokenCryptoABMCCase1",
+      "group": "broken cipher",
+      "section": "multiple classes",
+      "ours": "wrapper",
+      "family": "DES"
+    },
+    {
+      "id": "BrokenCryptoABMCCase2",
+      "group": "broken cipher",
+      "section": "multiple classes",
+      "ours": "wrapper",
+      "family": "BLOWFISH"
+    },
+    {
+      "id": "BrokenCryptoABMCCase3",
+      "group": "broken cipher",
+      "section": "multiple classes",
+      "ours": "wrapper",
+      "family": "RC4"
+    },
+    {
+      "id": "BrokenCryptoABMCCase4",
+      "group": "broken cipher",
+      "section": "multiple classes",
+      "ours": "wrapper",
+      "family": "RC2"
+    },
+    {
+      "id": "BrokenCryptoABMCCase5",
+      "group": "broken cipher",
+      "section": "multiple classes",
+      "ours": "wrapper",
+      "family": "IDEA"
+    },
+    {
+      "id": "InsecureAsymmetricCipherABMCCase1",
+      "group": "weak RSA",
+      "section": "multiple classes",
+      "ours": "wrapper",
+      "family": "RSA"
+    },
+    {
+      "id": "BrokenHashABMCCase1",
+      "group": "broken hash",
+      "section": "multiple classes",
+      "ours": "wrapper",
+      "family": "SHA1"
+    },
+    {
+      "id": "BrokenHashABMCCase2",
+      "group": "broken hash",
+      "section": "multiple classes",
+      "ours": "wrapper",
+      "family": "MD5"
+    },
+    {
+      "id": "BrokenHashABMCCase3",
+      "group": "broken hash",
+      "section": "multiple classes",
+      "ours": "wrapper",
+      "family": "MD4"
+    },
+    {
+      "id": "BrokenHashABMCCase4",
+      "group": "broken hash",
+      "section": "multiple classes",
+      "ours": "wrapper",
+      "family": "MD2"
+    }
+  ],
+  "scanners": {
+    "regex-baseline": {
+      "version": "repo",
+      "hits": [
+        "BrokenCryptoABICase1",
+        "BrokenCryptoABICase11",
+        "BrokenCryptoABICase13",
+        "BrokenCryptoABICase3",
+        "BrokenCryptoABICase5",
+        "BrokenCryptoABICase7",
+        "BrokenCryptoABMCCase1",
+        "BrokenCryptoABMCCase3",
+        "BrokenCryptoABSCase1",
+        "BrokenCryptoABSCase3",
+        "BrokenCryptoBBCase1",
+        "BrokenCryptoBBCase3",
+        "BrokenHashABICase1",
+        "BrokenHashABICase10",
+        "BrokenHashABICase2",
+        "BrokenHashABICase5",
+        "BrokenHashABICase6",
+        "BrokenHashABICase9",
+        "BrokenHashABMCCase1",
+        "BrokenHashABMCCase2",
+        "BrokenHashABSCase1",
+        "BrokenHashABSCase2",
+        "BrokenHashBBCase1",
+        "BrokenHashBBCase2",
+        "InsecureAsymmetricCipherABICase1",
+        "InsecureAsymmetricCipherABICase2",
+        "InsecureAsymmetricCipherABICase3",
+        "InsecureAsymmetricCipherABMCCase1",
+        "InsecureAsymmetricCipherBBCase1"
+      ]
+    },
+    "semgrep": {
+      "version": "1.189.0 \u00b7 rules bcee624",
+      "hits": [
+        "BrokenCryptoBBCase1",
+        "BrokenCryptoBBCase2",
+        "BrokenCryptoBBCase3",
+        "BrokenCryptoBBCase4",
+        "BrokenHashBBCase1",
+        "BrokenHashBBCase2",
+        "EcbInSymmCryptoBBCase1",
+        "InsecureAsymmetricCipherBBCase1"
+      ]
+    },
+    "cryptosweep": {
+      "version": "0.2.0 \u00b7 57e542a",
+      "hits": [
+        "BrokenCryptoBBCase1",
+        "BrokenCryptoBBCase3",
+        "BrokenCryptoBBCase4",
+        "BrokenHashBBCase1",
+        "BrokenHashBBCase2",
+        "BrokenHashBBCase4",
+        "InsecureAsymmetricCipherABICase1",
+        "InsecureAsymmetricCipherABICase2",
+        "InsecureAsymmetricCipherABICase3",
+        "InsecureAsymmetricCipherABMCCase1",
+        "InsecureAsymmetricCipherBBCase1"
+      ]
+    },
+    "cbomkit": {
+      "version": "action v2.4.0 \u00b7 sha256:e8a8cfbfbfe4",
+      "hits": [
+        "BrokenCryptoABICase1",
+        "BrokenCryptoABICase11",
+        "BrokenCryptoABICase12",
+        "BrokenCryptoABICase13",
+        "BrokenCryptoABICase14",
+        "BrokenCryptoABICase15",
+        "BrokenCryptoABICase2",
+        "BrokenCryptoABICase3",
+        "BrokenCryptoABICase4",
+        "BrokenCryptoABICase9",
+        "BrokenCryptoABMCCase1",
+        "BrokenCryptoABMCCase2",
+        "BrokenCryptoABMCCase3",
+        "BrokenCryptoABMCCase4",
+        "BrokenCryptoABMCCase5",
+        "BrokenCryptoBBCase1",
+        "BrokenCryptoBBCase2",
+        "BrokenCryptoBBCase3",
+        "BrokenCryptoBBCase4",
+        "BrokenCryptoBBCase5",
+        "BrokenHashABICase1",
+        "BrokenHashABICase2",
+        "BrokenHashABICase4",
+        "BrokenHashABMCCase1",
+        "BrokenHashABMCCase2",
+        "BrokenHashABMCCase4",
+        "BrokenHashBBCase1",
+        "BrokenHashBBCase2",
+        "BrokenHashBBCase4",
+        "BrokenMacBBCase1",
+        "BrokenMacBBCase2",
+        "EcbInSymmCryptoABICase1",
+        "EcbInSymmCryptoABICase2",
+        "EcbInSymmCryptoABICase3",
+        "EcbInSymmCryptoABMCCase1",
+        "EcbInSymmCryptoABSCase1",
+        "EcbInSymmCryptoBBCase1",
+        "InsecureAsymmetricCipherABICase1",
+        "InsecureAsymmetricCipherABICase2",
+        "InsecureAsymmetricCipherABICase3",
+        "InsecureAsymmetricCipherABMCCase1",
+        "InsecureAsymmetricCipherBBCase1"
+      ]
+    }
+  }
+}

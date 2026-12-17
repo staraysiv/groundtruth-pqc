@@ -50,7 +50,7 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
 |---|---|---|---|---|
 | What it tests | code-level crypto inventory scanners | TLS scanners' ML-KEM reporting | Java crypto-API misuse detectors | — |
 | Post-quantum inventory focus | ✅ incl. ML-KEM / ML-DSA cases | ✅ key exchange only | — | ✅ claimed |
-| Source code | ✅ Python and Java, Go and C planned | — | ✅ Java | ✅ claimed |
+| Source code | ✅ Python and Java, Go and C planned; cross-checked against CryptoAPI-Bench | — | ✅ Java | ✅ claimed |
 | CBOM output scored | ✅ CycloneDX validity | — | — | — |
 | Wrapper and alias cases | ✅ dedicated categories | — | partial | — |
 | Negative cases | ✅ dedicated category | — | — | — |
@@ -96,6 +96,25 @@ The last three columns split recall by library. Spring + JWT covers Spring Secur
 
 </details>
 
+<details open>
+<summary><b>Cross-check: CryptoAPI-Bench</b> (67 Java cases we didn't write, labelled by their authors)</summary>
+
+[CryptoAPI-Bench](https://github.com/CryptoAPI-Bench/CryptoAPI-Bench) (SecDev 2019) is a Java crypto-misuse benchmark. Its answer key names the weak algorithm in each case, which is an inventory question, so its 67 algorithm-choice cases (broken ciphers and hashes, ECB, weak RSA, weak MACs) make an independent check on our results. Scoring is per case and recall only: a case counts as found if the scanner reports the labelled algorithm anywhere in it.
+
+| CryptoAPI-Bench section | cases | CBOMkit | regex baseline | cryptosweep | Semgrep |
+|---|---|---|---|---|---|
+| basic | 13 | 12 | 5 | 7 | 8 |
+| interprocedural (2 methods) | 11 | 10 | 5 | 1 | 0 |
+| interprocedural (3+ methods) | 11 | 7 | 5 | 1 | 0 |
+| field sensitive | 10 | 1 | 4 | 0 | 0 |
+| interprocedural + field sensitive | 11 | 2 | 5 | 1 | 0 |
+| multiple classes | 11 | 10 | 5 | 1 | 0 |
+| **all** | **67** | **42 (63%)** | **29 (43%)** | **11 (16%)** | **8 (12%)** |
+
+The ranking matches our Java leaderboard exactly. Regenerate with `.venv/bin/python -m crosscheck.cryptoapi_bench`; full tables are in [`results/crosscheck/`](results/crosscheck/).
+
+</details>
+
 Category columns are recall. Regenerate with `python3 -m harness.run --lang java` (or `python`); per-case results and run manifests are in [`results/`](results/).
 
 **What it shows so far:**
@@ -105,6 +124,7 @@ Category columns are recall. Regenerate with `python3 -m harness.run --lang java
 - **Library coverage is the hidden variable.** On Bouncy Castle, CBOMkit found 14 of 17 assets, and every other tool found at most one. A team on Bouncy Castle that picks a JCA-only scanner gets a near-empty inventory with no warning.
 - **Crypto behind a framework is invisible to all four.** Spring Security password hashing and JWT signing select real algorithms (bcrypt, PBKDF2, HS256, RS256, ES256, AES-GCM) in one readable line, yet no tool found any of the 18. CBOMkit's only report in those cases was a plain `SecureRandom`. The libraries call JCA inside their own jars, where source scanners don't look, so the algorithm a team actually ships never reaches the inventory.
 - **Misuse rules are not an inventory.** Semgrep's JWT rules fired twice on these cases: once correctly (a token decoded without verification) and once wrongly, calling an AES-GCM encrypted token "unsigned". Neither names an algorithm, so neither counts.
+- **An independent corpus agrees, and finds a gap in ours.** On CryptoAPI-Bench the four tools rank exactly as on our Java answer key. But CBOMkit, which follows algorithms through method calls and across classes (39 of 46), loses them once they pass through a class field (3 of 21). Our answer key has no field-flow case, so v0.6 adds them. CBOMkit also never reported MD4, even when called directly.
 - **Nobody handles runtime config.** An algorithm in an environment-variable default, a JWT setting or a `.properties` file went unseen by every real tool in both languages.
 
 The corpus is small, so treat these as early signals, not verdicts.
@@ -155,7 +175,8 @@ corpus/       test programs that scanners scan
 labels/       the answer key, kept outside corpus/
 harness/      runner + one adapter per scanner
 scoring/      normalizer, matcher, metrics
-results/      per-language scanner results, leaderboards, run manifests
+crosscheck/   runs the scanners on CryptoAPI-Bench, scored with its own labels
+results/      per-language scanner results, leaderboards, run manifests, cross-check
 tests/        self-checks for the answer key and the scorer
 docs/         architecture diagram and design decisions
 cryptoscan.py naive regex baseline the real tools should beat
@@ -180,9 +201,11 @@ git clone https://github.com/maximilliangrand/cryptosweep vendor/cryptosweep
 docker build -f harness/docker/cryptosweep.Dockerfile -t groundtruth/cryptosweep:$(git -C vendor/cryptosweep rev-parse --short HEAD) .
 docker pull ghcr.io/cbomkit/cbomkit-action:v2.4.0
 sh harness/fetch_java_deps.sh   # 6 pinned jars from Maven Central, SHA-1 checked; Java cases compile against them
+git clone https://github.com/CryptoAPI-Bench/CryptoAPI-Bench vendor/cryptoapi-bench && git -C vendor/cryptoapi-bench checkout -q e6b6b50  # cross-check only
 
 .venv/bin/python -m harness.run              # Python: write results/python/leaderboard.md
 .venv/bin/python -m harness.run --lang java  # Java:   write results/java/leaderboard.md
+.venv/bin/python -m crosscheck.cryptoapi_bench  # cross-check: write results/crosscheck/
 ```
 
 </details>
@@ -191,7 +214,7 @@ CBOMkit and cryptosweep run in Docker with `--network none`, at pinned versions.
 
 ## Status & roadmap
 
-groundtruth-pqc is at **v0.5**: Python and Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries) answer keys, scorer and harness work end to end, with four scanners scored per language and CBOMs checked against the CycloneDX 1.6 schema.
+groundtruth-pqc is at **v0.5**: Python and Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries) answer keys, a CryptoAPI-Bench cross-check, scorer and harness work end to end, with four scanners scored per language and CBOMs checked against the CycloneDX 1.6 schema.
 
 - [x] **Problem framing:** gap confirmed against the 2026 literature.
 - [x] **Architecture:** answer key → harness → scoring → leaderboard.
@@ -206,7 +229,8 @@ groundtruth-pqc is at **v0.5**: Python and Java (JCA, Bouncy Castle, Spring Secu
 - [x] **Java answer key:** 29 cases on standard JCA, including JDK 24+ ML-KEM and ML-DSA.
 - [x] **Bouncy Castle:** 16 cases on the lightweight API and the BC provider, including BC's own ML-KEM and ML-DSA.
 - [x] **Spring Security and JWT:** 18 cases on Spring Security Crypto, jjwt, Auth0 java-jwt and Nimbus JOSE+JWT.
-- [ ] **CryptoAPI-Bench cross-check:** compare the Java answer key with CryptoAPI-Bench.
+- [x] **CryptoAPI-Bench cross-check:** 67 algorithm-choice cases, scored with their authors' labels.
+- [ ] **Field-flow cases:** algorithms passed through class fields, the gap the cross-check found.
 - [ ] **More languages:** Go, C.
 - [ ] **More scanners:** Open Quantum Secure, mirasec, qscan and others, via community adapters.
 
@@ -232,6 +256,7 @@ Scanners are downloaded by you and run as-is; none of their code is committed he
 | Bouncy Castle (`bcprov-jdk18on` 1.87) | Bouncy Castle License (MIT-style) | only on the compile classpath for the Java cases; downloaded, never committed |
 | Spring Security Crypto 7.2.0, jjwt 0.13.0, Nimbus JOSE+JWT 10.11.1 | Apache-2.0 | same |
 | Auth0 java-jwt 4.6.2 | MIT | same |
+| CryptoAPI-Bench (`e6b6b50`) | MIT | cross-check corpus; cloned by you, never committed |
 | CycloneDX 1.6 JSON schemas (`scoring/schemas/`) | Apache-2.0 | vendored for offline validation |
 
 ## Credits
