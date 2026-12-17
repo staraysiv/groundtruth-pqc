@@ -9,12 +9,12 @@ import platform
 from datetime import datetime, timezone
 from pathlib import Path
 
-from harness.adapters import baseline
+from harness.adapters import baseline, semgrep
 from scoring.score import CORPUS, corpus_hash, load_cases, score
 
 # ponytail: adapters run in-process; move each into its own pinned, network-off container
 # once third-party scanners are added (see docs/architecture.md).
-ADAPTERS = {a.NAME: a for a in (baseline,)}
+ADAPTERS = {a.NAME: a for a in (baseline, semgrep)}
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 CATEGORIES = ["direct", "alias", "wrapper", "runtime-config", "negative"]
 
@@ -53,6 +53,9 @@ def main(argv=None):
     runs = []
     for name in a.scanners:
         ad = ADAPTERS[name]
+        if ad.VERSION == "not installed":
+            print(f"{name}: skipped, not installed (see harness/adapters/{ad.__name__.rsplit('.', 1)[-1]}.py)")
+            continue
         findings = ad.scan(CORPUS / a.lang)
         findings = [{**f, "file": f"{a.lang}/{f['file']}"} for f in findings]
         s = score(findings, cases)
