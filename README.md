@@ -7,12 +7,13 @@
 **The answer key for post-quantum cryptography scanners.**<br>
 An open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM.
 
-![status](https://img.shields.io/badge/status-v0.7%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%204%20scanners-orange)
+![status](https://img.shields.io/badge/status-v0.8%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%20C%20%C2%B7%204%20scanners-orange)
 ![scope](https://img.shields.io/badge/scope-source%20code%20crypto%20discovery-0a8c99)
 ![output](https://img.shields.io/badge/scores-CycloneDX%20CBOM-2ea44f)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
 ![java](https://img.shields.io/badge/java-JCA%20%C2%B7%20Bouncy%20Castle%20%C2%B7%20Spring%20%C2%B7%20JWT-b07219)
 ![go](https://img.shields.io/badge/go-1.27%20stdlib-00ADD8)
+![c](https://img.shields.io/badge/c-OpenSSL%203.5-555555)
 ![license](https://img.shields.io/badge/license-not%20chosen%20yet-lightgrey)
 
 </div>
@@ -51,7 +52,7 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
 |---|---|---|---|---|
 | What it tests | code-level crypto inventory scanners | TLS scanners' ML-KEM reporting | Java crypto-API misuse detectors | — |
 | Post-quantum inventory focus | ✅ incl. ML-KEM / ML-DSA cases | ✅ key exchange only | — | ✅ claimed |
-| Source code | ✅ Python, Java and Go, C planned; cross-checked against CryptoAPI-Bench | — | ✅ Java | ✅ claimed |
+| Source code | ✅ Python, Java, Go and C; cross-checked against CryptoAPI-Bench | — | ✅ Java | ✅ claimed |
 | CBOM output scored | ✅ CycloneDX validity | — | — | — |
 | Wrapper and alias cases | ✅ dedicated categories | — | partial | — |
 | Negative cases | ✅ dedicated category | — | — | — |
@@ -100,6 +101,20 @@ In Go the package is the algorithm (`crypto/md5`, `crypto/rsa`), so a finding on
 </details>
 
 <details open>
+<summary><b>Leaderboard: C</b> (v0.8: 38 cases, 36 labelled assets; OpenSSL 3.5, including ML-KEM, ML-DSA and the X25519MLKEM768 TLS group)</summary>
+
+| Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM |
+|---|---|---|---|---|---|---|---|---|---|---|
+| regex baseline | this repo | 76% | 36% | 49% | 42% | 0% | 33% | 50% | 4 | — |
+| CBOMkit | action v2.4.0 | no C support | | | | | | | | |
+| cryptosweep | 0.2.0 · `57e542a` | no C support | | | | | | | | |
+| Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | no C crypto rules | | | | | | | | |
+
+None of the three real scanners reads C crypto, so the C answer key is ready for the C-capable tools that come next. An `#include` of a single-algorithm header (`openssl/md5.h`) counts as well as the call.
+
+</details>
+
+<details open>
 <summary><b>Leaderboard: Python</b> (v0.2: 26 cases, 23 labelled assets)</summary>
 
 | Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM |
@@ -130,7 +145,7 @@ The ranking matches our Java leaderboard exactly. Regenerate with `.venv/bin/pyt
 
 </details>
 
-Category columns are recall. Regenerate with `python3 -m harness.run --lang java` (or `go`, `python`); per-case results and run manifests are in [`results/`](results/).
+Category columns are recall. Regenerate with `python3 -m harness.run --lang java` (or `go`, `c`, `python`); per-case results and run manifests are in [`results/`](results/).
 
 **What it shows so far:**
 - **Every real scanner is precise.** None raised a single false alarm on the negative cases in any language. The naive regex flags crypto words in comments, log strings and docs 4–7 times per language.
@@ -141,7 +156,8 @@ Category columns are recall. Regenerate with `python3 -m harness.run --lang java
 - **Misuse rules are not an inventory.** Semgrep's JWT rules fired twice on these cases: once correctly (a token decoded without verification) and once wrongly, calling an AES-GCM encrypted token "unsigned". Neither names an algorithm, so neither counts.
 - **An independent corpus agrees, and finds a gap in ours.** On CryptoAPI-Bench the four tools rank exactly as on our Java answer key. But CBOMkit, which follows algorithms through method calls and across classes (39 of 46), loses them once they pass through a class field (3 of 21). Our answer key had no field-flow case, so v0.6 adds seven. They confirm it: CBOMkit finds an algorithm held in a static field or a field set where it's declared (3 of 8 assets), and loses it when the value arrives through a constructor, a setter, a builder, a record or a field in another class. CBOMkit also never reported MD4, even when called directly.
 - **In Go, plain text search goes surprisingly far.** Go names the package after the algorithm, so the regex baseline caught every import alias and 4 of 5 wrappers, where cryptosweep caught 0 and 1. cryptosweep's Go rules cover asymmetric keys and weak hashes and ciphers, but not AES, SHA-256, HMAC, SHA-3 or the KDFs.
-- **Nobody handles runtime config.** An algorithm in an environment-variable default, a JWT setting, a `.properties` file or a numeric HPKE id in JSON went unseen by every real tool in all three languages.
+- **C, the language OpenSSL is written in, has no coverage at all.** CBOMkit, cryptosweep and the Semgrep rules don't scan C crypto, so the only score on the C answer key is the regex baseline's. Most TLS stacks, VPNs and embedded firmware are C, and OpenSSL 3.5 already ships ML-KEM, ML-DSA and hybrid TLS groups.
+- **Nobody handles runtime config.** An algorithm in an environment-variable default, a JWT setting, a `.properties` file or a numeric HPKE id in JSON went unseen by every real tool in every language it scans.
 
 The corpus is small, so treat these as early signals, not verdicts.
 
@@ -203,7 +219,7 @@ Full diagram and the reasoning behind each design decision: [docs/architecture.m
 ## Getting started
 
 <details open>
-<summary><b>Run the benchmark</b> (Python 3.10+; Docker for CBOMkit and cryptosweep; no local JDK needed; Go 1.27 only for the optional `go vet` self-check)</summary>
+<summary><b>Run the benchmark</b> (Python 3.10+; Docker for CBOMkit and cryptosweep; no local JDK needed; Go 1.27 and OpenSSL 3.5 headers only for the optional compile self-checks)</summary>
 
 ```bash
 git clone https://github.com/staraysiv/groundtruth-pqc.git
@@ -222,6 +238,7 @@ git clone https://github.com/CryptoAPI-Bench/CryptoAPI-Bench vendor/cryptoapi-be
 .venv/bin/python -m harness.run              # Python: write results/python/leaderboard.md
 .venv/bin/python -m harness.run --lang java  # Java:   write results/java/leaderboard.md
 .venv/bin/python -m harness.run --lang go    # Go:     write results/go/leaderboard.md
+.venv/bin/python -m harness.run --lang c     # C:      write results/c/leaderboard.md
 .venv/bin/python -m crosscheck.cryptoapi_bench  # cross-check: write results/crosscheck/
 ```
 
@@ -231,7 +248,7 @@ CBOMkit and cryptosweep run in Docker with `--network none`, at pinned versions.
 
 ## Status & roadmap
 
-groundtruth-pqc is at **v0.7**: Python, Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries) and Go answer keys, a CryptoAPI-Bench cross-check, scorer and harness work end to end, with four scanners scored per language and CBOMs checked against the CycloneDX 1.6 schema.
+groundtruth-pqc is at **v0.8**: Python, Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries), Go and C (OpenSSL 3.5) answer keys, a CryptoAPI-Bench cross-check, scorer and harness work end to end, with four scanners scored per language and CBOMs checked against the CycloneDX 1.6 schema.
 
 - [x] **Problem framing:** gap confirmed against the 2026 literature.
 - [x] **Architecture:** answer key → harness → scoring → leaderboard.
@@ -249,7 +266,9 @@ groundtruth-pqc is at **v0.7**: Python, Java (JCA, Bouncy Castle, Spring Securit
 - [x] **CryptoAPI-Bench cross-check:** 67 algorithm-choice cases, scored with their authors' labels.
 - [x] **Field-flow cases:** 7 cases where the algorithm travels through a class field, the gap the cross-check found.
 - [x] **Go answer key:** 35 cases on the Go 1.27 standard library, including ML-KEM, ML-DSA and hybrid HPKE.
-- [ ] **More languages:** C; Go's `golang.org/x/crypto`.
+- [x] **C answer key:** 38 cases on OpenSSL 3.5, EVP and legacy APIs, including ML-KEM, ML-DSA and hybrid TLS groups.
+- [ ] **C-capable scanners:** none of the current four reads C crypto.
+- [ ] **More libraries:** Go's `golang.org/x/crypto`, libsodium, wolfSSL.
 - [ ] **More scanners:** Open Quantum Secure, mirasec, qscan and others, via community adapters.
 
 Out of scope: TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) already covers.

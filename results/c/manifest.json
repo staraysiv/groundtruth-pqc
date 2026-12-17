@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-17T09:48:25Z",
+  "corpus_sha256": "61b4208104b9b8ae754067cf4ad231a78a36de302ae50b9d336bff77acaed479",
+  "language": "c",
+  "cases": 38,
+  "assets": 36,
+  "python": "3.10.7",
+  "scanners": {
+    "regex-baseline": "repo",
+    "semgrep": "no c support",
+    "cryptosweep": "no c support",
+    "cbomkit": "no c support"
+  }
+}

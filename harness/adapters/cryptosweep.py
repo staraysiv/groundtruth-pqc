@@ -13,6 +13,7 @@ from scoring.score import normalize_family
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "vendor" / "cryptosweep"
+LANGS = ("python", "java", "go")  # cryptosweep 0.2.0 classifies no other source language
 NAME = "cryptosweep"
 LAST_CBOM = None  # the CBOM from the most recent scan, for the CycloneDX validity check
 

@@ -38,6 +38,7 @@ def leaderboard(runs, manifest):
         per_cat = [pct(cats.get(c, {}).get("recall")) for c in CATEGORIES[:-1]]
         rows.append(f"| {name} | {version} | {pct(o['precision'])} | {pct(o['recall'])} | {pct(o['f1'])} | "
                     + " | ".join(per_cat) + f" | {cats.get('negative', {}).get('fp', 0)} | {cbom_cell(s.get('cbom'))} |")
+    rows += [f"| {n} | {v} |" + " |" * (len(header) - 2) for n, v in manifest["scanners"].items() if v.startswith("no ")]
     return (f"# Leaderboard: {manifest['language'].capitalize()}\n\n"
             f"Corpus `{manifest['corpus_sha256'][:12]}` · {manifest['cases']} cases, {manifest['assets']} labelled assets"
             f" · run {manifest['timestamp']}\n\n" + "\n".join(rows) + "\n\n"

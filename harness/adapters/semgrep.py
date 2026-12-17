@@ -23,6 +23,7 @@ CONFIGS = {"python": ["python/cryptography", "python/lang/security", "python/pyc
            "go": ["go/lang/security/audit/crypto"]}
 
 NAME = "semgrep"
+LANGS = tuple(CONFIGS)  # the community rules have no crypto rules for C
 
 
 def _version():

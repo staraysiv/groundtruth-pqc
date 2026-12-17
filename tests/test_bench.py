@@ -1,4 +1,5 @@
 """Self-checks for the answer key and the scorer.  Run: python3 tests/test_bench.py"""
+import os
 import py_compile
 import shutil
 import subprocess
@@ -24,6 +25,10 @@ def test_answer_key(lang):
         py_compile.compile(str(p), doraise=True)
     if lang == "go" and shutil.which("go"):  # the cheap check: vet type-checks every case
         subprocess.run(["go", "vet", "./..."], cwd=CORPUS / "go", check=True)
+    inc = Path(os.environ.get("OPENSSL_INCLUDE", "/opt/homebrew/opt/openssl@3.5/include"))
+    if lang == "c" and shutil.which("clang") and inc.exists():  # syntax-check every case against OpenSSL 3.5
+        for p in (CORPUS / "c").rglob("*.c"):
+            subprocess.run(["clang", "-fsyntax-only", "-Wno-deprecated-declarations", f"-I{inc}", f"-I{p.parent}", str(p)], check=True)
     for p in (CORPUS / lang).rglob("*.java"):  # javac runs in the CBOMkit adapter; here, the cheap check
         assert p.read_text().startswith(f"package {p.parent.name};"), f"{p}: package must match its case dir"
     return cases
@@ -90,10 +95,11 @@ if __name__ == "__main__":
     cases = test_answer_key("python")
     java = test_answer_key("java")
     golang = test_answer_key("go")
+    clang = test_answer_key("c")
     test_normalize()
     test_matcher()
     test_optional_and_cbom()
     test_also()
     test_baseline_regression(cases)
-    for lang, cs in (("python", cases), ("java", java), ("go", golang)):
+    for lang, cs in (("python", cases), ("java", java), ("go", golang), ("c", clang)):
         print(f"ok {lang}: {len(cs)} cases, {sum(1 for c in cs for x in c['assets'] if not x.get('optional'))} assets")
