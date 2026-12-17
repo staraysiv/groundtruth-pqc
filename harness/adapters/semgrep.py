@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parents[2]
 BIN = ROOT / ".venv" / "bin" / "semgrep"
 RULES = ROOT / "vendor" / "semgrep-rules"
 CONFIGS = {"python": ["python/cryptography", "python/lang/security", "python/pycryptodome", "python/jwt"],
-           "java": ["java/lang/security/audit/crypto", "java/java-jwt", "java/jjwt"]}
+           "java": ["java/lang/security/audit/crypto", "java/java-jwt", "java/jjwt"],
+           "go": ["go/lang/security/audit/crypto"]}
 
 NAME = "semgrep"
 

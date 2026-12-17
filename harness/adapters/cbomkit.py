@@ -20,6 +20,7 @@ from pathlib import Path
 
 IMAGE = "ghcr.io/cbomkit/cbomkit-action:v2.4.0"
 NAME = "cbomkit"
+LANGS = ("python", "java")  # cbomkit-action v2.4.0 ships Java, Python and C# scanners only
 LAST_CBOM = None  # the CBOM from the most recent scan, for the CycloneDX validity check
 
 

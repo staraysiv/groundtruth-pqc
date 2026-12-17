@@ -62,6 +62,10 @@ def main(argv=None):
     runs = []
     for name in a.scanners:
         ad = ADAPTERS[name]
+        if a.lang not in getattr(ad, "LANGS", (a.lang,)):
+            print(f"{name}: skipped, no {a.lang} support")
+            manifest["scanners"][name] = f"no {a.lang} support"
+            continue
         if ad.VERSION == "not installed":
             print(f"{name}: skipped, not installed (see harness/adapters/{ad.__name__.rsplit('.', 1)[-1]}.py)")
             continue

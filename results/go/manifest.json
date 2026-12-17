@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-17T09:31:41Z",
+  "corpus_sha256": "8ae97e3d03b72cadb49020244d49bfc64f864f05653254b7e6062f25b5e6a988",
+  "language": "go",
+  "cases": 35,
+  "assets": 35,
+  "python": "3.10.7",
+  "scanners": {
+    "regex-baseline": "repo",
+    "semgrep": "1.189.0 \u00b7 rules bcee624",
+    "cryptosweep": "0.2.0 \u00b7 57e542a",
+    "cbomkit": "no go support"
+  }
+}

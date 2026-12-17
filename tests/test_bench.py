@@ -1,5 +1,7 @@
 """Self-checks for the answer key and the scorer.  Run: python3 tests/test_bench.py"""
 import py_compile
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -20,6 +22,8 @@ def test_answer_key(lang):
     assert not any("label" in p.name for p in CORPUS.rglob("*")), "answer key must not live inside the scanned corpus"
     for p in (CORPUS / lang).rglob("*.py"):
         py_compile.compile(str(p), doraise=True)
+    if lang == "go" and shutil.which("go"):  # the cheap check: vet type-checks every case
+        subprocess.run(["go", "vet", "./..."], cwd=CORPUS / "go", check=True)
     for p in (CORPUS / lang).rglob("*.java"):  # javac runs in the CBOMkit adapter; here, the cheap check
         assert p.read_text().startswith(f"package {p.parent.name};"), f"{p}: package must match its case dir"
     return cases
@@ -30,7 +34,7 @@ def test_normalize():
               "RS256": "RSA", "RSA-2048": "RSA", "Ed25519": "EdDSA", "X25519": "X25519", "TripleDES": "3DES",
               "DESede": "3DES", "md5": "MD5", "AES-GCM": "AES", "HMAC-SHA256": "HMAC", "ML-KEM-768": "ML-KEM", "ML-DSA-65": "ML-DSA", "DSA-2048": "DSA",
               "PBKDF2WithHmacSHA256": "PBKDF2", "bcrypt": "BCRYPT", "SCRYPT": "SCRYPT", "Argon2id": "ARGON2", "HS256": "HMAC",
-              "Blowfish": "BLOWFISH", "RC2": "RC2", "IDEA": "IDEA", "MD4": "MD4", "MD2": "MD2", "HmacMD5": "HMAC",
+              "Blowfish": "BLOWFISH", "RC2": "RC2", "IDEA": "IDEA", "MD4": "MD4", "MD2": "MD2", "HmacMD5": "HMAC", "HKDF-SHA256": "HKDF",
               "ECB": None, "": None}
     for raw, fam in expect.items():
         assert normalize_family(raw) == fam, (raw, normalize_family(raw), fam)
@@ -85,10 +89,11 @@ def test_baseline_regression(cases):
 if __name__ == "__main__":
     cases = test_answer_key("python")
     java = test_answer_key("java")
+    golang = test_answer_key("go")
     test_normalize()
     test_matcher()
     test_optional_and_cbom()
     test_also()
     test_baseline_regression(cases)
-    for lang, cs in (("python", cases), ("java", java)):
+    for lang, cs in (("python", cases), ("java", java), ("go", golang)):
         print(f"ok {lang}: {len(cs)} cases, {sum(1 for c in cs for x in c['assets'] if not x.get('optional'))} assets")
