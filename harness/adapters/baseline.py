@@ -7,7 +7,7 @@ NAME = "regex-baseline"
 VERSION = "repo"
 
 
-def scan(corpus_root):
+def scan(corpus_root, lang=None):
     """Return findings as {'file', 'line', 'family'} with paths relative to corpus_root."""
     findings = []
     for f in cryptoscan.scan_code(str(corpus_root)):

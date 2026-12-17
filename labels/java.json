@@ -1,0 +1,393 @@
+{
+ "language": "java",
+ "rules": {
+  "location": "Each asset sits on the line where its algorithm is determined: the JCA getInstance call, or the literal, constant or config value that selects the algorithm. Java has no import aliases, so the alias category covers constants, fully qualified names and keys that carry their algorithm.",
+  "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct, e.g. the call or the aliased import.",
+  "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive.",
+  "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss.",
+  "toolchain": "Standard JCA only, no third-party libraries. ML-KEM and ML-DSA need JDK 24 or later; the corpus is compiled with JDK 25."
+ },
+ "cases": [
+  {
+   "id": "d01_rsa_keygen",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "getInstance(\"RSA\")",
+     "family": "RSA",
+     "primitive": "keygen"
+    }
+   ]
+  },
+  {
+   "id": "d02_ec_keygen",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "getInstance(\"EC\")",
+      "\"secp256r1\""
+     ],
+     "family": "EC",
+     "primitive": "keygen"
+    }
+   ]
+  },
+  {
+   "id": "d03_ed25519",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "getInstance(\"Ed25519\")",
+     "family": "EdDSA",
+     "primitive": "keygen"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "getInstance(\"Ed25519\")",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "Ed25519 uses SHA-512 internally; a CBOM may list it"
+    }
+   ]
+  },
+  {
+   "id": "d04_x25519",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "KeyAgreement.getInstance(\"X25519\")",
+      "KeyPairGenerator.getInstance(\"X25519\")"
+     ],
+     "family": "X25519",
+     "primitive": "key-agreement"
+    }
+   ]
+  },
+  {
+   "id": "d05_md5",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "getInstance(\"MD5\")",
+     "family": "MD5",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "d06_sha1",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "getInstance(\"SHA-1\")",
+     "family": "SHA1",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "d07_aes_gcm",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "\"AES/GCM/NoPadding\"",
+      "KeyGenerator.getInstance(\"AES\")"
+     ],
+     "family": "AES",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "d08_dh_params",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "getInstance(\"DH\")",
+     "family": "DH",
+     "primitive": "keygen"
+    }
+   ]
+  },
+  {
+   "id": "d09_sha256",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "getInstance(\"SHA-256\")",
+     "family": "SHA2",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "d10_hmac",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "\"HmacSHA256\"",
+     "family": "HMAC",
+     "primitive": "mac"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "\"HmacSHA256\"",
+     "family": "SHA2",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "d11_triple_des",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "\"DESede/CBC/PKCS5Padding\"",
+      "KeyGenerator.getInstance(\"DESede\")"
+     ],
+     "family": "3DES",
+     "primitive": "block-cipher"
+    }
+   ]
+  },
+  {
+   "id": "d12_ml_kem",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "\"ML-KEM-768\"",
+     "family": "ML-KEM",
+     "primitive": "kem",
+     "note": "JDK 24+ (JEP 496)"
+    }
+   ]
+  },
+  {
+   "id": "d13_ml_dsa",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "\"ML-DSA-65\"",
+     "family": "ML-DSA",
+     "primitive": "signature",
+     "note": "JDK 24+ (JEP 497)"
+    }
+   ]
+  },
+  {
+   "id": "d14_rsa_signature",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "\"SHA256withRSA\"",
+     "family": "RSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "\"SHA256withRSA\"",
+     "family": "SHA2",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "a01_constant",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "FINGERPRINT_ALG = \"SHA-1\"",
+      "getInstance(FINGERPRINT_ALG)"
+     ],
+     "family": "SHA1",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "a02_nested_constants",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "\"AES/CBC/PKCS5Padding\"",
+      "Cipher.getInstance(Algorithms.BULK)"
+     ],
+     "family": "AES",
+     "primitive": "block-cipher"
+    }
+   ]
+  },
+  {
+   "id": "a03_fully_qualified",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "getInstance(\"DSA\")",
+     "family": "DSA",
+     "primitive": "keygen"
+    }
+   ]
+  },
+  {
+   "id": "a04_key_algorithm",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "new SecretKeySpec(new byte[16], \"AES\")",
+      "getInstance(key.getAlgorithm())"
+     ],
+     "family": "AES",
+     "primitive": "block-cipher"
+    }
+   ]
+  },
+  {
+   "id": "w01_helper_method",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "digest(\"MD5\"",
+      "MessageDigest.getInstance(alg)"
+     ],
+     "family": "MD5",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "w02_reflection",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "\"RC4\"",
+     "family": "RC4",
+     "primitive": "stream-cipher"
+    }
+   ]
+  },
+  {
+   "id": "w03_dispatch_enum",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "LEGACY(\"MD5\")",
+     "family": "MD5",
+     "primitive": "hash"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "MODERN(\"SHA-256\")",
+     "family": "SHA2",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "w04_helper_class",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "Seal.java",
+     "anchor": [
+      "\"ChaCha20-Poly1305\"",
+      "KeyGenerator.getInstance(\"ChaCha20\")",
+      "Cipher.getInstance(TRANSFORM)"
+     ],
+     "family": "ChaCha20",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "c01_env_default",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "\"SHA1withRSA\"",
+      "Signature.getInstance(alg)"
+     ],
+     "family": "RSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "Main.java",
+     "anchor": [
+      "\"SHA1withRSA\"",
+      "Signature.getInstance(alg)"
+     ],
+     "family": "SHA1",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "c02_properties_file",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "crypto.properties",
+     "anchor": "cipher.transformation=DES",
+     "family": "DES",
+     "primitive": "block-cipher"
+    }
+   ]
+  },
+  {
+   "id": "n01_comment",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n02_log_string",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n03_misleading_names",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n04_javadoc",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n05_lookalikes",
+   "category": "negative",
+   "assets": []
+  }
+ ]
+}

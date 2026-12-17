@@ -38,7 +38,7 @@ def _version():
 VERSION = _version()
 
 
-def scan(corpus_root):
+def scan(corpus_root, lang=None):
     global LAST_CBOM
     with tempfile.TemporaryDirectory() as out:
         Path(out).chmod(0o777)  # the container runs as the unprivileged 'node' user

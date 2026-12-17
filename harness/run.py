@@ -2,6 +2,7 @@
 
     python3 -m harness.run                       # every registered scanner
     python3 -m harness.run --scanners regex-baseline
+    python3 -m harness.run --lang java
 """
 import argparse
 import json
@@ -10,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from harness.adapters import baseline, cbomkit, cryptosweep, semgrep
-from scoring.score import CORPUS, corpus_hash, load_cases, score, validate_cbom
+from scoring.score import CORPUS, LABELS, corpus_hash, load_cases, score, validate_cbom
 
 # Third-party scanners run pinned: CBOMkit and cryptosweep in Docker with --network none,
 # Semgrep from a project venv with --metrics=off and locally pinned rules.
@@ -37,7 +38,7 @@ def leaderboard(runs, manifest):
         per_cat = [pct(cats.get(c, {}).get("recall")) for c in CATEGORIES[:-1]]
         rows.append(f"| {name} | {version} | {pct(o['precision'])} | {pct(o['recall'])} | {pct(o['f1'])} | "
                     + " | ".join(per_cat) + f" | {cats.get('negative', {}).get('fp', 0)} | {cbom_cell(s.get('cbom'))} |")
-    return ("# Leaderboard\n\n"
+    return (f"# Leaderboard: {manifest['language'].capitalize()}\n\n"
             f"Corpus `{manifest['corpus_sha256'][:12]}` · {manifest['cases']} cases, {manifest['assets']} labelled assets"
             f" · run {manifest['timestamp']}\n\n" + "\n".join(rows) + "\n\n"
             "Precision, recall and F1 count every labelled asset. Per-category columns are recall; "
@@ -48,36 +49,37 @@ def leaderboard(runs, manifest):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--scanners", nargs="+", default=list(ADAPTERS), choices=list(ADAPTERS))
-    ap.add_argument("--lang", default="python")
+    ap.add_argument("--lang", default="python", choices=[p.stem for p in LABELS.glob("*.json")])
     a = ap.parse_args(argv)
+    out_dir = RESULTS / a.lang
 
     cases = load_cases(a.lang)
     manifest = {"timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "corpus_sha256": corpus_hash(), "language": a.lang, "cases": len(cases),
                 "assets": sum(1 for c in cases for x in c["assets"] if not x.get("optional")), "python": platform.python_version(),
                 "scanners": {}}
-    RESULTS.mkdir(exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     runs = []
     for name in a.scanners:
         ad = ADAPTERS[name]
         if ad.VERSION == "not installed":
             print(f"{name}: skipped, not installed (see harness/adapters/{ad.__name__.rsplit('.', 1)[-1]}.py)")
             continue
-        findings = ad.scan(CORPUS / a.lang)
+        findings = ad.scan(CORPUS / a.lang, a.lang)
         findings = [{**f, "file": f"{a.lang}/{f['file']}"} for f in findings]
         s = score(findings, cases)
         if getattr(ad, "LAST_CBOM", None) is not None:
             s["cbom"] = validate_cbom(ad.LAST_CBOM)
         manifest["scanners"][name] = ad.VERSION
-        (RESULTS / f"{name}.json").write_text(json.dumps({"scanner": name, "version": ad.VERSION,
+        (out_dir / f"{name}.json").write_text(json.dumps({"scanner": name, "version": ad.VERSION,
                                                            "score": s, "findings": findings}, indent=2) + "\n")
         runs.append((name, ad.VERSION, s))
         o = s["overall"]
         print(f"{name}: precision {pct(o['precision'])}, recall {pct(o['recall'])}, F1 {pct(o['f1'])}")
 
-    (RESULTS / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    (RESULTS / "leaderboard.md").write_text(leaderboard(runs, manifest))
-    print(f"wrote {RESULTS / 'leaderboard.md'}")
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (out_dir / "leaderboard.md").write_text(leaderboard(runs, manifest))
+    print(f"wrote {out_dir / 'leaderboard.md'}")
 
 
 if __name__ == "__main__":

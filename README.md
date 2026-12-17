@@ -7,10 +7,11 @@
 **The answer key for post-quantum cryptography scanners.**<br>
 An open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM.
 
-![status](https://img.shields.io/badge/status-v0.2%20%C2%B7%204%20scanners%20scored-orange)
+![status](https://img.shields.io/badge/status-v0.3%20%C2%B7%20Python%20%2B%20Java%20%C2%B7%204%20scanners-orange)
 ![scope](https://img.shields.io/badge/scope-source%20code%20crypto%20discovery-0a8c99)
 ![output](https://img.shields.io/badge/scores-CycloneDX%20CBOM-2ea44f)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
+![java](https://img.shields.io/badge/java-JCA%20%C2%B7%20JDK%2017%2B-b07219)
 ![license](https://img.shields.io/badge/license-not%20chosen%20yet-lightgrey)
 
 </div>
@@ -48,8 +49,8 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
 | | groundtruth-pqc | [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) | CryptoAPI-Bench | Scanner READMEs |
 |---|---|---|---|---|
 | What it tests | code-level crypto inventory scanners | TLS scanners' ML-KEM reporting | Java crypto-API misuse detectors | — |
-| Post-quantum inventory focus | ✅ | ✅ key exchange only | — | ✅ claimed |
-| Source code | ✅ Python first, more languages planned | — | ✅ Java | ✅ claimed |
+| Post-quantum inventory focus | ✅ incl. ML-KEM / ML-DSA cases | ✅ key exchange only | — | ✅ claimed |
+| Source code | ✅ Python and Java, Go and C planned | — | ✅ Java | ✅ claimed |
 | CBOM output scored | ✅ CycloneDX validity | — | — | — |
 | Wrapper and alias cases | ✅ dedicated categories | — | partial | — |
 | Negative cases | ✅ dedicated category | — | — | — |
@@ -70,7 +71,19 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
 </table>
 
 <details open>
-<summary><b>Leaderboard</b> (v0.2: Python answer key, 26 cases, 23 labelled assets)</summary>
+<summary><b>Leaderboard: Java</b> (v0.3: 29 cases, 28 labelled assets, standard JCA)</summary>
+
+| Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CBOMkit | action v2.4.0 | 100% | 79% | 88% | 100% | 100% | 40% | 0% | 0 | ✅ |
+| cryptosweep | 0.2.0 · `57e542a` | 100% | 36% | 53% | 56% | 25% | 0% | 0% | 0 | ✅ |
+| regex baseline | this repo | 67% | 43% | 52% | 44% | 25% | 60% | 33% | 6 | — |
+| Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 100% | 18% | 30% | 25% | 25% | 0% | 0% | 0 | — |
+
+</details>
+
+<details open>
+<summary><b>Leaderboard: Python</b> (v0.2: 26 cases, 23 labelled assets)</summary>
 
 | Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -79,27 +92,27 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
 | Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 100% | 30% | 47% | 33% | 50% | 20% | 0% | 0 | — |
 | CBOMkit | action v2.4.0 | 100% | 22% | 36% | 33% | 25% | 0% | 0% | 0 | ✅ |
 
-Category columns are recall. Regenerate with `python3 -m harness.run`; per-case results and the run manifest are in [`results/`](results/).
+</details>
+
+Category columns are recall. Regenerate with `python3 -m harness.run --lang java` (or `python`); per-case results and run manifests are in [`results/`](results/).
 
 **What it shows so far:**
-- **Every real scanner is precise and misses most of the crypto.** None raised a single false alarm on the negative cases, and none found more than about a third of the labelled assets.
-- **The naive regex finds the most, and is wrong the most.** It flags "RSA" in comments, log strings and docstrings 7 times.
-- **Nobody handles runtime config.** The algorithm in an environment-variable default or a JWT setting in `settings.json` went unseen by every tool.
-- **Scope matters.** CBOMkit covers only pyca/cryptography, not Python's built-in `hashlib`. On the 9 pyca cases it scores **56%** recall, level with cryptosweep (56%), ahead of Semgrep (22%), behind the regex (67%).
+- **Every real scanner is precise.** None raised a single false alarm on the negative cases in either language. The naive regex flags crypto words in comments, log strings and docs 6–7 times per language.
+- **The language decides who wins.** CBOMkit leads Java by a wide margin (F1 88%) and comes last on Python (36%). Its analysis is built for Java's JCA, and on Python it covers only pyca/cryptography, not the built-in `hashlib`. On the 9 pyca cases it scores **56%** recall.
+- **Post-quantum code is mostly invisible.** Java 24+ ships ML-KEM and ML-DSA. Only CBOMkit reported them; the other three missed both, so an inventory from them would show no post-quantum crypto at all.
+- **Nobody handles runtime config.** An algorithm in an environment-variable default, a JWT setting or a `.properties` file went unseen by every real tool in both languages.
 
-The corpus is small (26 cases), so treat these as early signals, not verdicts.
-
-</details>
+The corpus is small, so treat these as early signals, not verdicts.
 
 <details>
 <summary><b>The five case categories</b>, with examples</summary>
 
 | Category | Example | What it catches |
 |---|---|---|
-| **direct** | `rsa.generate_private_key(key_size=2048)` | baseline detection |
+| **direct** | `rsa.generate_private_key(key_size=2048)`, `KeyPairGenerator.getInstance("ML-KEM-768")` | baseline detection |
 | **wrapper** | `make_signer()` that calls ECDSA two files away | interprocedural reach |
-| **alias** | `from cryptography.hazmat.primitives.asymmetric import ec as curves` | name-based shortcuts |
-| **runtime config** | algorithm read from `config.yaml` or an environment variable | config-blind tools |
+| **alias** | `import ec as curves`; in Java, `getInstance(FINGERPRINT_ALG)` via a constant | name-based shortcuts |
+| **runtime config** | algorithm read from `settings.json`, `crypto.properties` or an environment variable | config-blind tools |
 | **negative** | `# TODO: migrate off RSA` in a comment, no crypto call | false positives |
 
 </details>
@@ -109,7 +122,7 @@ The corpus is small (26 cases), so treat these as early signals, not verdicts.
 ```
 ┌──────────────────────────────────────────────────────────────────┐
 │                        Answer key (corpus/)                      │
-│   test programs · labels.yaml · direct/wrapper/alias/config/neg  │
+│   test programs · labels/*.json · direct/wrapper/alias/config/neg│
 └────────────────────┬─────────────────────────────────────────────┘
                      │ cases
 ┌────────────────────▼─────────────────────────────────────────────┐
@@ -137,7 +150,7 @@ corpus/       test programs that scanners scan
 labels/       the answer key, kept outside corpus/
 harness/      runner + one adapter per scanner
 scoring/      normalizer, matcher, metrics
-results/      per-scanner results, leaderboard, run manifest
+results/      per-language scanner results, leaderboards, run manifests
 tests/        self-checks for the answer key and the scorer
 docs/         architecture diagram and design decisions
 cryptoscan.py naive regex baseline the real tools should beat
@@ -148,7 +161,7 @@ Full diagram and the reasoning behind each design decision: [docs/architecture.m
 ## Getting started
 
 <details open>
-<summary><b>Run the benchmark</b> (Python 3.10+; Docker for CBOMkit and cryptosweep)</summary>
+<summary><b>Run the benchmark</b> (Python 3.10+; Docker for CBOMkit and cryptosweep; no local JDK needed)</summary>
 
 ```bash
 git clone https://github.com/staraysiv/groundtruth-pqc.git
@@ -162,16 +175,17 @@ git clone https://github.com/maximilliangrand/cryptosweep vendor/cryptosweep
 docker build -f harness/docker/cryptosweep.Dockerfile -t groundtruth/cryptosweep:$(git -C vendor/cryptosweep rev-parse --short HEAD) .
 docker pull ghcr.io/cbomkit/cbomkit-action:v2.4.0
 
-.venv/bin/python -m harness.run  # score every installed scanner, write results/leaderboard.md
+.venv/bin/python -m harness.run              # Python: write results/python/leaderboard.md
+.venv/bin/python -m harness.run --lang java  # Java:   write results/java/leaderboard.md
 ```
 
 </details>
 
-CBOMkit and cryptosweep run in Docker with `--network none`, at pinned versions. Semgrep runs from the project venv with metrics off and its rules pinned to a commit. Scanners that aren't installed are skipped.
+CBOMkit and cryptosweep run in Docker with `--network none`, at pinned versions. Semgrep runs from the project venv with metrics off and its rules pinned to a commit. For Java, CBOMkit asks for compiled code, so its adapter compiles a temporary copy with the JDK inside the CBOMkit image. Scanners that aren't installed are skipped.
 
 ## Status & roadmap
 
-groundtruth-pqc is at **v0.2**: the Python answer key, scorer and harness work end to end, with four scanners scored and CBOMs checked against the CycloneDX 1.6 schema.
+groundtruth-pqc is at **v0.3**: Python and Java answer keys, scorer and harness work end to end, with four scanners scored per language and CBOMs checked against the CycloneDX 1.6 schema.
 
 - [x] **Problem framing:** gap confirmed against the 2026 literature.
 - [x] **Architecture:** answer key → harness → scoring → leaderboard.
@@ -183,7 +197,9 @@ groundtruth-pqc is at **v0.2**: the Python answer key, scorer and harness work e
 - [x] **CBOM validation:** CycloneDX 1.6 schema checks for scanners that emit CBOMs.
 - [ ] **Bigger Python corpus:** more libraries (PyCryptodome, PyNaCl, `ssl`, JWT libraries) and more cases per category.
 - [x] **First leaderboard:** reproducible results for four scanners.
-- [ ] **More languages:** Java (cross-checked with CryptoAPI-Bench), Go, C.
+- [x] **Java answer key:** 29 cases on standard JCA, including JDK 24+ ML-KEM and ML-DSA.
+- [ ] **Bigger Java corpus:** Bouncy Castle, Spring Security, JWT libraries; cross-check against CryptoAPI-Bench.
+- [ ] **More languages:** Go, C.
 - [ ] **More scanners:** Open Quantum Secure, mirasec, qscan and others, via community adapters.
 
 Out of scope: TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) already covers.

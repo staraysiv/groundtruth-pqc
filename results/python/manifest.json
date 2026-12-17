@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-17T03:29:22Z",
+  "corpus_sha256": "5a9a2931363aebf320f719ea5e17b0f4cdbb12bb164b79a4021dc604d9f37f78",
+  "language": "python",
+  "cases": 26,
+  "assets": 23,
+  "python": "3.10.7",
+  "scanners": {
+    "regex-baseline": "repo",
+    "semgrep": "1.189.0 \u00b7 rules bcee624",
+    "cryptosweep": "0.2.0 \u00b7 57e542a",
+    "cbomkit": "action v2.4.0 \u00b7 sha256:e8a8cfbfbfe4"
+  }
+}

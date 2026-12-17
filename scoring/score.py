@@ -17,6 +17,8 @@ LINE_WINDOW = 1  # a finding within +/-1 line of the label counts, for multi-lin
 # Canonical algorithm families. Tool output is normalised to these names before matching.
 # Order matters: the first pattern that matches wins, so specific names come before general ones.
 FAMILY_PATTERNS = [
+    ("ML-KEM", r"ml-?kem|kyber"),
+    ("ML-DSA", r"ml-?dsa|dilithium"),  # before DSA: "ML-DSA-65" must not read as DSA
     ("HMAC", r"hmac"),
     ("3DES", r"3des|tripledes|desede|des-?ede3?"),
     ("DES", r"\bdes\b|^des$"),
@@ -33,8 +35,6 @@ FAMILY_PATTERNS = [
     ("AES", r"aes"),
     ("ChaCha20", r"chacha"),
     ("RC4", r"rc4|arcfour"),
-    ("ML-KEM", r"ml-?kem|kyber"),
-    ("ML-DSA", r"ml-?dsa|dilithium"),
 ]
 _COMPILED = [(fam, re.compile(p, re.I)) for fam, p in FAMILY_PATTERNS]
 

@@ -3,9 +3,11 @@
 Setup (one-off):
     docker pull ghcr.io/cbomkit/cbomkit-action:v2.4.0
 
-CBOMkit only scans Python inside a recognised project, so the adapter scans a temporary copy
-of the corpus with a minimal pyproject.toml added. The corpus itself is never changed, and every
-other scanner sees exactly the same files.
+CBOMkit only scans code inside a recognised project, so the adapter scans a temporary copy of the
+corpus dressed as one: a minimal pyproject.toml for Python; for Java a minimal pom.xml, the
+sources under src/main/java and classes compiled with the JDK inside the CBOMkit image (CBOMkit
+asks for a build first). The corpus itself is never changed, and every other scanner sees exactly
+the same files.
 """
 import json
 import shutil
@@ -28,18 +30,38 @@ def _version():
 VERSION = _version()
 
 
-def scan(corpus_root):
+POM = """<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>groundtruth</groupId>
+  <artifactId>corpus</artifactId>
+  <version>0.1.0</version>
+</project>
+"""
+SRC_PREFIX = {"python": "", "java": "src/main/java/"}
+
+
+def _docker(work, *args, entrypoint=None):
+    cmd = ["docker", "run", "--rm", "--network", "none", "-v", f"{work}:/workspace"]
+    cmd += ["--entrypoint", entrypoint] if entrypoint else []
+    subprocess.run(cmd + list(args), capture_output=True, text=True, check=True)
+
+
+def scan(corpus_root, lang):
     global LAST_CBOM
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "workspace"
-        shutil.copytree(corpus_root, work)
-        (work / "pyproject.toml").write_text('[project]\nname = "corpus"\nversion = "0.1.0"\n')
+        shutil.copytree(corpus_root, work / SRC_PREFIX[lang])
+        if lang == "python":
+            (work / "pyproject.toml").write_text('[project]\nname = "corpus"\nversion = "0.1.0"\n')
+        else:
+            (work / "pom.xml").write_text(POM)
         subprocess.run(["chmod", "-R", "a+rwX", tmp], check=True)
-        subprocess.run(["docker", "run", "--rm", "--network", "none", "-v", f"{work}:/workspace",
-                        "-e", "GITHUB_WORKSPACE=/workspace", "-e", "GITHUB_OUTPUT=/workspace/.gh_output",
-                        "-e", "CBOMKIT_OUTPUT_DIR=/workspace/.cbom", "-e", "CBOMKIT_LANGUAGES=python",
-                        "-e", "CBOMKIT_EXCLUDE=", "-e", "CBOMKIT_GENERATE_MODULE_CBOMS=false", IMAGE],
-                       capture_output=True, text=True, check=True)
+        if lang == "java":
+            _docker(work, IMAGE, "-c", "cd /workspace/src/main/java && for d in */; do "
+                    "javac -nowarn -d /workspace/target/classes $d*.java || exit 1; done", entrypoint="sh")
+        _docker(work, "-e", "GITHUB_WORKSPACE=/workspace", "-e", "GITHUB_OUTPUT=/workspace/.gh_output",
+                        "-e", "CBOMKIT_OUTPUT_DIR=/workspace/.cbom", "-e", f"CBOMKIT_LANGUAGES={lang}",
+                        "-e", "CBOMKIT_EXCLUDE=", "-e", "CBOMKIT_GENERATE_MODULE_CBOMS=false", IMAGE)
         bom = LAST_CBOM = json.loads((work / ".cbom" / "cbom.json").read_text())
     findings = []
     for c in bom.get("components", []):
@@ -47,7 +69,7 @@ def scan(corpus_root):
         if props.get("assetType") != "algorithm":
             continue  # keys and other related material are not algorithm findings
         for o in (c.get("evidence") or {}).get("occurrences", []):
-            path = o["location"].removeprefix("workspace/")
+            path = o["location"].removeprefix("workspace/").removeprefix(SRC_PREFIX[lang])
             findings.append({"file": path, "line": o["line"], "family": c.get("name"),
                              "raw_rule": props.get("algorithmProperties", {}).get("primitive")})
     return findings

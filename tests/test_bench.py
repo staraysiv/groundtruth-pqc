@@ -10,23 +10,25 @@ from harness.adapters import baseline  # noqa: E402
 from scoring.score import CORPUS, load_cases, normalize_family, score, validate_cbom  # noqa: E402
 
 
-def test_answer_key():
-    cases = load_cases("python")  # raises if any anchor is missing or ambiguous
+def test_answer_key(lang):
+    cases = load_cases(lang)  # raises if any anchor is missing or ambiguous
     ids = {c["id"] for c in cases}
-    dirs = {p.name for p in (CORPUS / "python").iterdir() if p.is_dir()}
+    dirs = {p.name for p in (CORPUS / lang).iterdir() if p.is_dir()}
     assert ids == dirs, f"labels and corpus disagree: {ids ^ dirs}"
     assert {c["category"] for c in cases} == {"direct", "alias", "wrapper", "runtime-config", "negative"}
     assert all(not c["assets"] for c in cases if c["category"] == "negative")
     assert not any("label" in p.name for p in CORPUS.rglob("*")), "answer key must not live inside the scanned corpus"
-    for p in (CORPUS / "python").rglob("*.py"):
+    for p in (CORPUS / lang).rglob("*.py"):
         py_compile.compile(str(p), doraise=True)
+    for p in (CORPUS / lang).rglob("*.java"):  # javac runs in the CBOMkit adapter; here, the cheap check
+        assert p.read_text().startswith(f"package {p.parent.name};"), f"{p}: package must match its case dir"
     return cases
 
 
 def test_normalize():
     expect = {"SHA-1": "SHA1", "sha1": "SHA1", "SHA256": "SHA2", "secp256r1": "EC", "ECDSA": "EC",
               "RS256": "RSA", "RSA-2048": "RSA", "Ed25519": "EdDSA", "X25519": "X25519", "TripleDES": "3DES",
-              "DESede": "3DES", "md5": "MD5", "AES-GCM": "AES", "HMAC-SHA256": "HMAC", "ML-KEM-768": "ML-KEM",
+              "DESede": "3DES", "md5": "MD5", "AES-GCM": "AES", "HMAC-SHA256": "HMAC", "ML-KEM-768": "ML-KEM", "ML-DSA-65": "ML-DSA", "DSA-2048": "DSA",
               "ECB": None, "": None}
     for raw, fam in expect.items():
         assert normalize_family(raw) == fam, (raw, normalize_family(raw), fam)
@@ -65,16 +67,18 @@ def test_optional_and_cbom():
 
 
 def test_baseline_regression(cases):
-    findings = [{**f, "file": f"python/{f['file']}"} for f in baseline.scan(CORPUS / "python")]
+    findings = [{**f, "file": f"python/{f['file']}"} for f in baseline.scan(CORPUS / "python", "python")]
     by_case = {d["case"]: d for d in score(findings, cases)["cases"]}
     assert by_case["d05_md5"]["tp"] == 1            # finds a plain md5 call
     assert by_case["n01_comment"]["fp"] > 0         # but flags RSA in a comment
 
 
 if __name__ == "__main__":
-    cases = test_answer_key()
+    cases = test_answer_key("python")
+    java = test_answer_key("java")
     test_normalize()
     test_matcher()
     test_optional_and_cbom()
     test_baseline_regression(cases)
-    print(f"ok: {len(cases)} cases, {sum(1 for c in cases for x in c['assets'] if not x.get('optional'))} assets")
+    for lang, cs in (("python", cases), ("java", java)):
+        print(f"ok {lang}: {len(cs)} cases, {sum(1 for c in cs for x in c['assets'] if not x.get('optional'))} assets")

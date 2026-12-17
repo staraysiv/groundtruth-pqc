@@ -18,7 +18,8 @@ from scoring.score import normalize_family
 ROOT = Path(__file__).resolve().parents[2]
 BIN = ROOT / ".venv" / "bin" / "semgrep"
 RULES = ROOT / "vendor" / "semgrep-rules"
-CONFIGS = ["python/cryptography", "python/lang/security", "python/pycryptodome", "python/jwt"]
+CONFIGS = {"python": ["python/cryptography", "python/lang/security", "python/pycryptodome", "python/jwt"],
+           "java": ["java/lang/security/audit/crypto", "java/java-jwt", "java/jjwt"]}
 
 NAME = "semgrep"
 
@@ -34,9 +35,9 @@ def _version():
 VERSION = _version()
 
 
-def scan(corpus_root):
+def scan(corpus_root, lang):
     cmd = [str(BIN), "scan", "--json", "--quiet", "--metrics=off", "--disable-version-check", "--no-git-ignore"]
-    for c in CONFIGS:
+    for c in CONFIGS[lang]:
         if (RULES / c).exists():
             cmd += ["--config", str(RULES / c)]
     out = subprocess.run(cmd + [str(corpus_root)], capture_output=True, text=True)
