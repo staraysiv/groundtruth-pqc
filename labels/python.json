@@ -4,7 +4,8 @@
   "location": "Each asset sits on the line where its algorithm is determined: the crypto call, or the literal or config value that selects the algorithm. Runtime config: the configured value, the line that reads it, and the crypto call it reaches are all equally correct locations.",
   "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct, e.g. the call or the aliased import.",
   "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive.",
-  "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss."
+  "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss.",
+  "toolchain": "Python 3.11+ (tomllib). Libraries: pyca/cryptography, hashlib, hmac, ssl, PyCryptodome, PyNaCl, PyJWT, python-jose, liboqs-python, bcrypt and argon2-cffi. Cases are only compiled, never run, so none of them needs installing."
  },
  "cases": [
   {
@@ -154,6 +155,409 @@
    ]
   },
   {
+   "id": "d12_chacha20poly1305",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "ChaCha20Poly1305(os.urandom(32))",
+     "family": "ChaCha20",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "d13_pyca_scrypt",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "Scrypt(salt=",
+     "family": "SCRYPT",
+     "primitive": "kdf"
+    }
+   ]
+  },
+  {
+   "id": "d14_pyca_pbkdf2",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "PBKDF2HMAC(algorithm=",
+     "family": "PBKDF2",
+     "primitive": "kdf"
+    },
+    {
+     "file": "main.py",
+     "anchor": "PBKDF2HMAC(algorithm=",
+     "family": "HMAC",
+     "primitive": "mac",
+     "optional": true,
+     "note": "PBKDF2's PRF"
+    },
+    {
+     "file": "main.py",
+     "anchor": "PBKDF2HMAC(algorithm=",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "the PRF's hash"
+    }
+   ]
+  },
+  {
+   "id": "d15_rsa_oaep",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "padding.OAEP(",
+      "public_key: rsa.RSAPublicKey"
+     ],
+     "family": "RSA",
+     "primitive": "encryption"
+    },
+    {
+     "file": "main.py",
+     "anchor": "padding.OAEP(",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "OAEP with SHA-256"
+    }
+   ]
+  },
+  {
+   "id": "d16_hashlib_pbkdf2",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "hashlib.pbkdf2_hmac(\"sha256\"",
+     "family": "PBKDF2",
+     "primitive": "kdf"
+    },
+    {
+     "file": "main.py",
+     "anchor": "hashlib.pbkdf2_hmac(\"sha256\"",
+     "family": "HMAC",
+     "primitive": "mac",
+     "optional": true,
+     "note": "PBKDF2's PRF"
+    },
+    {
+     "file": "main.py",
+     "anchor": "hashlib.pbkdf2_hmac(\"sha256\"",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "the PRF's hash"
+    }
+   ]
+  },
+  {
+   "id": "d17_hashlib_scrypt",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "hashlib.scrypt(",
+     "family": "SCRYPT",
+     "primitive": "kdf"
+    }
+   ]
+  },
+  {
+   "id": "d18_sha3",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "hashlib.sha3_256(",
+     "family": "SHA3",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "d19_ssl_ecdh_curve",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "set_ecdh_curve(\"prime256v1\")",
+     "family": "EC",
+     "primitive": "key-agreement"
+    }
+   ]
+  },
+  {
+   "id": "d20_pycryptodome_aes",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "AES.new(",
+     "family": "AES",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "d21_pycryptodome_rsa",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "RSA.generate(2048)",
+     "family": "RSA",
+     "primitive": "keygen"
+    }
+   ]
+  },
+  {
+   "id": "d22_pycryptodome_des3",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "DES3.new(",
+      "DES3.adjust_key_parity("
+     ],
+     "family": "3DES",
+     "primitive": "block-cipher"
+    }
+   ]
+  },
+  {
+   "id": "d23_pycryptodome_md5",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "MD5.new(body)",
+     "family": "MD5",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "d24_pycryptodome_pkcs1_15",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "pkcs1_15.new(key)",
+     "family": "RSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "main.py",
+     "anchor": "SHA256.new(message)",
+     "family": "SHA2",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "d25_pycryptodome_chacha20",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "ChaCha20_Poly1305.new(",
+     "family": "ChaCha20",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "d26_pycryptodome_ecc",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "ECC.generate(curve=\"P-256\")",
+     "family": "EC",
+     "primitive": "keygen"
+    }
+   ]
+  },
+  {
+   "id": "d27_pycryptodome_blowfish",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "Blowfish.new(",
+     "family": "BLOWFISH",
+     "primitive": "block-cipher"
+    }
+   ]
+  },
+  {
+   "id": "d28_nacl_box_keys",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "alice = PrivateKey.generate()",
+     "family": "X25519",
+     "primitive": "key-agreement",
+     "note": "Curve25519 keys for crypto_box"
+    }
+   ]
+  },
+  {
+   "id": "d29_nacl_signing",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "SigningKey.generate()",
+     "family": "EdDSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "main.py",
+     "anchor": "SigningKey.generate()",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "Ed25519 uses SHA-512 internally"
+    }
+   ]
+  },
+  {
+   "id": "d30_nacl_argon2",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "pwhash.argon2id.kdf(",
+     "family": "ARGON2",
+     "primitive": "kdf"
+    }
+   ]
+  },
+  {
+   "id": "d31_pyjwt_hs256",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "algorithm=\"HS256\"",
+     "family": "HMAC",
+     "primitive": "mac"
+    },
+    {
+     "file": "main.py",
+     "anchor": "algorithm=\"HS256\"",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "HMAC-SHA-256"
+    }
+   ]
+  },
+  {
+   "id": "d32_pyjwt_rs256",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "algorithm=\"RS256\"",
+     "family": "RSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "main.py",
+     "anchor": "algorithm=\"RS256\"",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "RS256 hashes with SHA-256"
+    }
+   ]
+  },
+  {
+   "id": "d33_jose_es256",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "algorithm=\"ES256\"",
+     "family": "EC",
+     "primitive": "signature"
+    },
+    {
+     "file": "main.py",
+     "anchor": "algorithm=\"ES256\"",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "ES256 hashes with SHA-256"
+    }
+   ]
+  },
+  {
+   "id": "d34_liboqs_ml_kem",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "oqs.KeyEncapsulation(\"ML-KEM-768\")",
+     "family": "ML-KEM",
+     "primitive": "kem"
+    }
+   ]
+  },
+  {
+   "id": "d35_liboqs_ml_dsa",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "oqs.Signature(\"ML-DSA-65\")",
+     "family": "ML-DSA",
+     "primitive": "signature"
+    }
+   ]
+  },
+  {
+   "id": "d36_bcrypt",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "bcrypt.hashpw(",
+      "bcrypt.gensalt("
+     ],
+     "family": "BCRYPT",
+     "primitive": "kdf"
+    }
+   ]
+  },
+  {
+   "id": "d37_argon2_cffi",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "hasher = PasswordHasher()",
+      "from argon2 import PasswordHasher"
+     ],
+     "family": "ARGON2",
+     "primitive": "kdf"
+    }
+   ]
+  },
+  {
    "id": "a01_rsa_alias",
    "category": "alias",
    "assets": [
@@ -204,6 +608,82 @@
      ],
      "family": "EC",
      "primitive": "keygen"
+    }
+   ]
+  },
+  {
+   "id": "a05_pycryptodome_alias",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "LegacyCipher.new(",
+      "import DES3 as LegacyCipher"
+     ],
+     "family": "3DES",
+     "primitive": "block-cipher"
+    }
+   ]
+  },
+  {
+   "id": "a06_jwt_alg_constant",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "TOKEN_ALG = \"HS512\"",
+      "algorithm=TOKEN_ALG"
+     ],
+     "family": "HMAC",
+     "primitive": "mac"
+    },
+    {
+     "file": "main.py",
+     "anchor": "TOKEN_ALG = \"HS512\"",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "HMAC-SHA-512"
+    }
+   ]
+  },
+  {
+   "id": "a07_function_alias",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "checksum = hashlib.sha1",
+      "return checksum(data)"
+     ],
+     "family": "SHA1",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "a08_nacl_alias",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "Signer.generate()",
+      "import SigningKey as Signer"
+     ],
+     "family": "EdDSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "main.py",
+     "anchor": "Signer.generate()",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "Ed25519 uses SHA-512 internally"
     }
    ]
   },
@@ -262,6 +742,72 @@
    ]
   },
   {
+   "id": "w05_class_field",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "Hasher(\"md5\")",
+      "hashlib.new(self.algorithm"
+     ],
+     "family": "MD5",
+     "primitive": "hash",
+     "note": "carried by an instance attribute"
+    }
+   ]
+  },
+  {
+   "id": "w06_dataclass_default",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "algorithm: str = \"RS256\"",
+      "algorithm=config.algorithm"
+     ],
+     "family": "RSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "main.py",
+     "anchor": "algorithm: str = \"RS256\"",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "RS256 hashes with SHA-256"
+    }
+   ]
+  },
+  {
+   "id": "w07_partial",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "functools.partial(hashlib.new, \"sha1\")",
+      "return fingerprint(data)"
+     ],
+     "family": "SHA1",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "w08_helper_class_file",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "vault.py",
+     "anchor": "ChaCha20Poly1305(key)",
+     "family": "ChaCha20",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
    "id": "c01_env_default",
    "category": "runtime-config",
    "assets": [
@@ -294,6 +840,61 @@
    ]
   },
   {
+   "id": "c03_toml_config",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "config.toml",
+     "anchor": "digest = \"sha512\"",
+     "family": "SHA2",
+     "primitive": "hash",
+     "also": {
+      "main.py": [
+       "hashlib.new(config[\"integrity\"][\"digest\"]"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04_cli_default",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "default=\"md5\"",
+      "hashlib.new(args.hash"
+     ],
+     "family": "MD5",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "c05_env_jwt",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "os.getenv(\"TOKEN_ALG\", \"ES256\")",
+      "algorithm=TOKEN_ALG"
+     ],
+     "family": "EC",
+     "primitive": "signature"
+    },
+    {
+     "file": "main.py",
+     "anchor": "os.getenv(\"TOKEN_ALG\", \"ES256\")",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "ES256 hashes with SHA-256"
+    }
+   ]
+  },
+  {
    "id": "n01_comment",
    "category": "negative",
    "assets": []
@@ -315,6 +916,26 @@
   },
   {
    "id": "n05_lookalikes",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n06_secrets_only",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n07_encoding_only",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n08_checksums",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n09_jwt_no_verify",
    "category": "negative",
    "assets": []
   }

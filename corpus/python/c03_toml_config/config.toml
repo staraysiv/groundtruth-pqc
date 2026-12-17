@@ -1,0 +1,5 @@
+[service]
+name = "billing"
+
+[integrity]
+digest = "sha512"

@@ -25,7 +25,7 @@ FAMILY_PATTERNS = [
     ("ARGON2", r"argon2"),
     ("HKDF", r"hkdf"),  # before HMAC: "HKDF-SHA256" is a KDF
     ("HMAC", r"hmac|^hs(256|384|512)$"),
-    ("3DES", r"3des|tripledes|desede|des-?ede3?"),
+    ("3DES", r"3des|des3|tripledes|desede|des-?ede3?"),
     ("DES", r"\bdes\b|^des$"),
     ("EdDSA", r"ed25519|ed448|eddsa"),
     ("X25519", r"x25519|x448"),
