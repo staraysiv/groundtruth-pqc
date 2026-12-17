@@ -112,6 +112,10 @@ def score(findings, cases):
             hit = next((i for i, f in enumerate(clean) if i not in used and f["file"] == a["file"]
                         and f["family"] == a["family"]
                         and any(abs(f["line"] - ln) <= LINE_WINDOW for ln in a["lines"])), None)
+            if a.get("optional"):
+                if hit is not None:
+                    used.add(hit)  # optional: absorbs the finding, counts neither way
+                continue
             if hit is None:
                 fn += 1
                 misses.append(f"{a['family']}@{a['file']}:{a['lines'][0]}")
@@ -157,3 +161,19 @@ def _rates(k):
     r = tp / (tp + fn) if tp + fn else None
     f1 = 2 * p * r / (p + r) if p and r else (0.0 if p is not None and r is not None else None)
     return {**k, "precision": p, "recall": r, "f1": f1}
+
+
+SCHEMAS = Path(__file__).resolve().parent / "schemas"  # CycloneDX 1.6 (Apache-2.0), vendored for offline runs
+
+
+def validate_cbom(bom):
+    """Check a CBOM against the CycloneDX 1.6 JSON schema. Returns {'valid', 'errors', 'first_error'}."""
+    import jsonschema
+    from referencing import Registry, Resource
+
+    docs = {p.name: json.loads(p.read_text()) for p in SCHEMAS.glob("*.json")}
+    registry = Registry().with_resources((d["$id"], Resource.from_contents(d)) for d in docs.values())
+    validator = jsonschema.Draft7Validator(docs["bom-1.6.schema.json"], registry=registry)
+    errors = sorted(validator.iter_errors(bom), key=lambda e: list(e.path))
+    first = f"{'/'.join(map(str, errors[0].path)) or '(root)'}: {errors[0].message[:160]}" if errors else None
+    return {"valid": not errors, "errors": len(errors), "first_error": first}

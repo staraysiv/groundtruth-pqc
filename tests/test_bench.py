@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from harness.adapters import baseline  # noqa: E402
-from scoring.score import CORPUS, load_cases, normalize_family, score  # noqa: E402
+from scoring.score import CORPUS, load_cases, normalize_family, score, validate_cbom  # noqa: E402
 
 
 def test_answer_key():
@@ -50,6 +50,20 @@ def test_matcher():
     assert s["overall"]["recall"] == 0.0 and s["overall"]["precision"] is None
 
 
+def test_optional_and_cbom():
+    cases = [{"id": "e", "category": "direct", "dir": "py/e", "assets": [
+        {"file": "py/e/m.py", "lines": [3], "family": "EdDSA"},
+        {"file": "py/e/m.py", "lines": [3], "family": "SHA2", "optional": True}]}]
+    o = score([{"file": "py/e/m.py", "line": 3, "family": "Ed25519"},
+               {"file": "py/e/m.py", "line": 3, "family": "SHA-512"}], cases)["overall"]
+    assert (o["tp"], o["fp"], o["fn"]) == (1, 0, 0), o           # implied SHA-512: neither FP nor TP
+    o = score([{"file": "py/e/m.py", "line": 3, "family": "Ed25519"}], cases)["overall"]
+    assert o["fn"] == 0                                           # and not required
+    assert validate_cbom({"bomFormat": "CycloneDX", "specVersion": "1.6"})["valid"]
+    assert not validate_cbom({"bomFormat": "CycloneDX", "specVersion": "1.6",
+                              "components": [{"type": "nope", "name": "x"}]})["valid"]
+
+
 def test_baseline_regression(cases):
     findings = [{**f, "file": f"python/{f['file']}"} for f in baseline.scan(CORPUS / "python")]
     by_case = {d["case"]: d for d in score(findings, cases)["cases"]}
@@ -61,5 +75,6 @@ if __name__ == "__main__":
     cases = test_answer_key()
     test_normalize()
     test_matcher()
+    test_optional_and_cbom()
     test_baseline_regression(cases)
-    print(f"ok: {len(cases)} cases, {sum(len(c['assets']) for c in cases)} assets")
+    print(f"ok: {len(cases)} cases, {sum(1 for c in cases for x in c['assets'] if not x.get('optional'))} assets")

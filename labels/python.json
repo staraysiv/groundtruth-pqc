@@ -3,7 +3,8 @@
   "rules": {
     "location": "Each asset sits on the line where its algorithm is determined: the crypto call, or the literal or config value that selects the algorithm.",
     "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct, e.g. the call or the aliased import.",
-    "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive."
+    "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive.",
+    "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss."
   },
   "cases": [
     {"id": "d01_rsa_keygen", "category": "direct", "assets": [
@@ -11,7 +12,9 @@
     {"id": "d02_ec_keygen", "category": "direct", "assets": [
       {"file": "main.py", "anchor": "ec.generate_private_key(", "family": "EC", "primitive": "keygen"}]},
     {"id": "d03_ed25519", "category": "direct", "assets": [
-      {"file": "main.py", "anchor": "Ed25519PrivateKey.generate()", "family": "EdDSA", "primitive": "keygen"}]},
+      {"file": "main.py", "anchor": "Ed25519PrivateKey.generate()", "family": "EdDSA", "primitive": "keygen"},
+      {"file": "main.py", "anchor": "Ed25519PrivateKey.generate()", "family": "SHA2", "primitive": "hash", "optional": true,
+       "note": "Ed25519 uses SHA-512 internally; a CBOM may list it"}]},
     {"id": "d04_x25519", "category": "direct", "assets": [
       {"file": "main.py", "anchor": "X25519PrivateKey.generate()", "family": "X25519", "primitive": "keygen"}]},
     {"id": "d05_md5", "category": "direct", "assets": [

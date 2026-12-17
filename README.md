@@ -7,7 +7,7 @@
 **The answer key for post-quantum cryptography scanners.**<br>
 An open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM.
 
-![status](https://img.shields.io/badge/status-v0.1%20%C2%B7%20Python%20answer%20key-orange)
+![status](https://img.shields.io/badge/status-v0.2%20%C2%B7%204%20scanners%20scored-orange)
 ![scope](https://img.shields.io/badge/scope-source%20code%20crypto%20discovery-0a8c99)
 ![output](https://img.shields.io/badge/scores-CycloneDX%20CBOM-2ea44f)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
@@ -70,13 +70,24 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
 </table>
 
 <details open>
-<summary><b>Leaderboard</b> (v0.1: Python answer key, 26 cases, 23 labelled assets)</summary>
+<summary><b>Leaderboard</b> (v0.2: Python answer key, 26 cases, 23 labelled assets)</summary>
 
-| Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs |
-|---|---|---|---|---|---|---|---|---|---|
-| regex baseline | this repo | 68% | 65% | 67% | 67% | 50% | 80% | 50% | 7 |
+| Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM |
+|---|---|---|---|---|---|---|---|---|---|---|
+| regex baseline | this repo | 68% | 65% | 67% | 67% | 50% | 80% | 50% | 7 | — |
+| cryptosweep | 0.2.0 · `57e542a` | 100% | 35% | 52% | 58% | 0% | 20% | 0% | 0 | ✅ |
+| Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 100% | 30% | 47% | 33% | 50% | 20% | 0% | 0 | — |
+| CBOMkit | action v2.4.0 | 100% | 22% | 36% | 33% | 25% | 0% | 0% | 0 | ✅ |
 
-Category columns are recall. Third-party scanners (CBOMkit, Semgrep crypto rules, cryptosweep) are next. Regenerate with `python3 -m harness.run`; the full table and run manifest are in [`results/`](results/).
+Category columns are recall. Regenerate with `python3 -m harness.run`; per-case results and the run manifest are in [`results/`](results/).
+
+**What it shows so far:**
+- **Every real scanner is precise and misses most of the crypto.** None raised a single false alarm on the negative cases, and none found more than about a third of the labelled assets.
+- **The naive regex finds the most, and is wrong the most.** It flags "RSA" in comments, log strings and docstrings 7 times.
+- **Nobody handles runtime config.** The algorithm in an environment-variable default or a JWT setting in `settings.json` went unseen by every tool.
+- **Scope matters.** CBOMkit covers only pyca/cryptography, not Python's built-in `hashlib`. On the 9 pyca cases it scores **56%** recall, level with cryptosweep (56%), ahead of Semgrep (22%), behind the regex (67%).
+
+The corpus is small (26 cases), so treat these as early signals, not verdicts.
 
 </details>
 
@@ -137,32 +148,41 @@ Full diagram and the reasoning behind each design decision: [docs/architecture.m
 ## Getting started
 
 <details open>
-<summary><b>Run the benchmark</b> (Python 3.10+, stdlib only)</summary>
+<summary><b>Run the benchmark</b> (Python 3.10+; Docker for CBOMkit and cryptosweep)</summary>
 
 ```bash
 git clone https://github.com/staraysiv/groundtruth-pqc.git
 cd groundtruth-pqc
 python3 tests/test_bench.py      # check the answer key and the scorer
-python3 -m harness.run           # score every scanner, write results/leaderboard.md
+
+# optional: install the third-party scanners (skipped automatically if missing)
+python3 -m venv .venv && .venv/bin/pip install semgrep
+git clone --depth 1 https://github.com/semgrep/semgrep-rules vendor/semgrep-rules
+git clone https://github.com/maximilliangrand/cryptosweep vendor/cryptosweep
+docker build -f harness/docker/cryptosweep.Dockerfile -t groundtruth/cryptosweep:$(git -C vendor/cryptosweep rev-parse --short HEAD) .
+docker pull ghcr.io/cbomkit/cbomkit-action:v2.4.0
+
+.venv/bin/python -m harness.run  # score every installed scanner, write results/leaderboard.md
 ```
 
 </details>
 
-Third-party scanners will run in pinned, network-off Docker containers. In v0.1 the regex baseline runs in-process.
+CBOMkit and cryptosweep run in Docker with `--network none`, at pinned versions. Semgrep runs from the project venv with metrics off and its rules pinned to a commit. Scanners that aren't installed are skipped.
 
 ## Status & roadmap
 
-groundtruth-pqc is at **v0.1**: the Python answer key, scorer and harness work end to end, with the regex baseline as the first scored entry. Third-party scanners come next.
+groundtruth-pqc is at **v0.2**: the Python answer key, scorer and harness work end to end, with four scanners scored and CBOMs checked against the CycloneDX 1.6 schema.
 
 - [x] **Problem framing:** gap confirmed against the 2026 literature.
 - [x] **Architecture:** answer key → harness → scoring → leaderboard.
 - [x] **Regex baseline:** `cryptoscan.py`, the floor every real scanner should clear.
 - [x] **Python answer key:** 26 labelled cases across all five categories.
 - [x] **Harness v0.1:** runner, adapter interface, regex baseline adapter.
-- [ ] **Harness v1:** CBOMkit, Semgrep crypto rules and cryptosweep adapters in pinned containers.
+- [x] **Harness v0.2:** CBOMkit, Semgrep crypto rules and cryptosweep adapters, pinned; CBOMkit and cryptosweep network-off in Docker.
 - [x] **Scoring v0.1:** normalizer, matcher, per-category metrics.
-- [ ] **CBOM validation:** CycloneDX schema checks for scanners that emit CBOMs.
-- [ ] **First leaderboard:** published, reproducible results.
+- [x] **CBOM validation:** CycloneDX 1.6 schema checks for scanners that emit CBOMs.
+- [ ] **Bigger Python corpus:** more libraries (PyCryptodome, PyNaCl, `ssl`, JWT libraries) and more cases per category.
+- [x] **First leaderboard:** reproducible results for four scanners.
 - [ ] **More languages:** Java (cross-checked with CryptoAPI-Bench), Go, C.
 - [ ] **More scanners:** Open Quantum Secure, mirasec, qscan and others, via community adapters.
 
@@ -174,6 +194,18 @@ Out of scope: TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://g
 - **Write a test case.** Especially the tricky ones: wrappers, aliases, crypto chosen at runtime, misleading names.
 - **Add a scanner adapter.** One file, and your tool is on the leaderboard.
 - **Maintain a scanner?** Run it against the answer key and open an issue with what you see.
+
+## Third-party licenses
+
+Scanners are downloaded by you and run as-is; none of their code is committed here.
+
+| Component | License | Notes |
+|---|---|---|
+| Semgrep CE | LGPL-2.1 | open source |
+| Semgrep community rules | Semgrep Rules License v1.0 | **source-available, not OSI open source**; used unmodified, never redistributed |
+| CBOMkit / cbomkit-action | Apache-2.0 | bundles SonarSource components under LGPL-3.0 |
+| cryptosweep | MIT | open source |
+| CycloneDX 1.6 JSON schemas (`scoring/schemas/`) | Apache-2.0 | vendored for offline validation |
 
 ## Credits
 

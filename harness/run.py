@@ -9,12 +9,13 @@ import platform
 from datetime import datetime, timezone
 from pathlib import Path
 
-from harness.adapters import baseline, semgrep
-from scoring.score import CORPUS, corpus_hash, load_cases, score
+from harness.adapters import baseline, cbomkit, cryptosweep, semgrep
+from scoring.score import CORPUS, corpus_hash, load_cases, score, validate_cbom
 
-# ponytail: adapters run in-process; move each into its own pinned, network-off container
-# once third-party scanners are added (see docs/architecture.md).
-ADAPTERS = {a.NAME: a for a in (baseline, semgrep)}
+# Third-party scanners run pinned: CBOMkit and cryptosweep in Docker with --network none,
+# Semgrep from a project venv with --metrics=off and locally pinned rules.
+# ponytail: Semgrep and the regex baseline run on the host, not in a container.
+ADAPTERS = {a.NAME: a for a in (baseline, semgrep, cryptosweep, cbomkit)}
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 CATEGORIES = ["direct", "alias", "wrapper", "runtime-config", "negative"]
 
@@ -23,19 +24,25 @@ def pct(x):
     return "—" if x is None else f"{x:.0%}"
 
 
+def cbom_cell(v):
+    return "—" if v is None else ("✅" if v["valid"] else f"❌ {v['errors']} errors")
+
+
 def leaderboard(runs, manifest):
-    header = ["Scanner", "Version", "Precision", "Recall", "F1", *(f"{c} recall" for c in CATEGORIES[:-1]), "Negative FPs"]
+    header = ["Scanner", "Version", "Precision", "Recall", "F1", *(f"{c} recall" for c in CATEGORIES[:-1]),
+              "Negative FPs", "Valid CBOM"]
     rows = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     for name, version, s in sorted(runs, key=lambda r: -(r[2]["overall"]["f1"] or 0)):
         o, cats = s["overall"], s["categories"]
         per_cat = [pct(cats.get(c, {}).get("recall")) for c in CATEGORIES[:-1]]
         rows.append(f"| {name} | {version} | {pct(o['precision'])} | {pct(o['recall'])} | {pct(o['f1'])} | "
-                    + " | ".join(per_cat) + f" | {cats.get('negative', {}).get('fp', 0)} |")
+                    + " | ".join(per_cat) + f" | {cats.get('negative', {}).get('fp', 0)} | {cbom_cell(s.get('cbom'))} |")
     return ("# Leaderboard\n\n"
             f"Corpus `{manifest['corpus_sha256'][:12]}` · {manifest['cases']} cases, {manifest['assets']} labelled assets"
             f" · run {manifest['timestamp']}\n\n" + "\n".join(rows) + "\n\n"
             "Precision, recall and F1 count every labelled asset. Per-category columns are recall; "
-            "negative cases have no assets, so they report false positives instead.\n")
+            "negative cases have no assets, so they report false positives instead. "
+            "Valid CBOM checks the scanner's CBOM against the CycloneDX 1.6 schema (— means it emits none).\n")
 
 
 def main(argv=None):
@@ -47,7 +54,7 @@ def main(argv=None):
     cases = load_cases(a.lang)
     manifest = {"timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "corpus_sha256": corpus_hash(), "language": a.lang, "cases": len(cases),
-                "assets": sum(len(c["assets"]) for c in cases), "python": platform.python_version(),
+                "assets": sum(1 for c in cases for x in c["assets"] if not x.get("optional")), "python": platform.python_version(),
                 "scanners": {}}
     RESULTS.mkdir(exist_ok=True)
     runs = []
@@ -59,6 +66,8 @@ def main(argv=None):
         findings = ad.scan(CORPUS / a.lang)
         findings = [{**f, "file": f"{a.lang}/{f['file']}"} for f in findings]
         s = score(findings, cases)
+        if getattr(ad, "LAST_CBOM", None) is not None:
+            s["cbom"] = validate_cbom(ad.LAST_CBOM)
         manifest["scanners"][name] = ad.VERSION
         (RESULTS / f"{name}.json").write_text(json.dumps({"scanner": name, "version": ad.VERSION,
                                                            "score": s, "findings": findings}, indent=2) + "\n")
