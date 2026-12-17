@@ -7,7 +7,7 @@
 **The answer key for post-quantum cryptography scanners.**<br>
 An open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM.
 
-![status](https://img.shields.io/badge/status-early%20%C2%B7%20design%20stage-orange)
+![status](https://img.shields.io/badge/status-v0.1%20%C2%B7%20Python%20answer%20key-orange)
 ![scope](https://img.shields.io/badge/scope-source%20code%20crypto%20discovery-0a8c99)
 ![output](https://img.shields.io/badge/scores-CycloneDX%20CBOM-2ea44f)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
@@ -60,7 +60,7 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
 
 <table>
   <tr>
-    <td width="50%"><b>Answer key.</b> Labelled test programs, each with a <code>labels.yaml</code> listing every crypto asset: algorithm family, primitive, file, line. Five categories: direct, wrapper, alias, runtime config, negative.</td>
+    <td width="50%"><b>Answer key.</b> Labelled test programs in <code>corpus/</code>, with every crypto asset listed in <code>labels/&lt;lang&gt;.json</code>: algorithm family, primitive, file and line. The labels live outside the scanned folder, so no scanner ever sees the answer key. Five categories: direct, wrapper, alias, runtime config, negative.</td>
     <td width="50%"><b>Harness.</b> Each scanner runs at a pinned version in its own container, network off. One adapter per scanner; adding a tool touches nothing else.</td>
   </tr>
   <tr>
@@ -69,15 +69,14 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
   </tr>
 </table>
 
-<details>
-<summary><b>Leaderboard layout</b> (no results yet: the values are placeholders until the first run)</summary>
+<details open>
+<summary><b>Leaderboard</b> (v0.1: Python answer key, 26 cases, 23 labelled assets)</summary>
 
-| Scanner | Version | Precision | Recall | F1 | Wrapper recall | Negative FP rate | Valid CBOM |
-|---|---|---|---|---|---|---|---|
-| CBOMkit | pinned | — | — | — | — | — | — |
-| Semgrep crypto rules | pinned | — | — | — | — | — | — |
-| cryptosweep | pinned | — | — | — | — | — | — |
-| regex baseline | this repo | — | — | — | — | — | — |
+| Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs |
+|---|---|---|---|---|---|---|---|---|---|
+| regex baseline | this repo | 68% | 65% | 67% | 67% | 50% | 80% | 50% | 7 |
+
+Category columns are recall. Third-party scanners (CBOMkit, Semgrep crypto rules, cryptosweep) are next. Regenerate with `python3 -m harness.run`; the full table and run manifest are in [`results/`](results/).
 
 </details>
 
@@ -120,13 +119,15 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
 └──────────────────────────────────────────────────────────────────┘
 ```
 
-Repository layout (folders marked *planned* don't exist yet):
+Repository layout:
 
 ```
-corpus/       labelled test programs + labels.yaml      (planned)
-harness/      runner + one adapter per scanner          (planned)
-scoring/      normalizer, matcher, metrics, validator   (planned)
-results/      results.json, leaderboard, run manifests  (planned)
+corpus/       test programs that scanners scan
+labels/       the answer key, kept outside corpus/
+harness/      runner + one adapter per scanner
+scoring/      normalizer, matcher, metrics
+results/      per-scanner results, leaderboard, run manifest
+tests/        self-checks for the answer key and the scorer
 docs/         architecture diagram and design decisions
 cryptoscan.py naive regex baseline the real tools should beat
 ```
@@ -136,30 +137,31 @@ Full diagram and the reasoning behind each design decision: [docs/architecture.m
 ## Getting started
 
 <details open>
-<summary><b>Run the regex baseline</b> (Python 3.10+, stdlib only)</summary>
+<summary><b>Run the benchmark</b> (Python 3.10+, stdlib only)</summary>
 
 ```bash
 git clone https://github.com/staraysiv/groundtruth-pqc.git
 cd groundtruth-pqc
-python3 test_cryptoscan.py
-python3 cryptoscan.py code <dir>
-python3 cryptoscan.py tls example.com
+python3 tests/test_bench.py      # check the answer key and the scorer
+python3 -m harness.run           # score every scanner, write results/leaderboard.md
 ```
 
 </details>
 
-The harness will need Docker once it lands.
+Third-party scanners will run in pinned, network-off Docker containers. In v0.1 the regex baseline runs in-process.
 
 ## Status & roadmap
 
-groundtruth-pqc is at the **design stage**. The architecture and the regex baseline are in place; the answer key and harness come next.
+groundtruth-pqc is at **v0.1**: the Python answer key, scorer and harness work end to end, with the regex baseline as the first scored entry. Third-party scanners come next.
 
 - [x] **Problem framing:** gap confirmed against the 2026 literature.
 - [x] **Architecture:** answer key → harness → scoring → leaderboard.
 - [x] **Regex baseline:** `cryptoscan.py`, the floor every real scanner should clear.
-- [ ] **Python answer key:** labelled cases across all five categories.
-- [ ] **Harness v1:** CBOMkit, Semgrep crypto rules and cryptosweep adapters.
-- [ ] **Scoring v1:** normalizer, matcher, per-category metrics, CycloneDX validation.
+- [x] **Python answer key:** 26 labelled cases across all five categories.
+- [x] **Harness v0.1:** runner, adapter interface, regex baseline adapter.
+- [ ] **Harness v1:** CBOMkit, Semgrep crypto rules and cryptosweep adapters in pinned containers.
+- [x] **Scoring v0.1:** normalizer, matcher, per-category metrics.
+- [ ] **CBOM validation:** CycloneDX schema checks for scanners that emit CBOMs.
 - [ ] **First leaderboard:** published, reproducible results.
 - [ ] **More languages:** Java (cross-checked with CryptoAPI-Bench), Go, C.
 - [ ] **More scanners:** Open Quantum Secure, mirasec, qscan and others, via community adapters.

@@ -1,0 +1,159 @@
+"""Score scanner findings against the groundtruth-pqc answer key.
+
+A finding is {"file": <corpus-relative path>, "line": int, "family": str | None}.
+A label is an expected asset resolved from labels/<lang>.json. Labels live outside corpus/
+so scanners never see the answer key.
+"""
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CORPUS = ROOT / "corpus"
+LABELS = ROOT / "labels"
+LINE_WINDOW = 1  # a finding within +/-1 line of the label counts, for multi-line calls
+
+# Canonical algorithm families. Tool output is normalised to these names before matching.
+# Order matters: the first pattern that matches wins, so specific names come before general ones.
+FAMILY_PATTERNS = [
+    ("HMAC", r"hmac"),
+    ("3DES", r"3des|tripledes|desede|des-?ede3?"),
+    ("DES", r"\bdes\b|^des$"),
+    ("EdDSA", r"ed25519|ed448|eddsa"),
+    ("X25519", r"x25519|x448"),
+    ("EC", r"ecdsa|ecdh|\bec\b|^ec$|secp|prime256|p-?256|p-?384|p-?521|elliptic"),
+    ("DH", r"diffie|\bdhe?\b|^dhe?$|ffdh"),
+    ("DSA", r"\bdsa\b|^dsa$"),
+    ("RSA", r"rsa|^rs(256|384|512)$|^ps(256|384|512)$"),
+    ("MD5", r"md5"),
+    ("SHA1", r"sha-?1\b|^sha1$"),
+    ("SHA3", r"sha3|keccak|shake"),
+    ("SHA2", r"sha-?(224|256|384|512)|sha-?2\b"),
+    ("AES", r"aes"),
+    ("ChaCha20", r"chacha"),
+    ("RC4", r"rc4|arcfour"),
+    ("ML-KEM", r"ml-?kem|kyber"),
+    ("ML-DSA", r"ml-?dsa|dilithium"),
+]
+_COMPILED = [(fam, re.compile(p, re.I)) for fam, p in FAMILY_PATTERNS]
+
+
+def normalize_family(name):
+    """Map a tool's algorithm string (e.g. 'SHA-1', 'secp256r1', 'RS256') to a canonical family, or None."""
+    if not name:
+        return None
+    s = str(name).strip()
+    for fam, rx in _COMPILED:
+        if rx.search(s):
+            return fam
+    return None
+
+
+def _anchor_lines(path, anchors):
+    lines = path.read_text().splitlines()
+    out = []
+    for a in anchors:
+        hits = [i for i, l in enumerate(lines, 1) if a in l]
+        if len(hits) != 1:
+            raise ValueError(f"anchor {a!r} matches {len(hits)} lines in {path}, need exactly 1")
+        out.append(hits[0])
+    return out
+
+
+def load_cases(lang="python"):
+    """Return the cases of one language, each asset resolved to {'file', 'lines', 'family', ...}."""
+    spec = json.loads((LABELS / f"{lang}.json").read_text())
+    cases = []
+    for c in spec["cases"]:
+        assets = []
+        for a in c["assets"]:
+            anchors = a["anchor"] if isinstance(a["anchor"], list) else [a["anchor"]]
+            rel = f"{lang}/{c['id']}/{a['file']}"
+            assets.append({**a, "file": rel, "lines": _anchor_lines(CORPUS / rel, anchors)})
+        cases.append({"id": c["id"], "category": c["category"], "dir": f"{lang}/{c['id']}", "assets": assets})
+    return cases
+
+
+def corpus_hash():
+    """sha256 over corpus and labels, so a run manifest pins both."""
+    h = hashlib.sha256()
+    for p in sorted([*CORPUS.rglob("*"), *LABELS.rglob("*")]):
+        if p.is_file():
+            h.update(str(p.relative_to(ROOT)).encode())
+            h.update(p.read_bytes())
+    return h.hexdigest()
+
+
+def _case_of(path, cases):
+    return next((c for c in cases if path.startswith(c["dir"] + "/")), None)
+
+
+def score(findings, cases):
+    """Match findings to labels one-to-one. Returns per-category and overall counts plus per-case detail."""
+    # Same (file, line, family) reported twice is one finding: tools aren't penalised for duplicate rules.
+    seen, clean, unclassified = set(), [], 0
+    for f in findings:
+        fam = normalize_family(f.get("family"))
+        if fam is None:
+            unclassified += 1
+            continue
+        key = (f["file"], int(f["line"]), fam)
+        if key not in seen:
+            seen.add(key)
+            clean.append({"file": key[0], "line": key[1], "family": fam})
+
+    used = set()
+    detail = []
+    for c in cases:
+        tp = fn = 0
+        misses = []
+        for a in c["assets"]:
+            hit = next((i for i, f in enumerate(clean) if i not in used and f["file"] == a["file"]
+                        and f["family"] == a["family"]
+                        and any(abs(f["line"] - ln) <= LINE_WINDOW for ln in a["lines"])), None)
+            if hit is None:
+                fn += 1
+                misses.append(f"{a['family']}@{a['file']}:{a['lines'][0]}")
+            else:
+                used.add(hit)
+                tp += 1
+        detail.append({"case": c["id"], "category": c["category"], "tp": tp, "fn": fn, "fp": 0,
+                       "misses": misses, "false_positives": []})
+
+    by_id = {d["case"]: d for d in detail}
+    # A second finding of an algorithm already credited in the same file (e.g. the import line
+    # as well as the call) is redundant for an inventory, not wrong: it is neither TP nor FP.
+    credited = {(clean[i]["file"], clean[i]["family"]) for i in used}
+    stray_fp = redundant = 0
+    for i, f in enumerate(clean):
+        if i in used:
+            continue
+        if (f["file"], f["family"]) in credited:
+            redundant += 1
+            continue
+        c = _case_of(f["file"], cases)
+        if c is None:
+            stray_fp += 1
+            continue
+        by_id[c["id"]]["fp"] += 1
+        by_id[c["id"]]["false_positives"].append(f"{f['family']}@{f['file']}:{f['line']}")
+
+    cats = {}
+    for d in detail:
+        k = cats.setdefault(d["category"], {"tp": 0, "fp": 0, "fn": 0})
+        for m in ("tp", "fp", "fn"):
+            k[m] += d[m]
+    overall = {m: sum(k[m] for k in cats.values()) for m in ("tp", "fp", "fn")}
+    overall["fp"] += stray_fp
+    return {"overall": _rates(overall), "categories": {k: _rates(v) for k, v in cats.items()},
+            "cases": detail, "unclassified_findings": unclassified, "redundant_findings": redundant,
+            "out_of_corpus_findings": stray_fp}
+
+
+def _rates(k):
+    tp, fp, fn = k["tp"], k["fp"], k["fn"]
+    p = tp / (tp + fp) if tp + fp else None
+    r = tp / (tp + fn) if tp + fn else None
+    f1 = 2 * p * r / (p + r) if p and r else (0.0 if p is not None and r is not None else None)
+    return {**k, "precision": p, "recall": r, "f1": f1}

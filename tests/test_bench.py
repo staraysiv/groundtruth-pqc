@@ -1,0 +1,65 @@
+"""Self-checks for the answer key and the scorer.  Run: python3 tests/test_bench.py"""
+import py_compile
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from harness.adapters import baseline  # noqa: E402
+from scoring.score import CORPUS, load_cases, normalize_family, score  # noqa: E402
+
+
+def test_answer_key():
+    cases = load_cases("python")  # raises if any anchor is missing or ambiguous
+    ids = {c["id"] for c in cases}
+    dirs = {p.name for p in (CORPUS / "python").iterdir() if p.is_dir()}
+    assert ids == dirs, f"labels and corpus disagree: {ids ^ dirs}"
+    assert {c["category"] for c in cases} == {"direct", "alias", "wrapper", "runtime-config", "negative"}
+    assert all(not c["assets"] for c in cases if c["category"] == "negative")
+    assert not any("label" in p.name for p in CORPUS.rglob("*")), "answer key must not live inside the scanned corpus"
+    for p in (CORPUS / "python").rglob("*.py"):
+        py_compile.compile(str(p), doraise=True)
+    return cases
+
+
+def test_normalize():
+    expect = {"SHA-1": "SHA1", "sha1": "SHA1", "SHA256": "SHA2", "secp256r1": "EC", "ECDSA": "EC",
+              "RS256": "RSA", "RSA-2048": "RSA", "Ed25519": "EdDSA", "X25519": "X25519", "TripleDES": "3DES",
+              "DESede": "3DES", "md5": "MD5", "AES-GCM": "AES", "HMAC-SHA256": "HMAC", "ML-KEM-768": "ML-KEM",
+              "ECB": None, "": None}
+    for raw, fam in expect.items():
+        assert normalize_family(raw) == fam, (raw, normalize_family(raw), fam)
+
+
+def test_matcher():
+    cases = [{"id": "x", "category": "direct", "dir": "py/x",
+              "assets": [{"file": "py/x/m.py", "lines": [3], "family": "MD5"}]},
+             {"id": "n", "category": "negative", "dir": "py/n", "assets": []}]
+    s = score([{"file": "py/x/m.py", "line": 4, "family": "md5"},       # within window: TP
+               {"file": "py/x/m.py", "line": 4, "family": "MD5"},       # duplicate: ignored
+               {"file": "py/x/m.py", "line": 9, "family": "SHA1"},      # wrong line: FP
+               {"file": "py/x/m.py", "line": 1, "family": "MD5"},       # MD5 already credited in file: redundant
+               {"file": "py/n/m.py", "line": 1, "family": "RSA"},       # negative case: FP
+               {"file": "py/x/m.py", "line": 3, "family": "ECB"}], cases)  # no family: unclassified
+    o = s["overall"]
+    assert (o["tp"], o["fp"], o["fn"]) == (1, 2, 0), o
+    assert s["categories"]["negative"]["fp"] == 1 and s["unclassified_findings"] == 1
+    assert s["redundant_findings"] == 1
+    s = score([], cases)
+    assert s["overall"]["recall"] == 0.0 and s["overall"]["precision"] is None
+
+
+def test_baseline_regression(cases):
+    findings = [{**f, "file": f"python/{f['file']}"} for f in baseline.scan(CORPUS / "python")]
+    by_case = {d["case"]: d for d in score(findings, cases)["cases"]}
+    assert by_case["d05_md5"]["tp"] == 1            # finds a plain md5 call
+    assert by_case["n01_comment"]["fp"] > 0         # but flags RSA in a comment
+
+
+if __name__ == "__main__":
+    cases = test_answer_key()
+    test_normalize()
+    test_matcher()
+    test_baseline_regression(cases)
+    print(f"ok: {len(cases)} cases, {sum(len(c['assets']) for c in cases)} assets")

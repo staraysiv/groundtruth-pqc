@@ -1,0 +1,7 @@
+{
+  "service": "billing-api",
+  "token": {
+    "jwt_algorithm": "RS256",
+    "lifetime_seconds": 900
+  }
+}

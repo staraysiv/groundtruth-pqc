@@ -7,7 +7,7 @@ flowchart LR
     subgraph CORPUS["1. Answer key (corpus/)"]
         direction TB
         C1["Test cases<br/>small programs per language"]
-        C2["labels.yaml<br/>expected crypto assets per case"]
+        C2["labels/LANG.json<br/>expected assets, kept outside the corpus"]
         C3["Categories<br/>direct · wrapper · alias ·<br/>runtime config · negative"]
         C1 --- C2 --- C3
     end
@@ -46,12 +46,12 @@ flowchart LR
 
 | Stage | What it does | Design decision |
 |---|---|---|
-| **Answer key** | Labelled test programs. Each case lists every crypto asset it contains (algorithm, primitive, location). | Labels are written by hand, independently of any scanner. A tool's own output is never used as the answer key, because that hides its misses (the survey, arXiv:2612.11211). |
+| **Answer key** | Test programs in `corpus/`; every crypto asset is listed in `labels/<lang>.json` (family, primitive, location). Each location is an *anchor*, a unique piece of code on the line, so labels survive edits. An asset sits on the line where its algorithm is chosen: the call, or the literal or config value that picks it. | Labels are written by hand, independently of any scanner. A tool's own output is never used as the answer key, because that hides its misses (the survey, arXiv:2612.11211). |
 | **Categories** | *direct* calls, *wrapper* (crypto behind a helper function), *alias* (renamed imports, misleading names), *runtime config* (algorithm chosen from config or environment), *negative* (crypto words in comments or strings, no real use). | Negative cases make false positives measurable, and per-category scores show *where* each tool breaks. |
-| **Runner** | Runs each scanner at a pinned version, one isolated container per scanner, with network access off. | Pinned and isolated runs mean anyone can reproduce the leaderboard. |
+| **Runner** | Runs each scanner at a pinned version, one isolated container per scanner, with network access off. v0.1 runs the regex baseline in-process. | Pinned and isolated runs mean anyone can reproduce the leaderboard. |
 | **Adapters** | Invoke one scanner and collect its native output. | Adding a scanner means writing one adapter. Nothing else changes. |
 | **Normalizer** | Converts CBOM, SARIF or tool-specific JSON into canonical tuples: `(file, line, algorithm_family, primitive)`. | Scanners are compared on what they found, not on their output format. |
-| **Matcher** | Pairs each finding with a label. A match needs the same file, the same algorithm family, and a line within a small window. | A line window allows for multi-line calls. Algorithm families (e.g. `RSA`, `ECDSA`, `ML-KEM`) avoid penalising naming differences. |
+| **Matcher** | Pairs each finding with a label one-to-one: same file, same algorithm family, line within ±1. Duplicate findings count once; an extra finding of an algorithm already credited in the same file (e.g. the import line) is *redundant*, neither TP nor FP. | A line window allows for multi-line calls. Algorithm families (e.g. `RSA`, `EC`, `ML-KEM`) avoid penalising naming differences. The redundancy rule keeps inventories that report imports as well as calls from being punished. |
 | **Metrics** | True positives, false positives and misses give precision, recall and F1, overall and per category. | Misses are counted against the full answer key, so recall has a real denominator. |
 | **CBOM validator** | Checks each scanner's CBOM against the CycloneDX schema. | Valid output is scored separately from finding crypto correctly. |
 | **Results** | Raw outcomes, a leaderboard, and a manifest of tool versions and the corpus hash. | Every published number traces back to a specific run. |
