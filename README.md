@@ -18,6 +18,8 @@ groundtruth-pqc is meant to fill that gap for source code.
 3. **Scores:** what each scanner caught and what it flagged wrongly, broken down by category, plus whether its CBOM output is valid.
 4. **Leaderboard:** published results that anyone can reproduce.
 
+See [docs/architecture.md](docs/architecture.md) for the architecture diagram and design decisions.
+
 ## Contents so far
 
 - `cryptoscan.py` is a simple regex-based baseline scanner for code and TLS, stdlib only. It is the "naive regex" entry the real tools should beat.
