@@ -30,4 +30,4 @@ python3 cryptoscan.py code <dir>
 
 ## Credits
 
-- **Siva Chandra AV:** Architect and Security Researcher.
+- **Siva Chandra AV:** Security Architect and Researcher.
