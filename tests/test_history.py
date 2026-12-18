@@ -1,5 +1,6 @@
 """Checks for the score history (app/history.py), on a throwaway git repository. Run: python3 tests/test_history.py"""
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -7,7 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from app.history import history  # noqa: E402
+from app.history import gate_history, history  # noqa: E402
+from scoring import gate  # noqa: E402
 
 
 def result(version, key, cases):
@@ -56,6 +58,30 @@ def main():
         assert c["subject"] == "more cases" and len(c["commit"]) == 7
         assert not any(k.startswith("_") for k in c)
         assert history(repo / "nope") == {}  # not a git repository: empty, not an error
+
+        # your own scanner's gate runs: a version bump, a code change, a re-run of the same commit
+        runs = repo / "gate-history.jsonl"
+        sample = ROOT / "app" / "sample-cbom.json"
+        semgrep = ROOT / "results" / "python" / "semgrep.json"
+        env = {k: v for k, v in os.environ.items() if not k.startswith(("GITHUB_", "CI_"))}
+        for f, sha, version in ((sample, "a" * 40, "1.0"), (sample, "b" * 40, "2.0"), (semgrep, "c" * 40, "2.0"), (semgrep, "c" * 40, "2.0")):
+            os.environ.clear()
+            os.environ.update(env, GITHUB_SHA=sha, GITHUB_REF_NAME="main", GITHUB_RUN_ID="7", GITHUB_REPOSITORY="o/r")
+            assert gate.main([str(f), "--history", str(runs), "--name", "acme", "--scanner-version", version, "--quiet"]) == 0
+        os.environ.clear()
+        os.environ.update(env)
+        with runs.open("a") as fh:
+            fh.write("not json\n" + json.dumps({"tool": "something else"}) + "\n\n")
+        e = json.loads(runs.read_text().splitlines()[0])
+        assert e["commit"] == "a" * 40 and e["ref"] == "main" and e["run_url"] == "https://github.com/o/r/actions/runs/7"
+        assert set(e["languages"]["python"]) == {"answer_key", "overall", "categories", "found", "missed", "false_alarms"}
+        h, bad = gate_history([runs, repo / "missing.jsonl"])
+        assert bad == 3 and list(h) == ["python"] and list(h["python"]) == ["gate:acme"], (bad, h.keys())
+        a, b, c, d = h["python"]["gate:acme"]
+        assert [x["causes"] for x in (a, b, c, d)] == [["first run"], ["scanner"], ["your change"], ["re-run"]]
+        assert b["change"] == 0 and c["change"] < 0 and c["lost"] and c["commit"] == "c" * 7 and d["change"] == 0
+        assert len({x["key"] for x in (a, b, c, d)}) == 4 and c["run_url"].startswith("https://")
+        assert not any(k.startswith("_") for k in c)
     print("ok history")
 
 

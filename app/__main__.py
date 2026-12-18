@@ -2,9 +2,10 @@
 
     python3 -m app                 # opens http://127.0.0.1:8765 in your browser
     python3 -m app --port 9000 --no-browser
+    python3 -m app --gate-history ci/gate-history.jsonl   # your own scanner's gate runs, in Score history
 
 Standard library only, so it runs anywhere Python 3.10+ does. It listens on 127.0.0.1 only and reads
-nothing outside this repository.
+nothing outside this repository except the --gate-history files you name.
 """
 import argparse
 import functools
@@ -17,7 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from app.history import history
+from app.history import gate_history, history
 from harness.readme import LANGS, NAMES, name
 from scoring import ingest
 from scoring.score import CORPUS, load_cases, normalize_family, score, validate_cbom
@@ -122,10 +123,15 @@ def _history():
     return history(ROOT)
 
 
+GATE_HISTORY = []  # --gate-history files; read again on every request, so a newer download shows without a restart
+
+
 def score_history(lang):
-    """Each scanner's runs in one language, oldest first, with why each score moved."""
-    by = _history().get(lang, {})
-    return {"lang": lang, "scanners": [{"scanner": sc, "name": display(sc, lang), "points": pts} for sc, pts in by.items()]}
+    """Each scanner's runs in one language, oldest first, with why each score moved: your gate runs, then the benchmark's."""
+    own, bad = gate_history(GATE_HISTORY) if GATE_HISTORY else ({}, 0)
+    mine = [{"scanner": sc, "name": sc.removeprefix("gate:"), "source": "gate", "points": pts} for sc, pts in own.get(lang, {}).items()]
+    bench = [{"scanner": sc, "name": display(sc, lang), "source": "benchmark", "points": pts} for sc, pts in _history().get(lang, {}).items()]
+    return {"lang": lang, "scanners": mine + bench, "gate_files": len(GATE_HISTORY), "unreadable_lines": bad}
 
 
 def score_upload(data, lang_hint="auto"):
@@ -261,7 +267,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--no-browser", action="store_true")
+    ap.add_argument("--gate-history", action="append", default=[], metavar="FILE",
+                    help="a run history written by python3 -m scoring.gate --history (repeatable)")
     a = ap.parse_args(argv)
+    for f in a.gate_history:
+        if not Path(f).is_file():
+            ap.error(f"--gate-history {f}: no such file")
+    GATE_HISTORY[:] = [str(Path(f).resolve()) for f in a.gate_history]
     try:
         srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
     except OSError:  # port taken (often another copy of the app): let the OS pick a free one

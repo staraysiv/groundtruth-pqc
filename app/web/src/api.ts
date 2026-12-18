@@ -72,12 +72,13 @@ export interface ScoreResult {
 }
 
 export interface HistoryPoint {
+  key: string; time?: string; run_url?: string;
   commit: string; date: string; subject: string; version: string; answer_key: string; overall: Rates;
   causes: string[]; change: number | null; previous_version: string; added_cases: number; removed_cases: number;
   lost: string[]; gained: string[]; new_false_alarms: string[]; fixed_false_alarms: string[];
 }
-export interface HistoryScanner { scanner: string; name: string; points: HistoryPoint[] }
-export interface History { lang: string; scanners: HistoryScanner[] }
+export interface HistoryScanner { scanner: string; name: string; source: "gate" | "benchmark"; points: HistoryPoint[] }
+export interface History { lang: string; scanners: HistoryScanner[]; gate_files: number; unreadable_lines: number }
 
 export function checkOverview(o: Overview): Overview {
   if (!Array.isArray(o.languages) || !o.leaderboards || !o.names) throw new AppError("The app's results look incomplete. Restart python3 -m app.");

@@ -68,6 +68,20 @@ inputs:
     description: Save this run's result here, to commit or upload as the next baseline.
     required: false
     default: ""
+  history:
+    description: >-
+      Add this run to a history file (one JSON line per run). Keep the file between runs, for example by committing it
+      or restoring it from your artifact store, and view it with `python3 -m app --gate-history FILE`.
+    required: false
+    default: ""
+  name:
+    description: The scanner's name in the history.
+    required: false
+    default: ""
+  scanner-version:
+    description: The scanner's version, so the history can tell a scanner change from an answer-key change.
+    required: false
+    default: ""
   junit:
     description: Where to write the JUnit report (one test per check).
     required: false
@@ -119,6 +133,9 @@ runs:
         IN_ALLOW_NEW_MISSES: ${{ inputs.allow-new-misses }}
         IN_ALLOW_NEW_FALSE_ALARMS: ${{ inputs.allow-new-false-alarms }}
         IN_WRITE_BASELINE: ${{ inputs.write-baseline }}
+        IN_HISTORY: ${{ inputs.history }}
+        IN_NAME: ${{ inputs.name }}
+        IN_SCANNER_VERSION: ${{ inputs.scanner-version }}
         IN_JUNIT: ${{ inputs.junit }}
         IN_REPORT: ${{ inputs.report }}
       run: bash "$GITHUB_ACTION_PATH/ci/run-gate.sh"

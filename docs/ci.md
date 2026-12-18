@@ -38,6 +38,27 @@ no findings inside the corpus, a bad threshold). A run with no options only scor
 The scanner must scan `corpus/` (or `corpus/<lang>/`) so the paths it reports name the case folders. Absolute,
 relative, `file://` and Windows paths all work.
 
+## A history of your scanner's runs
+
+`--history FILE` adds each run to a file, one JSON line per run: the time, the commit under test, the branch, a link
+to the CI run, the scanner's name (`--name`) and version (`--scanner-version`), and per language the score and every
+asset found, missed and falsely reported. The commit, branch and link come from the CI's own variables (GitHub
+Actions, GitLab, Azure DevOps, Jenkins, Buildkite, CircleCI), or from `git` when run by hand.
+
+```bash
+python3 -m scoring.gate scan.cdx.json --history ci/gate-history.jsonl --name "Acme scanner" --scanner-version "$(acme --version)"
+python3 -m app --gate-history ci/gate-history.jsonl
+```
+
+The app's *Score history* then lists your scanner above the benchmark's, with its F1 at every run and why each move
+happened: a new scanner version, a new answer key, your commit, or a re-run of the same commit. Each lists the assets
+it stopped or started finding, linked to the case, and each commit links to its CI run. `--gate-history` can be given
+more than once (one file per scanner or per branch), and the app reads the files again on every visit, so a newer
+copy shows without a restart.
+
+The file only grows, so it must outlive the CI job. Commit it from builds of the main branch, or keep it in your
+artifact store and restore it before the gate runs. In the action, set `history`, `name` and `scanner-version`.
+
 ## Your own cases (overlay)
 
 The public cases show how a scanner does on code anyone can read. To also hold it to your organisation's own code

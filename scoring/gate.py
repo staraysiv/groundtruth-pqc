@@ -4,6 +4,7 @@
     python3 -m scoring.gate scan.cdx.json --min-recall 40% --max-false-alarms 5
     python3 -m scoring.gate scan.sarif --baseline gate-baseline.json --junit gate.xml
     python3 -m scoring.gate scan.cdx.json --write-baseline gate-baseline.json   # accept the current result
+    python3 -m scoring.gate scan.cdx.json --history gate-history.jsonl          # keep every run, for python3 -m app --gate-history
 
 Input: CycloneDX CBOM, SARIF or groundtruth's own result JSON; several files are merged (one per language, say).
 Thresholds apply to every language found in the input. With --baseline, the build also fails when the scanner stops
@@ -16,6 +17,7 @@ import argparse
 import datetime
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -177,6 +179,48 @@ def baseline_of(results):
                           for lang, r in results.items()}}
 
 
+HISTORY_VERSION = 1
+
+
+def _commit():
+    """The commit being built: the CI's own variable, or git's HEAD when run by hand."""
+    for k in ("GITHUB_SHA", "CI_COMMIT_SHA", "BUILD_SOURCEVERSION", "GIT_COMMIT", "BUILDKITE_COMMIT", "CIRCLE_SHA1"):
+        if os.environ.get(k):
+            return os.environ[k]
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def _run_url():
+    e = os.environ
+    if e.get("GITHUB_RUN_ID") and e.get("GITHUB_REPOSITORY"):
+        return f"{e.get('GITHUB_SERVER_URL', 'https://github.com')}/{e['GITHUB_REPOSITORY']}/actions/runs/{e['GITHUB_RUN_ID']}"
+    return e.get("CI_JOB_URL") or e.get("BUILD_URL") or e.get("BUILDKITE_BUILD_URL") or ""
+
+
+def history_entry(results, result, args):
+    """One line of the run history: who ran, on what commit, and the full outcome per language."""
+    e = os.environ
+    return {"tool": "groundtruth-pqc gate", "version": HISTORY_VERSION,
+            "time": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "scanner": args.name, "scanner_version": args.scanner_version or "", "commit": _commit(),
+            "ref": e.get("GITHUB_REF_NAME") or e.get("CI_COMMIT_REF_NAME") or e.get("BUILD_SOURCEBRANCHNAME") or e.get("GIT_BRANCH") or "",
+            "run_url": _run_url(), "result": result,
+            "languages": {lang: {k: r[k] for k in ("answer_key", "overall", "categories", "found", "missed", "false_alarms")}
+                          for lang, r in results.items()}}
+
+
+def append_history(path, entry):
+    try:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry, separators=(",", ":")) + "\n")
+    except OSError as e:
+        raise UsageError(f"{path}: can't add to the history ({e.strerror})") from None
+
+
 def load_baseline(path):
     try:
         b = json.loads(Path(path).read_text())
@@ -279,6 +323,10 @@ def main(argv=None):
     b.add_argument("--allow-new-misses", action="store_true", help="don't fail when an asset found before is now missed")
     b.add_argument("--allow-new-false-alarms", action="store_true", help="don't fail on false alarms not in the baseline")
     b.add_argument("--write-baseline", metavar="FILE", help="save this result as the baseline for later runs")
+    h = ap.add_argument_group("history (python3 -m app --gate-history FILE shows it)")
+    h.add_argument("--history", metavar="FILE", help="add this run to a history file, one JSON line per run")
+    h.add_argument("--name", default="my scanner", help="the scanner's name in the history (default: my scanner)")
+    h.add_argument("--scanner-version", metavar="TEXT", help="the scanner's version, so the history can tell a scanner change from an answer-key change")
     o = ap.add_argument_group("reports")
     o.add_argument("--junit", metavar="FILE", help="JUnit XML: one test per check")
     o.add_argument("--json", metavar="FILE", help="everything, as JSON")
@@ -306,6 +354,8 @@ def main(argv=None):
             write(args.summary, summary_md(results, checks, notes) + "\n")
         if args.write_baseline:
             write(args.write_baseline, json.dumps(baseline_of(results), indent=1) + "\n")
+        if args.history:
+            append_history(args.history, history_entry(results, report["result"], args))
     except UsageError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

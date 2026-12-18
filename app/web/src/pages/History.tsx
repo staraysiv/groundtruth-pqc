@@ -22,6 +22,7 @@ export function Trend({ points, width, height, axis = false, label }: {
   const y = (v: number | null | undefined) => top + (1 - num(v)) * h;
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.overall.f1).toFixed(1)}`).join("");
   const end = points[points.length - 1];
+  const every = Math.ceil(points.length / 8);  // at most about eight commit labels, however many runs
   return (
     <svg className="trend" viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img"
       aria-label={`${label}: F1 ${points.map((p) => pct(p.overall.f1)).join(", ")}, oldest first`}>
@@ -37,9 +38,9 @@ export function Trend({ points, width, height, axis = false, label }: {
         const show = axis || i === points.length - 1 || drop;
         return (
           <g key={i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
-            {axis && <rect className="hit" x={x(i) - 12} y={0} width={24} height={height} />}
+            {axis && <rect className="hit" x={x(i) - Math.max(2, Math.min(12, w / points.length / 2))} y={0} width={Math.max(4, Math.min(24, w / points.length))} height={height} />}
             {show && <circle className={drop ? "dot drop" : "dot"} cx={x(i)} cy={y(p.overall.f1)} r={hover === i ? 5 : axis ? 4 : 2.5} />}
-            {axis && <text className="tick" x={x(i)} y={height - 4} textAnchor={i === 0 ? "start" : i === points.length - 1 ? "end" : "middle"}>{p.commit}</text>}
+            {axis && (i % every === 0 || i === points.length - 1) && (i === points.length - 1 || points.length - 1 - i >= every / 2) && <text className="tick" x={x(i)} y={height - 4} textAnchor={i === 0 ? "start" : i === points.length - 1 ? "end" : "middle"}>{p.commit}</text>}
             <title>{`${p.date} ${p.commit}: F1 ${pct(p.overall.f1)} (${pts(p.change)}). ${p.subject}`}</title>
           </g>
         );
@@ -57,7 +58,9 @@ function Why({ p }: { p: HistoryPoint }) {
             Answer key changed{p.added_cases ? `, +${p.added_cases} cases` : ""}{p.removed_cases ? `, −${p.removed_cases} cases` : ""}</Pill>
         : c === "scanner"
           ? <Pill key={c} kind="warn" title={`${p.previous_version} → ${p.version}`}>Scanner changed</Pill>
-          : <Pill key={c}>{c === "first run" ? "First run" : "Scorer or re-run"}</Pill>)}
+          : c === "your change"
+            ? <Pill key={c} kind="warn" title="Same scanner version and answer key, a different commit under test">Your commit</Pill>
+            : <Pill key={c}>{c === "first run" ? "First run" : c === "re-run" ? "Re-run" : "Scorer or re-run"}</Pill>)}
     </>
   );
 }
@@ -83,14 +86,14 @@ export function HistoryPage({ args, q }: { args: string[]; q: URLSearchParams })
 
 function HistoryView({ lang, label, h, q }: { lang: string; label: string; h: History; q: URLSearchParams }) {
   const scanners = h.scanners.filter((s) => s.points.length);
-  const byF1 = [...scanners].sort((a, b) => num(last(b).overall.f1) - num(last(a).overall.f1));
+  const byF1 = [...scanners].sort((a, b) => Number(b.source === "gate") - Number(a.source === "gate") || num(last(b).overall.f1) - num(last(a).overall.f1));
   const sel = scanners.find((s) => s.scanner === q.get("s")) ?? byF1[0];
   useEffect(() => {
     if (sel && q.get("s") !== sel.scanner) window.history.replaceState(null, "", `#/history/${enc(lang)}?s=${enc(sel.scanner)}`);
   }, [lang, sel, q]);
 
   const columns: Column<HistoryScanner>[] = [
-    { key: "name", header: "Scanner", rowHeader: true, sort: (s) => s.name, cell: (s) => (s === sel ? <b>{s.name}</b> : s.name) },
+    { key: "name", header: "Scanner", rowHeader: true, sort: (s) => s.name, cell: (s) => <>{s === sel ? <b>{s.name}</b> : s.name}{s.source === "gate" && <> <Pill kind="label">your gate runs</Pill></>}</> },
     { key: "f1", header: "F1 now", numeric: true, sort: (s) => last(s).overall.f1, csv: (s) => num(last(s).overall.f1), cell: (s) => <b>{pct(last(s).overall.f1)}</b> },
     { key: "trend", header: "F1 over time", cell: (s) => <Trend points={s.points} width={128} height={28} label={s.name} /> },
     { key: "change", header: "Last change", numeric: true, sort: (s) => last(s).change, csv: (s) => last(s).change,
@@ -102,8 +105,10 @@ function HistoryView({ lang, label, h, q }: { lang: string; label: string; h: Hi
 
   const runs = sel ? [...sel.points].reverse() : [];
   const runColumns: Column<HistoryPoint>[] = [
-    { key: "commit", header: "Commit", sort: (p) => p.date, csv: (p) => `${p.commit} ${p.date}`, cell: (p) => <><code>{p.commit}</code><small className="under">{p.date}</small></> },
-    { key: "subject", header: "Benchmark change", rowHeader: true, sort: (p) => p.subject,
+    { key: "commit", header: "Commit", sort: (p) => p.time ?? p.date, csv: (p) => `${p.commit} ${p.time ?? p.date}`,
+      cell: (p) => <>{p.run_url ? <a href={p.run_url} target="_blank" rel="noopener noreferrer" title="Open the CI run"><code>{p.commit}</code></a> : <code>{p.commit}</code>}
+        <small className="under">{p.time ? p.time.replace("T", " ").replace("Z", " UTC") : p.date}</small></> },
+    { key: "subject", header: sel?.source === "gate" ? "Run" : "Benchmark change", rowHeader: true, sort: (p) => p.subject,
       cell: (p) => <span className="wrap">{p.subject}<small className="under">{p.version}</small></span> },
     { key: "f1", header: "F1", numeric: true, sort: (p) => p.overall.f1, csv: (p) => num(p.overall.f1), cell: (p) => <b>{pct(p.overall.f1)}</b> },
     { key: "change", header: "Change", numeric: true, sort: (p) => p.change, csv: (p) => p.change,
@@ -123,9 +128,14 @@ function HistoryView({ lang, label, h, q }: { lang: string; label: string; h: Hi
   return (
     <>
       <PageHeader title={`${label} score history`}
-        subtitle={<>Each scanner's F1 at every benchmark release that changed its result. A move is put down to the answer key
-          (new or changed cases), the scanner (a new version or settings) or neither, with the assets it stopped or started finding
-          in the cases both runs scored.</>} />
+        subtitle={<>Each scanner's F1 at every benchmark release that changed its result, and at every gate run of your own scanners.
+          A move is put down to the answer key (new or changed cases), the scanner (a new version or settings), your commit, or none
+          of these, with the assets it stopped or started finding in the cases both runs scored.</>} />
+      {h.unreadable_lines > 0 && <section className="panel"><p>{h.unreadable_lines} lines of the gate history files couldn't be read and are left out.</p></section>}
+      {!h.gate_files && scanners.length > 0 && (
+        <section className="panel"><p>To follow your own scanner here, add <code>--history gate-history.jsonl --name "my scanner"</code> to
+          its gate runs, keep that file between runs, and start the app with <code>python3 -m app --gate-history gate-history.jsonl</code>.</p></section>
+      )}
       {!scanners.length ? (
         <section className="panel"><p>No history to show. It comes from the git history of <code>results/</code>, so run the app
           from a git checkout of the repository rather than a downloaded copy.</p></section>
@@ -141,7 +151,7 @@ function HistoryView({ lang, label, h, q }: { lang: string; label: string; h: Hi
               <p>F1 at each run, oldest on the left; a red dot is a drop. Hover a dot for its commit. The table lists every run, newest first.</p>
             </div>
             <figure className="chart-panel trend-big"><Trend points={sel.points} width={720} height={200} axis label={sel.name} /></figure>
-            <DataTable rows={runs} columns={runColumns} rowKey={(p) => p.commit} caption={`${sel.name} runs`}
+            <DataTable rows={runs} columns={runColumns} rowKey={(p) => p.key} caption={`${sel.name} runs`}
               exportName={`groundtruth-pqc-${lang}-${sel.scanner}-runs`} maxHeight={false} empty="No runs." />
           </section>
         )}

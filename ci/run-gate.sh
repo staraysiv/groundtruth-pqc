@@ -21,6 +21,9 @@ done <<< "${IN_MIN_RECALL_FOR:-}"
 [ -n "${IN_MAX_DROP:-}" ] && args+=(--max-drop "$IN_MAX_DROP")
 [ "${IN_ALLOW_NEW_MISSES:-false}" = "true" ] && args+=(--allow-new-misses)
 [ "${IN_ALLOW_NEW_FALSE_ALARMS:-false}" = "true" ] && args+=(--allow-new-false-alarms)
+[ -n "${IN_HISTORY:-}" ] && args+=(--history "$IN_HISTORY")
+[ -n "${IN_NAME:-}" ] && args+=(--name "$IN_NAME")
+[ -n "${IN_SCANNER_VERSION:-}" ] && args+=(--scanner-version "$IN_SCANNER_VERSION")
 [ -n "${IN_WRITE_BASELINE:-}" ] && args+=(--write-baseline "$IN_WRITE_BASELINE")
 report="${IN_REPORT:-groundtruth-gate.json}"
 args+=(--junit "${IN_JUNIT:-groundtruth-gate.xml}" --json "$report")

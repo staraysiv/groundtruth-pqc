@@ -3,6 +3,10 @@
 A point is one commit that changed a scanner's result file. Next to its score it says why the score moved: the
 scanner's version changed, the answer key changed (corpus_sha256), or neither (a scorer change or a re-run), and
 which assets it stopped or started finding. Needs git; without it (a zip download) the history is just empty.
+
+gate_history() reads the same kind of series from the run history the CI gate writes (python3 -m scoring.gate
+--history FILE): one JSON line per run of your own scanner, where a move with neither a new scanner version nor a new
+answer key is put down to the commit under test.
 """
 import json
 import re
@@ -44,7 +48,7 @@ def _point(sha, date, subject, doc):
     s = doc.get("score") or {}
     cases = s.get("cases") or []
     o = s.get("overall") or {}
-    return {"commit": sha[:7], "date": date, "subject": subject, "version": doc.get("version") or "",
+    return {"key": sha, "commit": sha[:7], "date": date, "subject": subject, "version": doc.get("version") or "",
             "answer_key": (doc.get("corpus_sha256") or "")[:12],
             "overall": {k: o.get(k) for k in ("tp", "fp", "fn", "precision", "recall", "f1")},
             "_cases": {c.get("case") for c in cases},
@@ -52,7 +56,7 @@ def _point(sha, date, subject, doc):
             "_fps": {_asset(m) for c in cases for m in c.get("false_positives") or []}}
 
 
-def _explain(prev, p):
+def _explain(prev, p, otherwise="scorer or re-run"):
     """Why p differs from prev, and what it lost and gained in the cases both scored."""
     both = prev["_cases"] & p["_cases"]
     in_both = lambda a: a.split("@", 1)[-1].split("/")[1] in both if a.count("/") >= 2 else True
@@ -62,13 +66,74 @@ def _explain(prev, p):
     if p["answer_key"] != prev["answer_key"] or p["_cases"] != prev["_cases"]:  # early files have no corpus_sha256
         causes.append("answer key")
     f1, was = p["overall"]["f1"], prev["overall"]["f1"]
-    p.update(causes=causes or ["scorer or re-run"], change=None if f1 is None or was is None else f1 - was,
+    if not causes and otherwise == "your change":
+        otherwise = "your change" if p.get("_sha") != prev.get("_sha") else "re-run"
+    p.update(causes=causes or [otherwise], change=None if f1 is None or was is None else f1 - was,
              previous_version=prev["version"], added_cases=len(p["_cases"] - prev["_cases"]),
              removed_cases=len(prev["_cases"] - p["_cases"]),
              lost=sorted(a for a in p["_missed"] - prev["_missed"] if in_both(a)),
              gained=sorted(a for a in prev["_missed"] - p["_missed"] if in_both(a)),
              new_false_alarms=sorted(a for a in p["_fps"] - prev["_fps"] if in_both(a)),
              fixed_false_alarms=sorted(a for a in prev["_fps"] - p["_fps"] if in_both(a)))
+
+
+def _first(p):
+    p.update(causes=["first run"], change=None, previous_version="", added_cases=0, removed_cases=0,
+             lost=[], gained=[], new_false_alarms=[], fixed_false_alarms=[])
+
+
+def _finish(out):
+    for series in (s for by in out.values() for s in by.values()):
+        for p in series:
+            for k in ("_cases", "_missed", "_fps", "_sha"):
+                p.pop(k, None)
+    return out
+
+
+def _case(asset):
+    parts = asset.split("@", 1)[-1].split("/")
+    return parts[1] if len(parts) > 2 else None
+
+
+def gate_history(paths):
+    """{lang: {'gate:<name>': [point, oldest first]}} from gate history files, and how many lines were unreadable."""
+    runs, bad = [], 0
+    for path in paths:
+        try:
+            lines = Path(path).read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError):
+            bad += 1
+            continue
+        for line in filter(str.strip, lines):
+            try:
+                e = json.loads(line)
+                ok = isinstance(e, dict) and e.get("tool") == "groundtruth-pqc gate" and isinstance(e.get("languages"), dict)
+            except ValueError:
+                ok = False
+            if ok:
+                runs.append(e)
+            else:
+                bad += 1
+    out = {}
+    for n, e in enumerate(sorted(runs, key=lambda e: str(e.get("time", "")))):
+        name = str(e.get("scanner") or "my scanner")[:80]
+        commit, ref = str(e.get("commit") or ""), str(e.get("ref") or "")
+        for lang, r in e["languages"].items():
+            if lang not in ("python", "java", "go", "c") or not isinstance(r, dict):
+                continue
+            found, missed, fps = (set(map(str, r.get(k) or [])) for k in ("found", "missed", "false_alarms"))
+            o = r.get("overall") or {}
+            p = {"key": f"{n}:{commit}", "commit": commit[:7] or "—", "date": str(e.get("time", ""))[:10],
+                 "time": str(e.get("time", "")), "subject": f"{ref + ': ' if ref else ''}gate {'passed' if e.get('result') == 'pass' else 'failed'}",
+                 "version": str(e.get("scanner_version") or ""), "answer_key": str(r.get("answer_key") or "")[:12],
+                 "overall": {k: o.get(k) for k in ("tp", "fp", "fn", "precision", "recall", "f1")},
+                 "run_url": str(e.get("run_url") or "") if str(e.get("run_url") or "").startswith("https://") else "",
+                 "_sha": commit, "_cases": {_case(a) for a in found | missed} - {None},
+                 "_missed": {_asset(a) for a in missed}, "_fps": {_asset(a) for a in fps}}
+            series = out.setdefault(lang, {}).setdefault(f"gate:{name}", [])
+            _explain(series[-1], p, "your change") if series else _first(p)
+            series.append(p)
+    return _finish(out), bad
 
 
 def history(root=ROOT):
@@ -97,17 +162,9 @@ def history(root=ROOT):
             continue
         series = out.setdefault(lang, {}).setdefault(doc["scanner"], [])
         p = _point(sha, date, subject, doc)
-        if series:
-            _explain(series[-1], p)
-        else:
-            p.update(causes=["first run"], change=None, previous_version="", added_cases=0, removed_cases=0,
-                     lost=[], gained=[], new_false_alarms=[], fixed_false_alarms=[])
+        _explain(series[-1], p) if series else _first(p)
         series.append(p)
-    for series in (s for by in out.values() for s in by.values()):
-        for p in series:
-            for k in ("_cases", "_missed", "_fps"):
-                del p[k]
-    return out
+    return _finish(out)
 
 
 if __name__ == "__main__":  # a quick look: python3 -m app.history
