@@ -558,6 +558,34 @@
    ]
   },
   {
+   "id": "d38_pyca_hkdf",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "HKDF(algorithm=",
+     "family": "HKDF",
+     "primitive": "kdf"
+    },
+    {
+     "file": "main.py",
+     "anchor": "HKDF(algorithm=",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "HKDF-SHA-256"
+    },
+    {
+     "file": "main.py",
+     "anchor": "HKDF(algorithm=",
+     "family": "HMAC",
+     "primitive": "mac",
+     "optional": true,
+     "note": "HKDF is built on HMAC"
+    }
+   ]
+  },
+  {
    "id": "a01_rsa_alias",
    "category": "alias",
    "assets": [
@@ -891,6 +919,22 @@
      "primitive": "hash",
      "optional": true,
      "note": "ES256 hashes with SHA-256"
+    }
+   ]
+  },
+  {
+   "id": "c06_env_curve_name",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "os.environ.get(\"EC_CURVE\", \"SECP384R1\")",
+      "ec.generate_private_key(CURVE())"
+     ],
+     "family": "EC",
+     "primitive": "signature",
+     "note": "the curve class is looked up by name at run time"
     }
    ]
   },

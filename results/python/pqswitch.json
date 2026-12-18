@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
+  "corpus_sha256": "40af634ecbf3d81992fa452de30b5455d798e8cdf3ad1487f844ba4232befae8",
   "scanner": "pqswitch",
   "version": "1.0.10",
   "score": {
     "overall": {
       "tp": 5,
       "fp": 1,
-      "fn": 56,
+      "fn": 58,
       "precision": 0.8333333333333334,
-      "recall": 0.08196721311475409,
-      "f1": 0.14925373134328357
+      "recall": 0.07936507936507936,
+      "f1": 0.14492753623188404
     },
     "categories": {
       "direct": {
         "tp": 2,
         "fp": 1,
-        "fn": 37,
+        "fn": 38,
         "precision": 0.6666666666666666,
-        "recall": 0.05128205128205128,
-        "f1": 0.09523809523809523
+        "recall": 0.05,
+        "f1": 0.09302325581395349
       },
       "alias": {
         "tp": 2,
@@ -39,7 +39,7 @@
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 5,
+        "fn": 6,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -462,6 +462,17 @@
         "false_positives": []
       },
       {
+        "case": "d38_pyca_hkdf",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HKDF@python/d38_pyca_hkdf/main.py:6"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_rsa_alias",
         "category": "alias",
         "tp": 0,
@@ -685,6 +696,17 @@
         "fp": 0,
         "misses": [
           "EC@python/c05_env_jwt/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c06_env_curve_name",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@python/c06_env_curve_name/main.py:5"
         ],
         "false_positives": []
       },

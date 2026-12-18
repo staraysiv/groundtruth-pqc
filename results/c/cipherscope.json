@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "760947ec9c0589e27432dbec69fbd4eb609d93a2524fee82fe14603ce59d5da2",
+  "corpus_sha256": "2a2c3dbc19af6383cc18e701fb634d8393a60f135ad367d4f90fba2d2c0f4d29",
   "scanner": "cipherscope",
   "version": "0.3.0",
   "score": {
     "overall": {
       "tp": 29,
       "fp": 0,
-      "fn": 83,
+      "fn": 80,
       "precision": 1.0,
-      "recall": 0.25892857142857145,
-      "f1": 0.4113475177304965
+      "recall": 0.26605504587155965,
+      "f1": 0.4202898550724638
     },
     "categories": {
       "direct": {
         "tp": 25,
         "fp": 0,
-        "fn": 60,
+        "fn": 57,
         "precision": 1.0,
-        "recall": 0.29411764705882354,
-        "f1": 0.45454545454545453
+        "recall": 0.3048780487804878,
+        "f1": 0.4672897196261682
       },
       "alias": {
         "tp": 3,
@@ -584,11 +584,10 @@
         "case": "d52_mbed_hkdf",
         "category": "direct",
         "tp": 0,
-        "fn": 2,
+        "fn": 1,
         "fp": 0,
         "misses": [
-          "HKDF@c/d52_mbed_hkdf/main.c:8",
-          "SHA2@c/d52_mbed_hkdf/main.c:8"
+          "HKDF@c/d52_mbed_hkdf/main.c:8"
         ],
         "false_positives": []
       },
@@ -749,12 +748,10 @@
         "case": "d67_boring_hpke_mlkem",
         "category": "direct",
         "tp": 0,
-        "fn": 4,
+        "fn": 2,
         "fp": 0,
         "misses": [
           "ML-KEM@c/d67_boring_hpke_mlkem/main.c:11",
-          "HKDF@c/d67_boring_hpke_mlkem/main.c:14",
-          "SHA2@c/d67_boring_hpke_mlkem/main.c:14",
           "AES@c/d67_boring_hpke_mlkem/main.c:14"
         ],
         "false_positives": []

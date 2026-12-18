@@ -1,15 +1,15 @@
 {
-  "corpus_sha256": "fcde4c24830c2fc1258991c1b892d8742cf9fdbd1772ca96f0dbfcb669b3798f",
+  "corpus_sha256": "8461b0f6d0d5cdb80861399deee5cc4a8c5f64c5430987b48e277f5a2bdba99d",
   "scanner": "qcbom-scanner",
   "version": "0.1.1",
   "score": {
     "overall": {
       "tp": 4,
       "fp": 0,
-      "fn": 52,
+      "fn": 54,
       "precision": 1.0,
-      "recall": 0.07142857142857142,
-      "f1": 0.13333333333333333
+      "recall": 0.06896551724137931,
+      "f1": 0.12903225806451613
     },
     "categories": {
       "direct": {
@@ -39,7 +39,7 @@
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 4,
+        "fn": 6,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -563,6 +563,18 @@
         "false_positives": []
       },
       {
+        "case": "c04_flag_cipher_suite",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "EC@go/c04_flag_cipher_suite/main.go:10",
+          "AES@go/c04_flag_cipher_suite/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -606,18 +618,39 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n06_subtle_hex_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
       }
     ],
-    "unclassified_findings": 0,
+    "unclassified_findings": 2,
     "redundant_findings": 3,
     "out_of_corpus_findings": 0,
     "cbom": {
       "valid": false,
-      "errors": 16,
+      "errors": 18,
       "first_error": "(root): Additional properties are not allowed ('x-qcbom-notes' was unexpected)"
     }
   },
   "findings": [
+    {
+      "file": "go/c04_flag_cipher_suite/main.go",
+      "line": 4,
+      "family": "TLS",
+      "raw_rule": "protocol"
+    },
+    {
+      "file": "go/c04_flag_cipher_suite/main.go",
+      "line": 12,
+      "family": "TLS",
+      "raw_rule": "protocol"
+    },
     {
       "file": "go/d01_rsa_keygen/main.go",
       "line": 5,

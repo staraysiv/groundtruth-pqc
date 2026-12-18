@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
+  "corpus_sha256": "40af634ecbf3d81992fa452de30b5455d798e8cdf3ad1487f844ba4232befae8",
   "scanner": "pqblocks-scan",
   "version": "0.1.0",
   "score": {
     "overall": {
       "tp": 26,
       "fp": 3,
-      "fn": 35,
+      "fn": 37,
       "precision": 0.896551724137931,
-      "recall": 0.4262295081967213,
-      "f1": 0.5777777777777777
+      "recall": 0.4126984126984127,
+      "f1": 0.5652173913043478
     },
     "categories": {
       "direct": {
         "tp": 14,
         "fp": 0,
-        "fn": 25,
+        "fn": 26,
         "precision": 1.0,
-        "recall": 0.358974358974359,
-        "f1": 0.5283018867924528
+        "recall": 0.35,
+        "f1": 0.5185185185185185
       },
       "alias": {
         "tp": 3,
@@ -39,10 +39,10 @@
       "runtime-config": {
         "tp": 2,
         "fp": 0,
-        "fn": 3,
+        "fn": 4,
         "precision": 1.0,
-        "recall": 0.4,
-        "f1": 0.5714285714285715
+        "recall": 0.3333333333333333,
+        "f1": 0.5
       },
       "negative": {
         "tp": 0,
@@ -438,6 +438,17 @@
         "false_positives": []
       },
       {
+        "case": "d38_pyca_hkdf",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HKDF@python/d38_pyca_hkdf/main.py:6"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_rsa_alias",
         "category": "alias",
         "tp": 0,
@@ -643,6 +654,17 @@
         "fp": 0,
         "misses": [
           "EC@python/c05_env_jwt/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c06_env_curve_name",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@python/c06_env_curve_name/main.py:5"
         ],
         "false_positives": []
       },
@@ -899,6 +921,12 @@
       "line": 3,
       "family": "ML-DSA-65",
       "raw_rule": "ML-DSA-65"
+    },
+    {
+      "file": "python/d38_pyca_hkdf/main.py",
+      "line": 6,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
     },
     {
       "file": "python/n01_comment/main.py",

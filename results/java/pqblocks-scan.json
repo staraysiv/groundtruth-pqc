@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "8f18996133508095d217411befb910cc8c84f00af129cc72b1fdc65dc07fb6d1",
+  "corpus_sha256": "58451c704c81333a82f5762ddf4816174b20089707fab4c39b5e7a53e0e21c00",
   "scanner": "pqblocks-scan",
   "version": "0.1.0",
   "score": {
     "overall": {
       "tp": 25,
       "fp": 9,
-      "fn": 46,
+      "fn": 49,
       "precision": 0.7352941176470589,
-      "recall": 0.352112676056338,
-      "f1": 0.47619047619047616
+      "recall": 0.33783783783783783,
+      "f1": 0.462962962962963
     },
     "categories": {
       "direct": {
         "tp": 15,
         "fp": 0,
-        "fn": 30,
+        "fn": 31,
         "precision": 1.0,
-        "recall": 0.3333333333333333,
-        "f1": 0.5
+        "recall": 0.32608695652173914,
+        "f1": 0.4918032786885246
       },
       "alias": {
         "tp": 2,
@@ -39,10 +39,10 @@
       "runtime-config": {
         "tp": 1,
         "fp": 0,
-        "fn": 3,
+        "fn": 5,
         "precision": 1.0,
-        "recall": 0.25,
-        "f1": 0.4
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857
       },
       "negative": {
         "tp": 0,
@@ -483,6 +483,17 @@
         "false_positives": []
       },
       {
+        "case": "d42_sha3",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA3@java/d42_sha3/Main.java:7"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_constant",
         "category": "alias",
         "tp": 1,
@@ -709,6 +720,28 @@
         "fp": 0,
         "misses": [
           "RSA@java/c03_jwt_alg_properties/jwt.properties:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c04_system_property_cipher",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/c04_system_property_cipher/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c05_env_mac",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/c05_env_mac/Main.java:8"
         ],
         "false_positives": []
       },

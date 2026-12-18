@@ -1,15 +1,15 @@
 {
-  "corpus_sha256": "fcde4c24830c2fc1258991c1b892d8742cf9fdbd1772ca96f0dbfcb669b3798f",
+  "corpus_sha256": "8461b0f6d0d5cdb80861399deee5cc4a8c5f64c5430987b48e277f5a2bdba99d",
   "scanner": "oqs-scanner",
   "version": "v2.2.1 \u00b7 ast-grep 0.51.4",
   "score": {
     "overall": {
       "tp": 19,
       "fp": 0,
-      "fn": 37,
+      "fn": 39,
       "precision": 1.0,
-      "recall": 0.3392857142857143,
-      "f1": 0.5066666666666666
+      "recall": 0.3275862068965517,
+      "f1": 0.49350649350649356
     },
     "categories": {
       "direct": {
@@ -39,7 +39,7 @@
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 4,
+        "fn": 6,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -535,6 +535,18 @@
         "false_positives": []
       },
       {
+        "case": "c04_flag_cipher_suite",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "EC@go/c04_flag_cipher_suite/main.go:10",
+          "AES@go/c04_flag_cipher_suite/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -578,9 +590,18 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n06_subtle_hex_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
       }
     ],
-    "unclassified_findings": 0,
+    "unclassified_findings": 1,
     "redundant_findings": 0,
     "out_of_corpus_findings": 0,
     "cbom": {
@@ -590,6 +611,12 @@
     }
   },
   "findings": [
+    {
+      "file": "go/c04_flag_cipher_suite/main.go",
+      "line": 12,
+      "family": "crypto-go-tls-max-version",
+      "raw_rule": "crypto-go-tls-max-version"
+    },
     {
       "file": "go/d01_rsa_keygen/main.go",
       "line": 10,

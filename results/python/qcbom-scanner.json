@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
+  "corpus_sha256": "40af634ecbf3d81992fa452de30b5455d798e8cdf3ad1487f844ba4232befae8",
   "scanner": "qcbom-scanner",
   "version": "0.1.1",
   "score": {
     "overall": {
-      "tp": 4,
+      "tp": 5,
       "fp": 2,
-      "fn": 57,
-      "precision": 0.6666666666666666,
-      "recall": 0.06557377049180328,
-      "f1": 0.11940298507462688
+      "fn": 58,
+      "precision": 0.7142857142857143,
+      "recall": 0.07936507936507936,
+      "f1": 0.14285714285714282
     },
     "categories": {
       "direct": {
         "tp": 4,
         "fp": 1,
-        "fn": 35,
+        "fn": 36,
         "precision": 0.8,
-        "recall": 0.10256410256410256,
-        "f1": 0.18181818181818182
+        "recall": 0.1,
+        "f1": 0.1777777777777778
       },
       "alias": {
         "tp": 0,
@@ -37,12 +37,12 @@
         "f1": null
       },
       "runtime-config": {
-        "tp": 0,
+        "tp": 1,
         "fp": 0,
         "fn": 5,
-        "precision": null,
-        "recall": 0.0,
-        "f1": null
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857
       },
       "negative": {
         "tp": 0,
@@ -458,6 +458,17 @@
         "false_positives": []
       },
       {
+        "case": "d38_pyca_hkdf",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HKDF@python/d38_pyca_hkdf/main.py:6"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_rsa_alias",
         "category": "alias",
         "tp": 0,
@@ -692,6 +703,15 @@
         "false_positives": []
       },
       {
+        "case": "c06_env_curve_name",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -774,11 +794,11 @@
       }
     ],
     "unclassified_findings": 0,
-    "redundant_findings": 3,
+    "redundant_findings": 4,
     "out_of_corpus_findings": 0,
     "cbom": {
       "valid": false,
-      "errors": 17,
+      "errors": 19,
       "first_error": "(root): Additional properties are not allowed ('x-qcbom-notes' was unexpected)"
     }
   },
@@ -788,6 +808,18 @@
       "line": 1,
       "family": "RSA",
       "raw_rule": "public_key"
+    },
+    {
+      "file": "python/c06_env_curve_name/main.py",
+      "line": 3,
+      "family": "ECDSA",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "python/c06_env_curve_name/main.py",
+      "line": 7,
+      "family": "ECDSA",
+      "raw_rule": "signature"
     },
     {
       "file": "python/d01_rsa_keygen/main.py",

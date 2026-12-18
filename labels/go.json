@@ -867,6 +867,41 @@
    ]
   },
   {
+   "id": "c04_flag_cipher_suite",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "\"TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256\"",
+      "s.Name == *name",
+      "cfg.CipherSuites = "
+     ],
+     "family": "EC",
+     "primitive": "key-agreement",
+     "note": "ECDHE key exchange with ECDSA certificates"
+    },
+    {
+     "file": "main.go",
+     "anchor": [
+      "\"TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256\"",
+      "s.Name == *name",
+      "cfg.CipherSuites = "
+     ],
+     "family": "AES",
+     "primitive": "aead"
+    },
+    {
+     "file": "main.go",
+     "anchor": "\"TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256\"",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "the suite's PRF hash"
+    }
+   ]
+  },
+  {
    "id": "n01_comment",
    "category": "negative",
    "assets": []
@@ -888,6 +923,11 @@
   },
   {
    "id": "n05_x_unused_names",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n06_subtle_hex_only",
    "category": "negative",
    "assets": []
   }

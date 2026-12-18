@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "8f18996133508095d217411befb910cc8c84f00af129cc72b1fdc65dc07fb6d1",
+  "corpus_sha256": "58451c704c81333a82f5762ddf4816174b20089707fab4c39b5e7a53e0e21c00",
   "scanner": "codeql",
   "version": "2.27.7 \u00b7 experimental crypto inventory",
   "score": {
     "overall": {
-      "tp": 24,
+      "tp": 26,
       "fp": 2,
-      "fn": 47,
-      "precision": 0.9230769230769231,
-      "recall": 0.3380281690140845,
-      "f1": 0.49484536082474223
+      "fn": 48,
+      "precision": 0.9285714285714286,
+      "recall": 0.35135135135135137,
+      "f1": 0.5098039215686275
     },
     "categories": {
       "direct": {
-        "tp": 10,
+        "tp": 11,
         "fp": 2,
         "fn": 35,
-        "precision": 0.8333333333333334,
-        "recall": 0.2222222222222222,
-        "f1": 0.3508771929824561
+        "precision": 0.8461538461538461,
+        "recall": 0.2391304347826087,
+        "f1": 0.3728813559322034
       },
       "alias": {
         "tp": 3,
@@ -37,12 +37,12 @@
         "f1": 0.6956521739130436
       },
       "runtime-config": {
-        "tp": 3,
+        "tp": 4,
         "fp": 0,
-        "fn": 1,
+        "fn": 2,
         "precision": 1.0,
-        "recall": 0.75,
-        "f1": 0.8571428571428571
+        "recall": 0.6666666666666666,
+        "f1": 0.8
       },
       "negative": {
         "tp": 0,
@@ -495,6 +495,15 @@
         "false_positives": []
       },
       {
+        "case": "d42_sha3",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "a01_constant",
         "category": "alias",
         "tp": 1,
@@ -715,6 +724,26 @@
         "false_positives": []
       },
       {
+        "case": "c04_system_property_cipher",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "c05_env_mac",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/c05_env_mac/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -830,6 +859,24 @@
       "line": 14,
       "family": "DES",
       "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+    },
+    {
+      "file": "java/c04_system_property_cipher/Main.java",
+      "line": 8,
+      "family": "AES",
+      "raw_rule": "java/KnownCipherAlgorithm"
+    },
+    {
+      "file": "java/c04_system_property_cipher/Main.java",
+      "line": 8,
+      "family": "AES",
+      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+    },
+    {
+      "file": "java/c05_env_mac/Main.java",
+      "line": 8,
+      "family": "SHA2",
+      "raw_rule": "java/KnownHashingAlgorithm"
     },
     {
       "file": "java/d01_rsa_keygen/Main.java",
@@ -950,6 +997,12 @@
       "line": 12,
       "family": "AES",
       "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+    },
+    {
+      "file": "java/d42_sha3/Main.java",
+      "line": 7,
+      "family": "SHA3",
+      "raw_rule": "java/KnownHashingAlgorithm"
     },
     {
       "file": "java/w01_helper_method/Main.java",

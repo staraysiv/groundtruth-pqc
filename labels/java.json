@@ -709,6 +709,18 @@
    ]
   },
   {
+   "id": "d42_sha3",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "MessageDigest.getInstance(\"SHA3-256\")",
+     "family": "SHA3",
+     "primitive": "hash"
+    }
+   ]
+  },
+  {
    "id": "a01_constant",
    "category": "alias",
    "assets": [
@@ -1102,6 +1114,48 @@
        "props.getProperty(\"jwt.signing-alg\")"
       ]
      }
+    }
+   ]
+  },
+  {
+   "id": "c04_system_property_cipher",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "\"AES/CBC/PKCS5Padding\"",
+      "Cipher.getInstance(transformation)",
+      "KeyGenerator.getInstance(keyAlg)"
+     ],
+     "family": "AES",
+     "primitive": "block-cipher"
+    }
+   ]
+  },
+  {
+   "id": "c05_env_mac",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "\"HmacSHA384\"",
+      "Mac.getInstance(alg)"
+     ],
+     "family": "HMAC",
+     "primitive": "mac"
+    },
+    {
+     "file": "Main.java",
+     "anchor": [
+      "\"HmacSHA384\"",
+      "Mac.getInstance(alg)"
+     ],
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "HMAC-SHA-384"
     }
    ]
   },

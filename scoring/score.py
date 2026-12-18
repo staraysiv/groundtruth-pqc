@@ -97,7 +97,7 @@ def corpus_hash(lang=None):
     h = hashlib.sha256()
     files = [*CORPUS.rglob("*"), *LABELS.rglob("*")] if lang is None else [*(CORPUS / lang).rglob("*"), LABELS / f"{lang}.json"]
     for p in sorted(files):
-        if p.is_file():
+        if p.is_file() and "__pycache__" not in p.parts:
             h.update(str(p.relative_to(ROOT)).encode())
             h.update(p.read_bytes())
     return h.hexdigest()

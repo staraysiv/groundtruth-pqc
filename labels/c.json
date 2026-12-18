@@ -419,6 +419,14 @@
      "anchor": "crypto_pwhash_scryptsalsa208sha256(key",
      "family": "SCRYPT",
      "primitive": "kdf"
+    },
+    {
+     "file": "main.c",
+     "anchor": "crypto_pwhash_scryptsalsa208sha256(key",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "scrypt's internal PBKDF2-HMAC-SHA-256, named in the function"
     }
    ]
   },
@@ -868,7 +876,17 @@
      "file": "main.c",
      "anchor": "PSA_ALG_HKDF(PSA_ALG_SHA_384)",
      "family": "SHA2",
-     "primitive": "hash"
+     "primitive": "hash",
+     "optional": true,
+     "note": "HKDF-SHA-384"
+    },
+    {
+     "file": "main.c",
+     "anchor": "PSA_ALG_HKDF(PSA_ALG_SHA_384)",
+     "family": "HMAC",
+     "primitive": "mac",
+     "optional": true,
+     "note": "HKDF is built on HMAC"
     }
    ]
   },
@@ -1114,6 +1132,17 @@
      ],
      "family": "EdDSA",
      "primitive": "signature"
+    },
+    {
+     "file": "main.c",
+     "anchor": [
+      "ED25519_keypair(",
+      "ED25519_sign("
+     ],
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "Ed25519 hashes with SHA-512 internally"
     }
    ]
   },
@@ -1134,13 +1163,17 @@
      "file": "main.c",
      "anchor": "EVP_hpke_hkdf_sha256()",
      "family": "HKDF",
-     "primitive": "kdf"
+     "primitive": "kdf",
+     "optional": true,
+     "note": "HPKE's KDF"
     },
     {
      "file": "main.c",
      "anchor": "EVP_hpke_hkdf_sha256()",
      "family": "SHA2",
-     "primitive": "hash"
+     "primitive": "hash",
+     "optional": true,
+     "note": "HKDF-SHA-256"
     },
     {
      "file": "main.c",

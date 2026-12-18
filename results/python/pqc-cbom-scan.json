@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
+  "corpus_sha256": "40af634ecbf3d81992fa452de30b5455d798e8cdf3ad1487f844ba4232befae8",
   "scanner": "pqc-cbom-scan",
   "version": "0.3.0 \u00b7 `29c5aa6`",
   "score": {
     "overall": {
-      "tp": 34,
+      "tp": 35,
       "fp": 6,
-      "fn": 27,
-      "precision": 0.85,
-      "recall": 0.5573770491803278,
-      "f1": 0.6732673267326733
+      "fn": 28,
+      "precision": 0.8536585365853658,
+      "recall": 0.5555555555555556,
+      "f1": 0.673076923076923
     },
     "categories": {
       "direct": {
         "tp": 17,
         "fp": 0,
-        "fn": 22,
+        "fn": 23,
         "precision": 1.0,
-        "recall": 0.4358974358974359,
-        "f1": 0.6071428571428571
+        "recall": 0.425,
+        "f1": 0.5964912280701754
       },
       "alias": {
         "tp": 4,
@@ -37,7 +37,7 @@
         "f1": 0.9411764705882353
       },
       "runtime-config": {
-        "tp": 5,
+        "tp": 6,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -432,6 +432,17 @@
         "false_positives": []
       },
       {
+        "case": "d38_pyca_hkdf",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HKDF@python/d38_pyca_hkdf/main.py:6"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_rsa_alias",
         "category": "alias",
         "tp": 0,
@@ -631,6 +642,15 @@
         "false_positives": []
       },
       {
+        "case": "c06_env_curve_name",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -786,6 +806,12 @@
       "raw_rule": "ECDSA/ECDH"
     },
     {
+      "file": "python/c06_env_curve_name/main.py",
+      "line": 5,
+      "family": "SECP384R1",
+      "raw_rule": "ECDSA/ECDH"
+    },
+    {
       "file": "python/d01_rsa_keygen/main.py",
       "line": 3,
       "family": "RSA",
@@ -928,6 +954,12 @@
       "line": 3,
       "family": "ML-DSA",
       "raw_rule": "ML-KEM/ML-DSA"
+    },
+    {
+      "file": "python/d38_pyca_hkdf/main.py",
+      "line": 6,
+      "family": "SHA256",
+      "raw_rule": "SHA-256/512"
     },
     {
       "file": "python/n01_comment/main.py",

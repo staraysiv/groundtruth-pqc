@@ -1,15 +1,15 @@
 {
-  "corpus_sha256": "fcde4c24830c2fc1258991c1b892d8742cf9fdbd1772ca96f0dbfcb669b3798f",
+  "corpus_sha256": "8461b0f6d0d5cdb80861399deee5cc4a8c5f64c5430987b48e277f5a2bdba99d",
   "scanner": "cryptoscan",
   "version": "1.5.0",
   "score": {
     "overall": {
       "tp": 32,
       "fp": 5,
-      "fn": 24,
+      "fn": 26,
       "precision": 0.8648648648648649,
-      "recall": 0.5714285714285714,
-      "f1": 0.6881720430107527
+      "recall": 0.5517241379310345,
+      "f1": 0.6736842105263158
     },
     "categories": {
       "direct": {
@@ -39,10 +39,10 @@
       "runtime-config": {
         "tp": 2,
         "fp": 0,
-        "fn": 2,
+        "fn": 4,
         "precision": 1.0,
-        "recall": 0.5,
-        "f1": 0.6666666666666666
+        "recall": 0.3333333333333333,
+        "f1": 0.5
       },
       "negative": {
         "tp": 0,
@@ -518,6 +518,18 @@
         "false_positives": []
       },
       {
+        "case": "c04_flag_cipher_suite",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "EC@go/c04_flag_cipher_suite/main.go:10",
+          "AES@go/c04_flag_cipher_suite/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -555,6 +567,15 @@
       },
       {
         "case": "n05_x_unused_names",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n06_subtle_hex_only",
         "category": "negative",
         "tp": 0,
         "fn": 0,

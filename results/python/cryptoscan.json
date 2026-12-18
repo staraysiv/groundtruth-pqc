@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
+  "corpus_sha256": "40af634ecbf3d81992fa452de30b5455d798e8cdf3ad1487f844ba4232befae8",
   "scanner": "cryptoscan",
   "version": "1.5.0",
   "score": {
     "overall": {
-      "tp": 37,
+      "tp": 39,
       "fp": 4,
       "fn": 24,
-      "precision": 0.9024390243902439,
-      "recall": 0.6065573770491803,
-      "f1": 0.7254901960784315
+      "precision": 0.9069767441860465,
+      "recall": 0.6190476190476191,
+      "f1": 0.7358490566037736
     },
     "categories": {
       "direct": {
-        "tp": 24,
+        "tp": 25,
         "fp": 0,
         "fn": 15,
         "precision": 1.0,
-        "recall": 0.6153846153846154,
-        "f1": 0.761904761904762
+        "recall": 0.625,
+        "f1": 0.7692307692307693
       },
       "alias": {
         "tp": 4,
@@ -37,12 +37,12 @@
         "f1": 0.8750000000000001
       },
       "runtime-config": {
-        "tp": 2,
+        "tp": 3,
         "fp": 0,
         "fn": 3,
         "precision": 1.0,
-        "recall": 0.4,
-        "f1": 0.5714285714285715
+        "recall": 0.5,
+        "f1": 0.6666666666666666
       },
       "negative": {
         "tp": 0,
@@ -416,6 +416,15 @@
         "false_positives": []
       },
       {
+        "case": "d38_pyca_hkdf",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "a01_rsa_alias",
         "category": "alias",
         "tp": 0,
@@ -625,6 +634,15 @@
         "false_positives": []
       },
       {
+        "case": "c06_env_curve_name",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -711,7 +729,7 @@
       }
     ],
     "unclassified_findings": 5,
-    "redundant_findings": 13,
+    "redundant_findings": 14,
     "out_of_corpus_findings": 0,
     "cbom": {
       "valid": true,
@@ -767,6 +785,12 @@
       "line": 5,
       "family": "MD5",
       "raw_rule": "MD5-001-5-39"
+    },
+    {
+      "file": "python/c06_env_curve_name/main.py",
+      "line": 5,
+      "family": "SECP384R1",
+      "raw_rule": "ECC-001-5-48"
     },
     {
       "file": "python/d01_rsa_keygen/main.py",
@@ -1007,6 +1031,18 @@
       "line": 1,
       "family": "Argon2",
       "raw_rule": "KDF-ARGON2-001"
+    },
+    {
+      "file": "python/d38_pyca_hkdf/main.py",
+      "line": 2,
+      "family": "HKDF",
+      "raw_rule": "KDF-HKDF-001-2-40"
+    },
+    {
+      "file": "python/d38_pyca_hkdf/main.py",
+      "line": 6,
+      "family": "HKDF",
+      "raw_rule": "KDF-HKDF-001-6-11"
     },
     {
       "file": "python/n02_log_string/main.py",

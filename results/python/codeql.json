@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
+  "corpus_sha256": "40af634ecbf3d81992fa452de30b5455d798e8cdf3ad1487f844ba4232befae8",
   "scanner": "codeql",
   "version": "2.27.7 \u00b7 experimental crypto inventory",
   "score": {
     "overall": {
       "tp": 22,
-      "fp": 5,
-      "fn": 39,
-      "precision": 0.8148148148148148,
-      "recall": 0.36065573770491804,
-      "f1": 0.5
+      "fp": 6,
+      "fn": 41,
+      "precision": 0.7857142857142857,
+      "recall": 0.3492063492063492,
+      "f1": 0.48351648351648346
     },
     "categories": {
       "direct": {
         "tp": 11,
-        "fp": 4,
-        "fn": 28,
-        "precision": 0.7333333333333333,
-        "recall": 0.28205128205128205,
-        "f1": 0.4074074074074074
+        "fp": 5,
+        "fn": 29,
+        "precision": 0.6875,
+        "recall": 0.275,
+        "f1": 0.3928571428571429
       },
       "alias": {
         "tp": 5,
@@ -39,7 +39,7 @@
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 5,
+        "fn": 6,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -451,6 +451,19 @@
         "false_positives": []
       },
       {
+        "case": "d38_pyca_hkdf",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 1,
+        "misses": [
+          "HKDF@python/d38_pyca_hkdf/main.py:6"
+        ],
+        "false_positives": [
+          "HKDF@python/d38_pyca_hkdf/main.py:2"
+        ]
+      },
+      {
         "case": "a01_rsa_alias",
         "category": "alias",
         "tp": 1,
@@ -664,6 +677,17 @@
         "false_positives": []
       },
       {
+        "case": "c06_env_curve_name",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@python/c06_env_curve_name/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -745,7 +769,7 @@
         "false_positives": []
       }
     ],
-    "unclassified_findings": 7,
+    "unclassified_findings": 8,
     "redundant_findings": 4,
     "out_of_corpus_findings": 0
   },
@@ -812,6 +836,12 @@
     },
     {
       "file": "python/c04_cli_default/main.py",
+      "line": 7,
+      "family": "UNKNOWN",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/c06_env_curve_name/main.py",
       "line": 7,
       "family": "UNKNOWN",
       "raw_rule": "python/AllCryptoAlgorithms"
@@ -976,6 +1006,18 @@
       "file": "python/d18_sha3/main.py",
       "line": 5,
       "family": "SHA3256",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/d38_pyca_hkdf/main.py",
+      "line": 2,
+      "family": "HKDF",
+      "raw_rule": "python/AllCryptoAlgorithms"
+    },
+    {
+      "file": "python/d38_pyca_hkdf/main.py",
+      "line": 6,
+      "family": "SHA256",
       "raw_rule": "python/AllCryptoAlgorithms"
     },
     {

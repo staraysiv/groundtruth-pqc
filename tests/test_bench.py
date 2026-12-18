@@ -1,5 +1,4 @@
 """Self-checks for the answer key and the scorer.  Run: python3 tests/test_bench.py (or pytest)"""
-import py_compile
 import shutil
 import subprocess
 import sys
@@ -34,8 +33,9 @@ def check_answer_key(lang):
         for a in c["assets"]:
             assert normalize_family(a["family"]) == a["family"], f'{c["id"]}: family {a["family"]} is not canonical'
     assert not any("label" in p.name for p in CORPUS.rglob("*")), "answer key must not live inside the scanned corpus"
+    assert not any((CORPUS / lang).rglob("__pycache__")), "build artefacts in the scanned corpus"
     for p in (CORPUS / lang).rglob("*.py"):
-        py_compile.compile(str(p), doraise=True)
+        compile(p.read_text(), str(p), "exec")  # in memory: no __pycache__ in the scanned corpus
     if lang == "go" and shutil.which("go"):  # the cheap check: vet type-checks every case
         subprocess.run(["go", "vet", "./..."], cwd=CORPUS / "go", check=True)
     if lang == "c" and shutil.which("clang") and all(i.exists() for i in (*C_INCLUDES, BORINGSSL_INCLUDE)):  # syntax-check every case

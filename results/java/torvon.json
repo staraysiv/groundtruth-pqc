@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "8f18996133508095d217411befb910cc8c84f00af129cc72b1fdc65dc07fb6d1",
+  "corpus_sha256": "58451c704c81333a82f5762ddf4816174b20089707fab4c39b5e7a53e0e21c00",
   "scanner": "torvon",
   "version": "0.1.2",
   "score": {
     "overall": {
-      "tp": 36,
+      "tp": 37,
       "fp": 0,
-      "fn": 35,
+      "fn": 37,
       "precision": 1.0,
-      "recall": 0.5070422535211268,
-      "f1": 0.6728971962616822
+      "recall": 0.5,
+      "f1": 0.6666666666666666
     },
     "categories": {
       "direct": {
-        "tp": 28,
+        "tp": 29,
         "fp": 0,
         "fn": 17,
         "precision": 1.0,
-        "recall": 0.6222222222222222,
-        "f1": 0.7671232876712328
+        "recall": 0.6304347826086957,
+        "f1": 0.7733333333333333
       },
       "alias": {
         "tp": 5,
@@ -39,7 +39,7 @@
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 4,
+        "fn": 6,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -457,6 +457,15 @@
         "false_positives": []
       },
       {
+        "case": "d42_sha3",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "a01_constant",
         "category": "alias",
         "tp": 1,
@@ -684,6 +693,28 @@
         "fp": 0,
         "misses": [
           "RSA@java/c03_jwt_alg_properties/jwt.properties:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c04_system_property_cipher",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/c04_system_property_cipher/Main.java:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c05_env_mac",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@java/c05_env_mac/Main.java:8"
         ],
         "false_positives": []
       },
@@ -1096,6 +1127,12 @@
       "line": 13,
       "family": "RS256",
       "raw_rule": "jwt-asymmetric-algorithm-java"
+    },
+    {
+      "file": "java/d42_sha3/Main.java",
+      "line": 7,
+      "family": "SHA3-256",
+      "raw_rule": "digest-recognized-java"
     },
     {
       "file": "java/w04_helper_class/Seal.java",

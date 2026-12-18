@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "760947ec9c0589e27432dbec69fbd4eb609d93a2524fee82fe14603ce59d5da2",
+  "corpus_sha256": "2a2c3dbc19af6383cc18e701fb634d8393a60f135ad367d4f90fba2d2c0f4d29",
   "scanner": "pqblocks-scan",
   "version": "0.1.0",
   "score": {
     "overall": {
-      "tp": 49,
-      "fp": 10,
-      "fn": 63,
-      "precision": 0.8305084745762712,
-      "recall": 0.4375,
-      "f1": 0.5730994152046783
+      "tp": 48,
+      "fp": 6,
+      "fn": 61,
+      "precision": 0.8888888888888888,
+      "recall": 0.44036697247706424,
+      "f1": 0.588957055214724
     },
     "categories": {
       "direct": {
-        "tp": 38,
-        "fp": 4,
-        "fn": 47,
-        "precision": 0.9047619047619048,
-        "recall": 0.4470588235294118,
-        "f1": 0.5984251968503936
+        "tp": 37,
+        "fp": 0,
+        "fn": 45,
+        "precision": 1.0,
+        "recall": 0.45121951219512196,
+        "f1": 0.6218487394957983
       },
       "alias": {
         "tp": 5,
@@ -334,16 +334,11 @@
         "category": "direct",
         "tp": 0,
         "fn": 1,
-        "fp": 4,
+        "fp": 0,
         "misses": [
           "SCRYPT@c/d28_sodium_scrypt/main.c:7"
         ],
-        "false_positives": [
-          "SHA2@c/d28_sodium_scrypt/main.c:5",
-          "SHA2@c/d28_sodium_scrypt/main.c:7",
-          "SHA2@c/d28_sodium_scrypt/main.c:8",
-          "SHA2@c/d28_sodium_scrypt/main.c:9"
-        ]
+        "false_positives": []
       },
       {
         "case": "d29_sodium_hmac_sha256",
@@ -594,11 +589,10 @@
         "case": "d52_mbed_hkdf",
         "category": "direct",
         "tp": 0,
-        "fn": 2,
+        "fn": 1,
         "fp": 0,
         "misses": [
-          "HKDF@c/d52_mbed_hkdf/main.c:8",
-          "SHA2@c/d52_mbed_hkdf/main.c:8"
+          "HKDF@c/d52_mbed_hkdf/main.c:8"
         ],
         "false_positives": []
       },
@@ -746,12 +740,10 @@
       {
         "case": "d67_boring_hpke_mlkem",
         "category": "direct",
-        "tp": 3,
-        "fn": 1,
+        "tp": 2,
+        "fn": 0,
         "fp": 0,
-        "misses": [
-          "HKDF@c/d67_boring_hpke_mlkem/main.c:14"
-        ],
+        "misses": [],
         "false_positives": []
       },
       {
@@ -1103,7 +1095,7 @@
       }
     ],
     "unclassified_findings": 0,
-    "redundant_findings": 35,
+    "redundant_findings": 38,
     "out_of_corpus_findings": 0,
     "cbom": {
       "valid": true,

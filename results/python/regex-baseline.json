@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
+  "corpus_sha256": "40af634ecbf3d81992fa452de30b5455d798e8cdf3ad1487f844ba4232befae8",
   "scanner": "regex-baseline",
   "version": "repo",
   "score": {
     "overall": {
       "tp": 23,
       "fp": 7,
-      "fn": 38,
+      "fn": 40,
       "precision": 0.7666666666666667,
-      "recall": 0.3770491803278688,
-      "f1": 0.5054945054945054
+      "recall": 0.36507936507936506,
+      "f1": 0.49462365591397855
     },
     "categories": {
       "direct": {
         "tp": 12,
         "fp": 0,
-        "fn": 27,
+        "fn": 28,
         "precision": 1.0,
-        "recall": 0.3076923076923077,
-        "f1": 0.47058823529411764
+        "recall": 0.3,
+        "f1": 0.4615384615384615
       },
       "alias": {
         "tp": 3,
@@ -39,10 +39,10 @@
       "runtime-config": {
         "tp": 2,
         "fp": 0,
-        "fn": 3,
+        "fn": 4,
         "precision": 1.0,
-        "recall": 0.4,
-        "f1": 0.5714285714285715
+        "recall": 0.3333333333333333,
+        "f1": 0.5
       },
       "negative": {
         "tp": 0,
@@ -440,6 +440,17 @@
         "false_positives": []
       },
       {
+        "case": "d38_pyca_hkdf",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HKDF@python/d38_pyca_hkdf/main.py:6"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_rsa_alias",
         "category": "alias",
         "tp": 0,
@@ -647,6 +658,17 @@
         "fp": 0,
         "misses": [
           "EC@python/c05_env_jwt/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c06_env_curve_name",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@python/c06_env_curve_name/main.py:5"
         ],
         "false_positives": []
       },

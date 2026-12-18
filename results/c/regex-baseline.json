@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "760947ec9c0589e27432dbec69fbd4eb609d93a2524fee82fe14603ce59d5da2",
+  "corpus_sha256": "2a2c3dbc19af6383cc18e701fb634d8393a60f135ad367d4f90fba2d2c0f4d29",
   "scanner": "regex-baseline",
   "version": "repo",
   "score": {
     "overall": {
       "tp": 17,
       "fp": 8,
-      "fn": 95,
+      "fn": 92,
       "precision": 0.68,
-      "recall": 0.15178571428571427,
-      "f1": 0.2481751824817518
+      "recall": 0.1559633027522936,
+      "f1": 0.2537313432835821
     },
     "categories": {
       "direct": {
         "tp": 12,
         "fp": 4,
-        "fn": 73,
+        "fn": 70,
         "precision": 0.75,
-        "recall": 0.1411764705882353,
-        "f1": 0.23762376237623764
+        "recall": 0.14634146341463414,
+        "f1": 0.24489795918367344
       },
       "alias": {
         "tp": 0,
@@ -612,11 +612,10 @@
         "case": "d52_mbed_hkdf",
         "category": "direct",
         "tp": 0,
-        "fn": 2,
+        "fn": 1,
         "fp": 0,
         "misses": [
-          "HKDF@c/d52_mbed_hkdf/main.c:8",
-          "SHA2@c/d52_mbed_hkdf/main.c:8"
+          "HKDF@c/d52_mbed_hkdf/main.c:8"
         ],
         "false_positives": []
       },
@@ -779,12 +778,10 @@
         "case": "d67_boring_hpke_mlkem",
         "category": "direct",
         "tp": 0,
-        "fn": 4,
+        "fn": 2,
         "fp": 0,
         "misses": [
           "ML-KEM@c/d67_boring_hpke_mlkem/main.c:11",
-          "HKDF@c/d67_boring_hpke_mlkem/main.c:14",
-          "SHA2@c/d67_boring_hpke_mlkem/main.c:14",
           "AES@c/d67_boring_hpke_mlkem/main.c:14"
         ],
         "false_positives": []
