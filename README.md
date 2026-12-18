@@ -1,26 +1,11 @@
-<div align="center">
+# groundtruth-pqc
 
-<img src="docs/preview/hero.svg" alt="groundtruth-pqc: answer key, harness, scoring, leaderboard" width="100%">
-
-### Scanners make claims. groundtruth-pqc checks them.
-
-**The answer key for post-quantum cryptography scanners.**<br>
-An open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM.
-
-![status](https://img.shields.io/badge/status-v0.22%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%20C%20%C2%B7%2013%20scanners-orange)
-![scope](https://img.shields.io/badge/scope-source%20code%20crypto%20discovery-0a8c99)
-![output](https://img.shields.io/badge/scores-CycloneDX%20CBOM-2ea44f)
-![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
-![java](https://img.shields.io/badge/java-JCA%20%C2%B7%20Bouncy%20Castle%20%C2%B7%20Spring%20%C2%B7%20JWT-b07219)
-![go](https://img.shields.io/badge/go-1.27%20stdlib-00ADD8)
-![c](https://img.shields.io/badge/c-OpenSSL%203.5-555555)
+![status](https://img.shields.io/badge/status-v0.22-orange)
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 
-</div>
+An accuracy benchmark for tools that find cryptography in source code and report it as a CycloneDX CBOM. It has 318 hand-labelled test programs in Python, Java, Go and C, and the scores of 13 scanners on them.
 
----
-
-Post-quantum migration starts with an inventory, and more than 20 open-source scanners now promise one. They detect RSA and ECC, emit CBOMs, and score your "quantum readiness". **Nobody measures whether they're right.** groundtruth-pqc gives them an answer key and publishes the score.
+A post-quantum migration starts with an inventory of where the code uses RSA, elliptic curves and the rest, and more than 20 open-source scanners now offer to build one. Until now there was no shared test of how much of the crypto they find, or how often they report crypto that isn't there. groundtruth-pqc is that test: an answer key, a harness that runs each scanner at a pinned version, and a scorer.
 
 ## Try it locally
 
@@ -63,55 +48,31 @@ npm run build                      # type-check, then write app/static: commit i
 python3 -m scoring.gate scan.cdx.json --min-recall 40% --max-false-alarms 5 --baseline ci/groundtruth-baseline.json
 ```
 
-## What GROUND is
+## How the benchmark is built
 
-> **G**raded **R**eproducible **O**pen **U**nbiased **N**egative-aware **D**iscovery benchmark
+- **Labels are written by hand,** independently of any scanner, and kept in `labels/` outside the scanned folder, so no scanner sees them. A tool's own output is never used as the answer key, because that would hide what it missed.
+- **Recall has a real denominator.** Misses are counted against the full answer key, not against what a tool chose to report.
+- **False alarms are measured.** Negative cases contain crypto words but no crypto (a comment saying "migrate off RSA", a log string, a misleading name), so you can see which tools flag them.
+- **Scores are split by category:** direct calls, crypto behind a helper (wrapper), renamed imports and constants (alias), and algorithms chosen from config or the environment (runtime config). This shows where a tool breaks, not only how often.
+- **Runs are reproducible.** Each scanner runs at a pinned version, in a container with the network off where it ships as one. Every number traces to a run manifest with the tool versions and a hash of the answer key.
+- **CBOM format is scored separately** from finding crypto, so a valid CBOM that misses half the crypto doesn't look good, and neither do accurate findings in a broken CBOM.
 
-Every letter is a design constraint the benchmark is built around:
-
-- **G — Graded:** scanners are scored per category (direct calls, wrappers, aliases, runtime config), not with one vanity number. You see *where* a tool breaks.
-- **R — Reproducible:** every scanner runs at a pinned version in its own container with the network off. Every published number traces to a run manifest with tool versions and a corpus hash.
-- **O — Open:** corpus, labels, harness and scoring are all public. Anyone can rerun the leaderboard or add a scanner with a single adapter.
-- **U — Unbiased:** labels are written by hand, independently of any scanner. A tool's own output is never used as the answer key, because that hides what it missed.
-- **N — Negative-aware:** the corpus includes cases with crypto words but no real crypto (comments, strings, misleading names), so false positives are measured, not guessed.
-- **D — Discovery:** the target is cryptographic *discovery*, the first step of every post-quantum migration. You can't migrate what you haven't found.
-
-## Why groundtruth-pqc?
-
-- **The gap is documented.** A 2026 survey of cryptographic asset discovery ([arXiv:2612.11211](https://arxiv.org/abs/2612.11211)) found no head-to-head accuracy comparison of code-level CBOM or post-quantum scanners. It calls for benchmarks with known answers, empty cases, and crypto hidden behind wrappers and aliases.
-- **The TLS side proved it matters.** [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) ([arXiv:2612.05462](https://arxiv.org/abs/2612.05462)) found real reporting errors in widely used TLS scanners. Source code has no equivalent yet.
-- **Recall with a real denominator.** Misses are counted against the full answer key, not against what a tool chose to report.
-- **False positives are measured.** Negative cases show which tools flag the word "RSA" in a comment.
-- **Format is scored separately from finding crypto.** A valid CycloneDX CBOM that misses half the crypto shouldn't look good, and neither should accurate findings in a broken CBOM.
-- **Built for maintainers too.** Scanner authors get a regression suite and a public score to improve against.
+Why it's needed: a 2026 survey of cryptographic asset discovery ([arXiv:2612.11211](https://arxiv.org/abs/2612.11211)) found no head-to-head accuracy comparison of code-level CBOM or post-quantum scanners, and called for benchmarks with known answers, empty cases, and crypto hidden behind wrappers and aliases. On the network side, [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) ([arXiv:2612.05462](https://arxiv.org/abs/2612.05462)) found reporting errors in widely used TLS scanners.
 
 ## How it compares
-
-An honest comparison. These projects are good at what they do; groundtruth-pqc covers the part none of them does.
 
 | | groundtruth-pqc | [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) | CryptoAPI-Bench | Scanner READMEs |
 |---|---|---|---|---|
 | What it tests | code-level crypto inventory scanners | TLS scanners' ML-KEM reporting | Java crypto-API misuse detectors | — |
-| Post-quantum inventory focus | ✅ ML-KEM, ML-DSA, SLH-DSA, Falcon and hybrid cases | ✅ key exchange only | — | ✅ claimed |
-| Source code | ✅ Python, Java, Go and C; cross-checked against CryptoAPI-Bench | — | ✅ Java | ✅ claimed |
-| CBOM output scored | ✅ CycloneDX validity | — | — | — |
-| Wrapper and alias cases | ✅ dedicated categories | — | partial | — |
-| Negative cases | ✅ dedicated category | — | — | — |
-| Independent of the tools scored | ✅ | ✅ | ✅ | — self-reported |
-| Maturity | working: 318 cases, 13 scanners scored, results reproducible | ✅ released dataset | ✅ established (2019) | varies |
+| Post-quantum inventory focus | yes: ML-KEM, ML-DSA, SLH-DSA, Falcon and hybrid cases | yes: key exchange only | — | claimed |
+| Source code | yes: Python, Java, Go and C; cross-checked against CryptoAPI-Bench | — | yes: Java | claimed |
+| CBOM output scored | yes: CycloneDX validity | — | — | — |
+| Wrapper and alias cases | yes: dedicated categories | — | partial | — |
+| Negative cases | yes: dedicated category | — | — | — |
+| Independent of the tools scored | yes | yes | yes | no, self-reported |
+| Maturity | working: 318 cases, 13 scanners scored, results reproducible | released dataset | established (2019) | varies |
 
-## A look around
-
-<table>
-  <tr>
-    <td width="50%"><b>Answer key.</b> Labelled test programs in <code>corpus/</code>, with every crypto asset listed in <code>labels/&lt;lang&gt;.json</code>: algorithm family, primitive, file and line. The labels live outside the scanned folder, so no scanner ever sees the answer key. Five categories: direct, wrapper, alias, runtime config, negative.</td>
-    <td width="50%"><b>Harness.</b> Each scanner runs at a pinned version, in a network-off container where it ships as one, all scanners in parallel. One adapter per scanner; adding a tool touches nothing else.</td>
-  </tr>
-  <tr>
-    <td width="50%"><b>Scoring.</b> CBOM, SARIF or tool-specific JSON becomes canonical <code>(file, line, algorithm_family, primitive)</code> tuples, matched against the labels. Precision, recall and F1, overall and per category.</td>
-    <td width="50%"><b>Leaderboard.</b> A reproducible results table plus a run manifest: tool versions, corpus hash, timestamps.</td>
-  </tr>
-</table>
+## Results
 
 **F1 by language** (higher is better; — means the scanner doesn't read that language), ranked by the average over all four languages with an unreadable one counting as 0, and cases found on the independent CryptoAPI-Bench cross-check. Full leaderboards, per-category recall and per-library splits are in the collapsed sections below.
 
@@ -272,12 +233,12 @@ Category columns are recall. Regenerate with `python3 -m harness.run --lang all`
 
 **What it shows so far:**
 - **No scanner finds most of the crypto.** The best recall in any language is 62% (CryptoScan on Python); in C the leader finds 44%.
-- **The language decides who wins.** CryptoScan leads Python (F1 74%) and Go (67%), CBOMkit leads Java (70%, Torvon 67%) and PQBlocks cbom-scanner leads C (59%, cipherscope 42%). No tool is in the top three of every language it reads.
-- **Precise tools miss more; text matchers find more and flag more.** Nine of the twelve real scanners raised no false alarm on any negative case. CryptoScan flags algorithm names in log strings (up to 3 per language); pqc-cbom-scan and PQBlocks cbom-scanner match lines against patterns, so like the regex baseline they also flag comments and docs (3–9 per language).
-- **Post-quantum code is found by name, not by analysis.** Of 33 post-quantum assets (ML-KEM, ML-DSA, SLH-DSA, Falcon), PQBlocks cbom-scanner found 24 by matching `ml[-_]?kem[-_]?768` and `ml[-_]?dsa[-_]?65` in any text, which also catches 6 of the 7 hybrid key exchanges. CryptoScan found 18, pqc-cbom-scan 16, Open Quantum Secure 11, cipherscope 5, Torvon 4 (every Java one) and CBOMkit 2; CodeQL, cryptosweep, Semgrep, PQSwitch and qcbom-scanner none. Nobody found liboqs's SLH-DSA call or BoringSSL's X-Wing KEM, whose `XWING_*` names mention neither half; only Open Quantum Secure and cipherscope found Falcon.
-- **Library coverage is the hidden variable.** On Java's JCA, CBOMkit found 26 of 39 assets and CodeQL 25; on Bouncy Castle, Torvon found 16 of 17 and CBOMkit 14, and nobody else more than 8. In C, cipherscope found 7 of 11 libsodium assets and CryptoScan 6 of 19 wolfSSL ones; only PQBlocks cbom-scanner found anything in mbedTLS 4 (7 of 20, mostly SHA-256 matched inside `PSA_ALG_SHA_256`), and it led BoringSSL (12 of 19), where cipherscope found none. In Python, only CryptoScan found bcrypt and argon2-cffi, and PyNaCl peaked at 1 of 4. A team on a library its scanner doesn't model gets a near-empty inventory with no warning.
+- **The language decides who wins.** CryptoScan leads Python (F1 72%) and Go (66%), CBOMkit leads Java (67%, Torvon 64%) and PQBlocks cbom-scanner leads C (59%, cipherscope 42%). Only CryptoScan is in the top three of every language it reads.
+- **Precise tools miss more; text matchers find more and flag more.** Nine of the twelve real scanners raised no false alarm on any negative case. The other three match algorithm names in comments, strings and notes, as the regex baseline does (4 to 7 per language): CryptoScan raised 2 to 5 per language, pqc-cbom-scan 5 to 8 and PQBlocks cbom-scanner 6 to 11.
+- **Post-quantum code is found by name, not by analysis.** Of 43 post-quantum assets (ML-KEM, ML-DSA, SLH-DSA, Falcon), PQBlocks cbom-scanner, which matches names like `ml-kem-768` in any text, found 30. CryptoScan found 26, pqc-cbom-scan 22, Open Quantum Secure 14, cipherscope 7, Torvon 4 and CBOMkit 2; CodeQL, cryptosweep, Semgrep, PQSwitch and qcbom-scanner found none. Nobody found SLH-DSA through liboqs or Tink, or BoringSSL's X-Wing KEM, whose `XWING_*` names mention neither half. Only Open Quantum Secure and cipherscope found Falcon.
+- **Library coverage is the hidden variable.** On Java's JCA, CBOMkit found 26 of 39 assets and CodeQL 25; on Bouncy Castle, Torvon found 16 of 17 and CBOMkit 14, and nobody else more than 8. In C, cipherscope found 7 of 11 libsodium assets and CryptoScan 6 of 19 wolfSSL ones; only PQBlocks cbom-scanner found anything in mbedTLS 4 (7 of 19, mostly SHA-256 matched inside `PSA_ALG_SHA_256`), and it led BoringSSL (11 of 17), where cipherscope found none. In Python, only CryptoScan found bcrypt and argon2-cffi, and PyNaCl peaked at 1 of 4. For Google Tink, CryptoScan found 4 of 5 Java assets and PQBlocks cbom-scanner 4 of 5 Python ones; nobody found Ed448 through Cloudflare CIRCL. A team on a library its scanner doesn't model gets a near-empty inventory with no warning.
 - **Crypto behind a framework is nearly invisible.** Spring Security and the JWT libraries pick real algorithms (bcrypt, PBKDF2, HS256, RS256, ES256, AES-GCM) in one readable line. Of their 18 assets, Open Quantum Secure found 5 (JWT signing in jjwt and Nimbus), pqc-cbom-scan 2 and Torvon 1; nobody found Spring Security's password encoders or a JWE encryption algorithm. The libraries call the JCA inside their own jars, where source scanners don't look.
-- **Runtime config is mostly missed.** Of 24 config assets (an environment default, a system property, a CLI flag, a config file, a numeric HPKE id), CryptoScan and pqc-cbom-scan found 10 each and PQBlocks cbom-scanner 8; the regex baseline 7, and CodeQL resolved 4 of Java's 6; every other tool found 2 or fewer.
+- **Runtime config is mostly missed.** Of 27 config assets (an environment default, a system property, a CLI flag, a config file, a numeric HPKE id, a Tink template name), CryptoScan found 13, pqc-cbom-scan 11, PQBlocks cbom-scanner 9, the regex baseline 7 and CodeQL 4; every other tool found 2 or fewer.
 - **Data flow is where analysers split.** On CryptoAPI-Bench, Torvon and CBOMkit follow an algorithm through method calls but lose it in a class field, while CodeQL follows fields but finds fewer basic calls; our seven field-flow cases confirm it. In Go, where the package is named after the algorithm, plain text search goes surprisingly far.
 - **Misuse rules are not an inventory.** Semgrep's JWT rules fired twice: once correctly (a token decoded without verification) and once calling an AES-GCM encrypted token "unsigned". Neither names an algorithm.
 
@@ -298,45 +259,21 @@ The corpus is small, so treat these as early signals, not verdicts.
 
 ## How it works
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│                        Answer key (corpus/)                      │
-│   test programs · labels/*.json · direct/wrapper/alias/config/neg│
-└────────────────────┬─────────────────────────────────────────────┘
-                     │ cases
-┌────────────────────▼─────────────────────────────────────────────┐
-│                         Harness (harness/)                       │
-│   pinned versions · one container per scanner · network off      │
-│   adapters: CBOMkit · CodeQL · Semgrep · cryptosweep · regex     │
-└────────────────────┬─────────────────────────────────────────────┘
-                     │ raw scanner output            labels ───┐
-┌────────────────────▼─────────────────────────────────────────▼───┐
-│                         Scoring (scoring/)                       │
-│   normalizer → matcher → precision · recall · F1 per category    │
-│   CycloneDX schema validator                                     │
-└────────────────────┬─────────────────────────────────────────────┘
-                     │
-┌────────────────────▼─────────────────────────────────────────────┐
-│                         Results (results/)                       │
-│   results.json · leaderboard (md + html) · run manifest          │
-└──────────────────────────────────────────────────────────────────┘
-```
-
-Repository layout:
+The harness runs every scanner on `corpus/`, one adapter per scanner. The scorer turns each tool's CBOM, SARIF or JSON output into `(file, line, algorithm family)` findings and matches them one-to-one with the labels, allowing one line either side. The results, with a run manifest, go to `results/`. [docs/architecture.md](docs/architecture.md) has the diagram and the reason for each design decision.
 
 ```
-corpus/       test programs that scanners scan
+corpus/       the test programs scanners scan
 labels/       the answer key, kept outside corpus/
-harness/      runner + one adapter per scanner
-scoring/      normalizer, matcher, metrics
+harness/      the runner and one adapter per scanner
+scoring/      reading scanner output, matching, metrics, and the CI gate
+results/      per-language results, leaderboards, run manifests, the cross-check
 crosscheck/   runs the scanners on CryptoAPI-Bench, scored with its own labels
-results/      per-language scanner results, leaderboards, run manifests, cross-check
-tests/        self-checks for the answer key and the scorer
-docs/         architecture diagram and design decisions
-cryptoscan.py naive regex baseline the real tools should beat
+app/          the local app (Python server, React front end in app/web)
+ci/           the GitLab template and the script behind the GitHub Action
+examples/     a sample overlay of private cases
+tests/        self-checks for the answer key, scorer, gate, app and score history
+cryptoscan.py the regex baseline every real scanner should beat
 ```
-
-Full diagram and the reasoning behind each design decision: [docs/architecture.md](docs/architecture.md).
 
 ## Getting started
 
@@ -362,7 +299,7 @@ docker pull ghcr.io/cbomkit/cbomkit-action:v2.4.0
 #   one gh command each in the docstring of harness/adapters/{oqs,cipherscope,cryptoscan,pqswitch,qcbom,pqccbomscan,torvon,pqblocks}.py
 brew install libsodium wolfssl mbedtls liboqs   # headers for the C self-check and the CodeQL build
 # BoringSSL: its release tarball into vendor/boringssl/src (gh command in harness/adapters/codeql.py)
-sh harness/fetch_java_deps.sh   # 6 pinned jars from Maven Central, SHA-1 checked; Java cases compile against them
+sh harness/fetch_java_deps.sh   # 8 pinned jars from Maven Central, SHA-1 checked; Java cases compile against them
 git clone https://github.com/CryptoAPI-Bench/CryptoAPI-Bench vendor/cryptoapi-bench && git -C vendor/cryptoapi-bench checkout -q e6b6b50  # cross-check only
 
 .venv/bin/python -m harness.run --lang all   # every scanner on every language, in parallel (about 70 s)
@@ -375,18 +312,15 @@ git clone https://github.com/CryptoAPI-Bench/CryptoAPI-Bench vendor/cryptoapi-be
 
 CBOMkit, cryptosweep and Torvon run in Docker with `--network none`, at pinned versions. Semgrep runs from the project venv with metrics off and its rules pinned to a commit. CodeQL, Open Quantum Secure, cipherscope, CryptoScan, PQSwitch, qcbom-scanner, pqc-cbom-scan and PQBlocks cbom-scanner run on the host from checksum-verified release files; none is given a network target, and Open Quantum Secure runs with `--offline` and only its own engines. For Java, CBOMkit asks for compiled code, so its adapter compiles a temporary copy with the JDK inside the CBOMkit image. Scanners that aren't installed are skipped.
 
-## Status & roadmap
+## Status
 
-groundtruth-pqc is at **v0.22**: 318 cases and 326 labelled assets across Python (pyca/cryptography, hashlib, PyCryptodome, PyNaCl, JWT libraries, liboqs, Tink), Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries, Tink), Go (standard library, `golang.org/x/crypto`, CIRCL, Tink) and C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS, liboqs, BoringSSL), a CryptoAPI-Bench cross-check, and thirteen scanners scored on the languages they read, with their CBOMs checked against the CycloneDX 1.6 schema, plus a local app to browse the results, follow each scanner's score history and score any scanner's CBOM or SARIF, and a CI gate (GitHub Action, GitLab template, Docker image) that fails a build when a scanner regresses, takes an organisation's own private cases, and keeps a history of its runs. Every planned item is done; the git log records how each version grew the answer key.
+v0.22 has 318 cases and 326 labelled assets in four languages, 13 scanners scored, the CryptoAPI-Bench cross-check, the local app and the CI gate. The git log and the [releases](https://github.com/staraysiv/groundtruth-pqc/releases) record what each version added. Next: more C and Go libraries, and binaries. TLS endpoint scanning is out of scope; [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) covers it.
 
-Out of scope: TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) already covers.
+## Contributing
 
-## Help it grow
-
-- **Star the repo.** It helps teams planning a post-quantum migration find evidence instead of READMEs.
-- **Write a test case.** Especially the tricky ones: wrappers, aliases, crypto chosen at runtime, misleading names.
-- **Add a scanner adapter.** One file, and your tool is on the leaderboard.
-- **Maintain a scanner?** Run it against the answer key and open an issue with what you see.
+- **Test cases** are the most useful contribution, especially the hard ones: wrappers, aliases, crypto chosen at runtime, misleading names. Each case is a folder in `corpus/<lang>/` plus its entry in `labels/<lang>.json`; `python3 tests/test_bench.py` checks the labels.
+- **A new scanner** needs one adapter in `harness/adapters/`.
+- **If you maintain a scanner** and think a label or a score is wrong, open an issue with the case and what your tool reported.
 
 ## License
 
@@ -407,7 +341,10 @@ Scanners are downloaded by you and run as-is; none of their code is committed he
 | Bouncy Castle (`bcprov-jdk18on` 1.87) | Bouncy Castle License (MIT-style) | only on the compile classpath for the Java cases; downloaded, never committed |
 | Spring Security Crypto 7.2.0, jjwt 0.13.0, Nimbus JOSE+JWT 10.11.1 | Apache-2.0 | same |
 | Auth0 java-jwt 4.6.2 | MIT | same |
+| Google Tink 1.24.0, protobuf-java 4.33.6 | Apache-2.0, BSD-3-Clause | same as Bouncy Castle |
 | `golang.org/x/crypto` v0.62.0, `golang.org/x/sys` v0.51.0 | BSD-3-Clause | pinned in `corpus/go/go.mod`; fetched by the Go toolchain, never committed |
+| Cloudflare CIRCL v1.6.5, `google.golang.org/protobuf` v1.36.11 | BSD-3-Clause | same |
+| Google Tink for Go v2.9.0 | Apache-2.0 | same |
 | libsodium 1.0.22 | ISC | headers for the C self-check and CodeQL build (`brew install libsodium`); never committed |
 | wolfSSL 5.9.4 | GPL-3.0-or-later | same (`brew install wolfssl`); our test programs are only compiled locally, never linked or shipped |
 | mbedTLS 4.3.0 | Apache-2.0 | same (`brew install mbedtls`); never committed |
@@ -428,13 +365,3 @@ Scanners are downloaded by you and run as-is; none of their code is committed he
 ## Credits
 
 - **Siva Chandra AV:** Security Architect and Researcher.
-
-## Topics
-
-`post-quantum-cryptography` · `pqc` · `cbom` · `cyclonedx` · `cryptographic-inventory` · `benchmark` · `ground-truth` · `security-research` · `crypto-agility` · `ml-kem` · `sast`
-
----
-
-<p align="center">
-  <strong>You can't migrate what you haven't found.</strong>
-</p>
