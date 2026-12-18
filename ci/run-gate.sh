@@ -7,6 +7,7 @@ args=()
 read -r -a scan <<< "$(printf '%s' "${IN_SCAN:-}" | tr '\n' ' ')"
 [ "${#scan[@]}" -gt 0 ] || { echo "::error::the scan input names no files"; exit 2; }
 args+=("${scan[@]}")
+[ -n "${IN_OVERLAY:-}" ] && args+=(--overlay "$IN_OVERLAY")
 [ -n "${IN_MIN_PRECISION:-}" ] && args+=(--min-precision "$IN_MIN_PRECISION")
 [ -n "${IN_MIN_RECALL:-}" ] && args+=(--min-recall "$IN_MIN_RECALL")
 [ -n "${IN_MIN_F1:-}" ] && args+=(--min-f1 "$IN_MIN_F1")

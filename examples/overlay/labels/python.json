@@ -1,0 +1,19 @@
+{
+ "language": "python",
+ "cases": [
+  {
+   "id": "w90_internal_signing",
+   "category": "wrapper",
+   "assets": [
+    {"file": "signing.py", "anchor": "rsa.generate_private_key(", "family": "RSA", "primitive": "keygen",
+     "also": {"main.py": "signing.new_key()"}},
+    {"file": "signing.py", "anchor": "hashes.SHA256()", "family": "SHA2", "primitive": "hash"}
+   ]
+  },
+  {
+   "id": "n90_signing_docs",
+   "category": "negative",
+   "assets": []
+  }
+ ]
+}

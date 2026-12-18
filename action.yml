@@ -11,12 +11,19 @@ inputs:
   scan-command:
     description: >-
       Optional shell command that runs your scanner on the corpus and writes the files named in `scan`.
-      $GROUNDTRUTH_CORPUS is the corpus folder (scan it, or $GROUNDTRUTH_CORPUS/<lang>).
+      $GROUNDTRUTH_CORPUS is the corpus folder (scan it, or $GROUNDTRUTH_CORPUS/<lang>). With an overlay, scan
+      its corpus folder as well; $GROUNDTRUTH_OVERLAY_CORPUS names it.
     required: false
     default: ""
   scan:
     description: Scanner output to score (CycloneDX CBOM, SARIF or groundtruth result JSON); several paths separated by spaces or new lines.
     required: true
+  overlay:
+    description: >-
+      Your own cases on top of the public ones: a folder in your workspace holding corpus/<lang>/<case>/ and
+      labels/<lang>.json, in the public answer key's format. Keep it in a private repository if the cases are private.
+    required: false
+    default: ""
   min-precision:
     description: Fail if precision is below this in any language (e.g. 80%).
     required: false
@@ -86,6 +93,7 @@ runs:
       shell: bash
       env:
         GROUNDTRUTH_CORPUS: ${{ github.action_path }}/corpus
+        GROUNDTRUTH_OVERLAY_CORPUS: ${{ inputs.overlay && format('{0}/corpus', inputs.overlay) || '' }}
         SCAN_COMMAND: ${{ inputs.scan-command }}
       run: bash -euo pipefail -c "$SCAN_COMMAND"
 
@@ -99,6 +107,7 @@ runs:
       shell: bash
       env:
         IN_SCAN: ${{ inputs.scan }}
+        IN_OVERLAY: ${{ inputs.overlay }}
         IN_MIN_PRECISION: ${{ inputs.min-precision }}
         IN_MIN_RECALL: ${{ inputs.min-recall }}
         IN_MIN_F1: ${{ inputs.min-f1 }}

@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "corpus"
 LABELS = ROOT / "labels"
+PREFIX = {"d": "direct", "a": "alias", "w": "wrapper", "c": "runtime-config", "n": "negative"}  # case id letter
 LINE_WINDOW = 1  # a finding within +/-1 line of the label counts, for multi-line calls
 
 # Canonical algorithm families. Tool output is normalised to these names before matching.
@@ -73,33 +74,72 @@ def _anchor_lines(path, anchors):
     return out
 
 
-def load_cases(lang="python"):
-    """Return the cases of one language, each asset resolved to {'file', 'lines', 'family', ...}."""
-    spec = json.loads((LABELS / f"{lang}.json").read_text())
+def _read_cases(lang, corpus, labels):
+    spec = json.loads((labels / f"{lang}.json").read_text())
     cases = []
     for c in spec["cases"]:
         assets = []
         for a in c["assets"]:
             anchors = a["anchor"] if isinstance(a["anchor"], list) else [a["anchor"]]
             rel = f"{lang}/{c['id']}/{a['file']}"
-            lines = _anchor_lines(CORPUS / rel, anchors)
+            lines = _anchor_lines(corpus / rel, anchors)
             at = [(rel, ln) for ln in lines]  # every (file, line) that counts; "also" adds lines in other files
             for other, anc in a.get("also", {}).items():
                 ancs = anc if isinstance(anc, list) else [anc]
-                at += [(f"{lang}/{c['id']}/{other}", ln) for ln in _anchor_lines(CORPUS / lang / c["id"] / other, ancs)]
+                at += [(f"{lang}/{c['id']}/{other}", ln) for ln in _anchor_lines(corpus / lang / c["id"] / other, ancs)]
             assets.append({**a, "file": rel, "lines": lines, "at": at})
         cases.append({"id": c["id"], "category": c["category"], "dir": f"{lang}/{c['id']}", "assets": assets})
     return cases
 
 
-def corpus_hash(lang=None):
-    """sha256 over corpus and labels (of one language, if given), so a run manifest pins both."""
+def check_key(lang, cases, corpus):
+    """Structural rules every answer key follows, the public one and an overlay alike. Raises ValueError."""
+    def need(ok, msg):
+        if not ok:
+            raise ValueError(f"{lang}: {msg}")
+    ids = [c["id"] for c in cases]
+    dirs = {p.name for p in (corpus / lang).iterdir() if p.is_dir()} if (corpus / lang).is_dir() else set()
+    need(len(ids) == len(set(ids)), "a case id is used twice")
+    need(set(ids) == dirs, f"labels and corpus folders disagree: {sorted(set(ids) ^ dirs)}")
+    for c in cases:
+        need(PREFIX.get(c["id"][:1]) == c["category"],
+             f'{c["id"]}: the id must start with the letter of its category ({", ".join(f"{k}={v}" for k, v in PREFIX.items())})')
+        need(c["category"] != "negative" or not c["assets"], f'{c["id"]}: a negative case has no assets')
+        need(c["category"] == "negative" or any(not a.get("optional") for a in c["assets"]), f'{c["id"]}: no required asset')
+        keys = [(a["file"], tuple(a["lines"]), a["family"]) for a in c["assets"]]
+        need(len(keys) == len(set(keys)), f'{c["id"]}: duplicate asset')
+        for a in c["assets"]:
+            need(normalize_family(a["family"]) == a["family"], f'{c["id"]}: family {a["family"]} is not one of the canonical names')
+    need(not any("label" in p.name for p in (corpus / lang).rglob("*")), "the answer key must not live inside the scanned corpus")
+
+
+def load_cases(lang="python", overlay=None):
+    """Return the cases of one language, each asset resolved to {'file', 'lines', 'family', ...}.
+    overlay: a folder with its own corpus/<lang>/ and labels/<lang>.json, e.g. an organisation's private cases,
+    added to the public ones. Its case ids must not clash with the public ids."""
+    cases = _read_cases(lang, CORPUS, LABELS)
+    if overlay is not None and (Path(overlay) / "labels" / f"{lang}.json").is_file():
+        corpus = Path(overlay) / "corpus"
+        mine = _read_cases(lang, corpus, Path(overlay) / "labels")
+        check_key(lang, mine, corpus)
+        clash = {c["id"] for c in mine} & {c["id"] for c in cases}
+        if clash:
+            raise ValueError(f"{lang}: overlay case ids already in the public answer key: {sorted(clash)}; rename them")
+        cases += [{**c, "overlay": True} for c in mine]
+    return cases
+
+
+def corpus_hash(lang=None, overlay=None):
+    """sha256 over corpus and labels (of one language, if given), and an overlay's, so a run manifest pins them."""
     h = hashlib.sha256()
-    files = [*CORPUS.rglob("*"), *LABELS.rglob("*")] if lang is None else [*(CORPUS / lang).rglob("*"), LABELS / f"{lang}.json"]
-    for p in sorted(files):
-        if p.is_file() and "__pycache__" not in p.parts:
-            h.update(str(p.relative_to(ROOT)).encode())
-            h.update(p.read_bytes())
+    roots = [(ROOT, "")] + ([(Path(overlay), "overlay/")] if overlay is not None else [])
+    for root, tag in roots:
+        corpus, labels = root / "corpus", root / "labels"
+        files = [*corpus.rglob("*"), *labels.rglob("*")] if lang is None else [*(corpus / lang).rglob("*"), labels / f"{lang}.json"]
+        for p in sorted(files):
+            if p.is_file() and "__pycache__" not in p.parts:
+                h.update((tag + str(p.relative_to(root))).encode())
+                h.update(p.read_bytes())
     return h.hexdigest()
 
 

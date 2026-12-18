@@ -56,7 +56,7 @@ npm run build                      # type-check, then write app/static: commit i
 
 ## Use it in CI/CD
 
-`python3 -m scoring.gate` fails a build when a crypto scanner misses too much, raises too many false alarms, or got worse than a stored baseline, and names each asset it lost. It comes as a GitHub Action (`action.yml`), a GitLab CI template and a Docker image, with JUnit, JSON and Markdown reports. See [docs/ci.md](docs/ci.md).
+`python3 -m scoring.gate` fails a build when a crypto scanner misses too much, raises too many false alarms, or got worse than a stored baseline, and names each asset it lost. It comes as a GitHub Action (`action.yml`), a GitLab CI template and a Docker image, with JUnit, JSON and Markdown reports. `--overlay` adds your organisation's own private cases to the public ones. See [docs/ci.md](docs/ci.md).
 
 ```bash
 python3 -m scoring.gate scan.cdx.json --min-recall 40% --max-false-alarms 5 --baseline ci/groundtruth-baseline.json

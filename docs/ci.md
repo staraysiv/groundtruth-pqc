@@ -38,6 +38,40 @@ no findings inside the corpus, a bad threshold). A run with no options only scor
 The scanner must scan `corpus/` (or `corpus/<lang>/`) so the paths it reports name the case folders. Absolute,
 relative, `file://` and Windows paths all work.
 
+## Your own cases (overlay)
+
+The public cases show how a scanner does on code anyone can read. To also hold it to your organisation's own code
+patterns (an in-house crypto wrapper, a config format, a framework), keep those cases in an overlay: a folder,
+typically a private repository, laid out like this repository:
+
+```
+my-cases/
+  corpus/python/w90_internal_signing/signing.py   # code the scanner sees
+  corpus/python/w90_internal_signing/main.py
+  corpus/python/n90_signing_docs/main.py          # a negative case: crypto words, no crypto
+  labels/python.json                              # the answer key for them, never inside corpus/
+```
+
+`labels/<lang>.json` uses the public format (see `labels/python.json`): each case has an `id`, a `category` and its
+`assets`, each with a `file`, an `anchor` (text on exactly one line) and a canonical `family`. A working example is in
+[`examples/overlay`](../examples/overlay). Then scan both corpora and pass the overlay:
+
+```bash
+my-scanner groundtruth-pqc/corpus my-cases/corpus -o scan.cdx.json
+python3 -m scoring.gate scan.cdx.json --overlay my-cases --min-recall-for wrapper=50%
+```
+
+Overlay cases are scored with the public ones in the same language, and every threshold and baseline check covers
+them. The gate holds an overlay to the public key's rules and stops with exit 2, saying what's wrong, if one is
+broken. The rules: each anchor matches exactly one line; case ids match the folders, start with the letter of the
+category (`d` direct, `a` alias, `w` wrapper, `c` runtime-config, `n` negative), and don't reuse a public id (a `90`
+or higher number keeps clear of them); families are canonical; negative cases have no assets; and nothing named
+`label` is inside `corpus/`. Languages are the benchmark's four: python, java, go and c.
+
+The overlay is part of the answer key's fingerprint, so a baseline written without it warns when it's added.
+In the action, set `overlay: my-cases` (a path in your workspace) and scan `$GROUNDTRUTH_OVERLAY_CORPUS` too. With
+the image, mount it: `docker run --rm -v "$PWD:/work" groundtruth-pqc-gate scan.cdx.json --overlay my-cases`.
+
 ## GitHub Actions
 
 ```yaml

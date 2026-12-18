@@ -81,6 +81,45 @@ def main():
                 got = gate.evaluate([f])[0][lang]["overall"]
                 assert (got["tp"], got["fp"], got["fn"]) == (want["tp"], want["fp"], want["fn"]), f
 
+        # an overlay adds an organisation's own cases, scored with the public ones
+        overlay = ROOT / "examples" / "overlay"
+        def sarif(*hits):
+            return json.dumps({"version": "2.1.0", "runs": [{"results": [
+                {"ruleId": fam, "locations": [{"physicalLocation": {"artifactLocation": {"uri": uri}, "region": {"startLine": ln}}}]}
+                for uri, ln, fam in hits]}]})
+        own = t / "own.sarif"
+        own.write_text(sarif(("/ci/acme/corpus/python/w90_internal_signing/main.py", 3, "RSA"),     # the "also" line
+                             ("/ci/acme/corpus/python/n90_signing_docs/main.py", 4, "RSA")))         # a false alarm
+        plain = gate.evaluate([SAMPLE])[0]["python"]
+        mixed, notes, _ = gate.evaluate([SAMPLE, own], overlay=overlay)
+        o, p0 = mixed["python"]["overall"], plain["overall"]
+        assert (o["tp"], o["fp"], o["fn"]) == (p0["tp"] + 1, p0["fp"] + 1, p0["fn"] + 1), o  # SHA2 in signing.py missed
+        assert mixed["python"]["overlay_cases"] == 2 and "overlay" in notes[0], notes
+        assert mixed["python"]["answer_key"] != plain["answer_key"]
+        assert "SHA2@python/w90_internal_signing/signing.py:11" in mixed["python"]["missed"]
+        code, out = run(SAMPLE, own)  # without the overlay, its cases are outside the corpus
+        assert code == 2 and "--overlay" in out, out
+        assert run(SAMPLE, own, "--overlay", overlay, "--min-recall-for", "wrapper=0.1")[0] == 0
+
+        # a broken overlay is a usage error that says what's wrong
+        def broken(mutate, files=None):
+            d = t / f"ov{len(list(t.glob('ov*')))}"
+            subprocess.run(["cp", "-R", str(overlay), str(d)], check=True)
+            spec = json.loads((d / "labels" / "python.json").read_text())
+            mutate(spec, d)
+            (d / "labels" / "python.json").write_text(json.dumps(spec))
+            return run(SAMPLE, "--overlay", d)
+        for mutate, says in (
+                (lambda s, d: s["cases"][0]["assets"][0].update(anchor="no such text"), "matches 0 lines"),
+                (lambda s, d: (s["cases"][1].update(id="n01_comment"), (d / "corpus/python/n90_signing_docs").rename(d / "corpus/python/n01_comment")), "already in the public"),
+                (lambda s, d: (s["cases"][0].update(id="d90_internal_signing"), (d / "corpus/python/w90_internal_signing").rename(d / "corpus/python/d90_internal_signing")), "letter of its category"),
+                (lambda s, d: s["cases"][0]["assets"][1].update(family="SHA-256"), "canonical"),
+                (lambda s, d: s["cases"].pop(), "disagree"),
+                (lambda s, d: (d / "labels" / "rust.json").write_text("{}"), "doesn't cover")):
+            code, out = broken(mutate)
+            assert code == 2 and says in out, (says, out)
+        assert run(SAMPLE, "--overlay", t)[0] == 2  # no labels/ folder
+
         # the action's wrapper passes inputs as arguments, never as code
         env = {**os.environ, "GITHUB_OUTPUT": str(t / "gh-out"), "IN_SCAN": f"{SAMPLE}\n", "IN_MIN_F1": f"50%; touch {t / 'pwned'}",
                "IN_JUNIT": str(t / "a.xml"), "IN_REPORT": str(t / "a.json")}
@@ -90,6 +129,9 @@ def main():
         p = subprocess.run(["bash", str(ROOT / "ci" / "run-gate.sh")], env=env, capture_output=True, text=True)
         assert p.returncode == 0 and "alias recall at least 20%" in p.stdout, p.stdout + p.stderr
         assert "result=pass" in (t / "gh-out").read_text()
+        env.update(IN_SCAN=f"{SAMPLE} {own}", IN_OVERLAY=str(overlay))
+        p = subprocess.run(["bash", str(ROOT / "ci" / "run-gate.sh")], env=env, capture_output=True, text=True)
+        assert p.returncode == 0 and "2 python cases" in p.stdout, p.stdout + p.stderr
     print("ok gate")
 
 

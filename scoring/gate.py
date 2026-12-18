@@ -61,10 +61,24 @@ def asset_ids(cases):
     return {f"{a['family']}@{a['file']}:{a['lines'][0]}" for c in cases for a in c["assets"] if not a.get("optional")}
 
 
-def evaluate(files, lang_hint="auto"):
+def evaluate(files, lang_hint="auto", overlay=None):
     """Score the files. -> {lang: result}, [notes about the inputs]."""
-    cases = {lang: load_cases(lang) for lang in LANGS}
     merged, notes, cbom = {}, [], []
+    if overlay is not None and not (Path(overlay) / "labels").is_dir():
+        raise UsageError(f"{overlay}: not an overlay (it needs labels/<language>.json and corpus/<language>/)")
+    if overlay is not None:
+        extra = sorted(p.stem for p in (Path(overlay) / "labels").glob("*.json") if p.stem not in LANGS)
+        if not any((Path(overlay) / "labels" / f"{lang}.json").is_file() for lang in LANGS):
+            raise UsageError(f"{overlay}: no labels/<language>.json for any of {', '.join(LANGS)}")
+        if extra:
+            raise UsageError(f"{overlay}: labels for languages the benchmark doesn't cover: {extra} (use {', '.join(LANGS)})")
+    try:
+        cases = {lang: load_cases(lang, overlay) for lang in LANGS}
+    except (ValueError, KeyError, TypeError, OSError) as e:
+        raise UsageError(f"{overlay}: the overlay's answer key is unusable: {e}" if overlay else f"answer key: {e}") from None
+    if overlay is not None:
+        notes.append(f"overlay {overlay}: " + ", ".join(f"{sum(1 for c in cs if c.get('overlay'))} {lang} cases" for lang, cs in cases.items()
+                                                       if any(c.get("overlay") for c in cs)))
     for f in files:
         try:
             data = Path(f).read_bytes()
@@ -74,7 +88,8 @@ def evaluate(files, lang_hint="auto"):
             doc, kind, raw = ingest.read(data)
             by_lang, unplaced = ingest.place(raw, lang_hint, cases)
         except ValueError as e:
-            raise UsageError(f"{f}: {e}") from None
+            hint = "" if overlay or "point into a test case" not in str(e) else "; if they're your own cases, pass --overlay"
+            raise UsageError(f"{f}: {e}{hint}") from None
         notes.append(f"{f}: {kind}, {len(raw)} findings" + (f", {unplaced} outside the corpus (not scored)" if unplaced else ""))
         for lang, fs in by_lang.items():
             merged.setdefault(lang, []).extend(fs)
@@ -89,7 +104,8 @@ def evaluate(files, lang_hint="auto"):
         ids = asset_ids(cases[lang])
         missed = {m for c in s["cases"] for m in c["misses"]}
         out[lang] = {
-            "answer_key": corpus_hash(lang),
+            "answer_key": corpus_hash(lang, overlay),
+            "overlay_cases": sum(1 for c in cases[lang] if c.get("overlay")),
             "overall": {k: s["overall"][k] for k in ("tp", "fp", "fn", "precision", "recall", "f1")},
             "categories": {k: v["recall"] for k, v in s["categories"].items() if k != "negative"},
             "negative_false_alarms": s["categories"].get("negative", {}).get("fp", 0),
@@ -248,6 +264,7 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__.split("\n\n", 1)[1])
     ap.add_argument("files", nargs="+", help="scanner output: CycloneDX CBOM, SARIF or groundtruth result JSON")
     ap.add_argument("--lang", default="auto", choices=["auto", *LANGS], help="language of the findings (default: from their paths)")
+    ap.add_argument("--overlay", metavar="DIR", help="your own cases on top of the public ones: DIR/corpus/<lang>/ and DIR/labels/<lang>.json")
     g = ap.add_argument_group("thresholds (each language must meet them)")
     g.add_argument("--min-precision", type=fraction, metavar="PCT")
     g.add_argument("--min-recall", type=fraction, metavar="PCT")
@@ -277,7 +294,7 @@ def main(argv=None):
         return 2
     try:
         baseline = load_baseline(args.baseline) if args.baseline else None
-        results, notes, cbom = evaluate(args.files, args.lang)
+        results, notes, cbom = evaluate(args.files, args.lang, args.overlay)
         checks = check(results, args, baseline, cbom)
         failed = [c for c in checks if c["status"] == FAIL]
         report = {"result": FAIL if failed else PASS, "inputs": notes, "checks": checks, "languages": results}

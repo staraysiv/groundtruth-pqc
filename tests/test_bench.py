@@ -10,29 +10,16 @@ sys.path.insert(0, str(ROOT))
 
 from harness.adapters import baseline  # noqa: E402
 from harness.adapters.codeql import BORINGSSL_INCLUDE, C_INCLUDES, c_includes  # noqa: E402
-from scoring.score import CORPUS, load_cases, normalize_family, score, validate_cbom  # noqa: E402
+from scoring.score import CORPUS, check_key, load_cases, normalize_family, score, validate_cbom  # noqa: E402
 
 
 LANGS = ("python", "java", "go", "c")
-PREFIX = {"d": "direct", "a": "alias", "w": "wrapper", "c": "runtime-config", "n": "negative"}
 
 
 def check_answer_key(lang):
     cases = load_cases(lang)  # raises if any anchor is missing or ambiguous
-    ids = {c["id"] for c in cases}
-    dirs = {p.name for p in (CORPUS / lang).iterdir() if p.is_dir()}
-    assert ids == dirs, f"labels and corpus disagree: {ids ^ dirs}"
+    check_key(lang, cases, CORPUS)  # the rules an overlay is held to as well
     assert {c["category"] for c in cases} == {"direct", "alias", "wrapper", "runtime-config", "negative"}
-    assert all(not c["assets"] for c in cases if c["category"] == "negative")
-    for c in cases:
-        assert PREFIX[c["id"][0]] == c["category"], f'{c["id"]}: id prefix must match category {c["category"]}'
-        required = [a for a in c["assets"] if not a.get("optional")]
-        assert c["category"] == "negative" or required, f'{c["id"]}: no required asset'
-        keys = [(a["file"], tuple(a["lines"]), a["family"]) for a in c["assets"]]
-        assert len(keys) == len(set(keys)), f'{c["id"]}: duplicate asset'
-        for a in c["assets"]:
-            assert normalize_family(a["family"]) == a["family"], f'{c["id"]}: family {a["family"]} is not canonical'
-    assert not any("label" in p.name for p in CORPUS.rglob("*")), "answer key must not live inside the scanned corpus"
     assert not any((CORPUS / lang).rglob("__pycache__")), "build artefacts in the scanned corpus"
     for p in (CORPUS / lang).rglob("*.py"):
         compile(p.read_text(), str(p), "exec")  # in memory: no __pycache__ in the scanned corpus
