@@ -1,0 +1,26 @@
+# Keeps pinned actions, the base image digest, npm packages and the hash-pinned Python packages current.
+# A week's cooldown lets the ecosystem catch a bad release before it reaches this repository.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ["*"] }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+  - package-ecosystem: npm
+    directory: /app/web
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      npm: { patterns: ["*"] }
+  - package-ecosystem: pip
+    directory: /ci
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      pip: { patterns: ["*"] }

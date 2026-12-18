@@ -1,0 +1,12 @@
+# gitleaks: the default rules, minus test material. corpus/ holds sample programs whose keys and passwords are
+# deliberate placeholders for scanners to find; results/ and crosscheck/ hold scanner output that quotes them.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test programs and recorded scanner output, not secrets"
+paths = [
+  '''^corpus/''',
+  '''^results/''',
+  '''^crosscheck/''',
+]

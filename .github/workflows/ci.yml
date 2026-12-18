@@ -1,0 +1,154 @@
+# Tests, the front end's build, the gate's action and its image, on every push and pull request.
+# Actions are pinned by commit; Dependabot keeps the pins current. Jobs get read-only access.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tests:
+    name: Answer key, scorer, app and gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: corpus/go/go.mod
+          cache: false
+      - name: Install the CBOM schema check (pinned by hash)
+        run: python3 -m pip install --require-hashes --only-binary ":all:" -r ci/requirements-cbom.txt
+      - name: Answer key and scorer
+        run: python3 tests/test_bench.py
+      - name: Gate
+        run: python3 tests/test_gate.py
+      - name: App (API, uploads, every screen in headless Chrome)
+        run: python3 tests/test_app.py
+      - name: Regex baseline scanner
+        run: python3 test_cryptoscan.py
+
+  gate-oldest-python:
+    name: Gate on Python 3.9
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.9"
+      - run: python3 tests/test_gate.py
+
+  web:
+    name: Front end
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: app/web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Install exactly the locked packages, running none of their install scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: The committed app/static matches the source
+        working-directory: .
+        run: |
+          if [ -n "$(git status --porcelain -- app/static)" ]; then
+            git status --short -- app/static
+            echo "::error::app/static is out of date: run 'npm run build' in app/web and commit app/static"
+            exit 1
+          fi
+
+  action:
+    name: The gate as a GitHub Action
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: A passing scan, with the scanner step and the schema check
+        id: pass
+        uses: ./
+        with:
+          scan-command: cp app/sample-cbom.json scan.cdx.json && test -d "$GROUNDTRUTH_CORPUS/python"
+          scan: scan.cdx.json
+          min-f1: 50%
+          min-recall-for: |
+            direct=30%
+          max-false-alarms: 5
+          require-valid-cbom: "true"
+          write-baseline: baseline.json
+      - name: A failing scan
+        id: fail
+        continue-on-error: true
+        uses: ./
+        with:
+          scan: app/sample-cbom.json
+          min-recall: 90%
+          baseline: baseline.json
+      - name: Check the outcomes
+        env:
+          PASS_RESULT: ${{ steps.pass.outputs.result }}
+          FAIL_OUTCOME: ${{ steps.fail.outcome }}
+          FAIL_RESULT: ${{ steps.fail.outputs.result }}
+        run: |
+          test "$PASS_RESULT" = pass
+          test "$FAIL_OUTCOME" = failure
+          test "$FAIL_RESULT" = fail
+          python3 -c "import xml.etree.ElementTree as E; r = E.parse('groundtruth-gate.xml').getroot(); assert r.get('failures') == '1', r.attrib"
+
+  image:
+    name: The gate as a Docker image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          push: false
+          tags: groundtruth-pqc-gate:ci
+      - name: Score the sample offline, as the image's own user
+        run: |
+          docker run --rm --network none --read-only -v "$PWD/app:/work:ro" groundtruth-pqc-gate:ci \
+            sample-cbom.json --min-f1 50% --require-valid-cbom
+          test "$(docker run --rm --entrypoint id groundtruth-pqc-gate:ci -u)" = 10001
