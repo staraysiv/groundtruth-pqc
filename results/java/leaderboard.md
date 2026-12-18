@@ -1,6 +1,6 @@
 # Leaderboard: Java
 
-Corpus `0425f4ff1541` · 70 cases, 71 labelled assets · run 2026-12-17T22:29:25Z
+Corpus `0425f4ff1541` · 70 cases, 71 labelled assets · run 2026-12-18T00:20:48Z
 
 | Scanner | Version | Precision | Recall | F1 | direct recall | alias recall | wrapper recall | runtime-config recall | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -8,6 +8,7 @@ Corpus `0425f4ff1541` · 70 cases, 71 labelled assets · run 2026-12-17T22:29:25
 | torvon | 0.1.2 | 100% | 51% | 67% | 62% | 71% | 20% | 0% | 0 | ✅ |
 | codeql | 2.27.7 · experimental crypto inventory | 92% | 34% | 49% | 22% | 43% | 53% | 75% | 0 | — |
 | cryptoscan | 1.5.0 | 78% | 35% | 49% | 31% | 43% | 47% | 25% | 2 | ✅ |
+| pqblocks-scan | 0.1.0 | 74% | 35% | 48% | 33% | 29% | 47% | 25% | 9 | ✅ |
 | oqs-scanner | v2.2.1 · ast-grep 0.51.4 | 100% | 31% | 47% | 44% | 0% | 7% | 25% | 0 | ✅ |
 | pqc-cbom-scan | 0.3.0 · `29c5aa6` | 73% | 27% | 39% | 24% | 29% | 40% | 0% | 7 | ✅ |
 | cipherscope | 0.3.0 | 94% | 24% | 38% | 27% | 29% | 13% | 25% | 0 | — |

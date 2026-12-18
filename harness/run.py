@@ -10,7 +10,7 @@ import platform
 from datetime import datetime, timezone
 from pathlib import Path
 
-from harness.adapters import (baseline, cbomkit, cipherscope, codeql, cryptoscan, cryptosweep, oqs, pqccbomscan, pqswitch,
+from harness.adapters import (baseline, cbomkit, cipherscope, codeql, cryptoscan, cryptosweep, oqs, pqblocks, pqccbomscan, pqswitch,
                               qcbom, semgrep, torvon)
 from scoring.score import CORPUS, LABELS, corpus_hash, load_cases, score, validate_cbom
 
@@ -18,7 +18,7 @@ from scoring.score import CORPUS, LABELS, corpus_hash, load_cases, score, valida
 # Semgrep from a project venv with --metrics=off and locally pinned rules.
 # ponytail: Semgrep and the regex baseline run on the host, not in a container.
 ADAPTERS = {a.NAME: a for a in (baseline, semgrep, cryptosweep, cbomkit, codeql, oqs, cipherscope, cryptoscan, pqswitch,
-                                     qcbom, pqccbomscan, torvon)}
+                                     qcbom, pqccbomscan, torvon, pqblocks)}
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 CATEGORIES = ["direct", "alias", "wrapper", "runtime-config", "negative"]
 

@@ -1,12 +1,13 @@
 # Leaderboard: Python
 
-Corpus `0425f4ff1541` · 67 cases, 61 labelled assets · run 2026-12-17T22:29:07Z
+Corpus `0425f4ff1541` · 67 cases, 61 labelled assets · run 2026-12-18T00:20:30Z
 
 | Scanner | Version | Precision | Recall | F1 | direct recall | alias recall | wrapper recall | runtime-config recall | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
 | cryptoscan | 1.5.0 | 90% | 61% | 73% | 62% | 50% | 78% | 40% | 3 | ✅ |
 | pqc-cbom-scan | 0.3.0 · `29c5aa6` | 85% | 56% | 67% | 44% | 50% | 89% | 100% | 6 | ✅ |
 | cipherscope | 0.3.0 | 100% | 43% | 60% | 62% | 0% | 22% | 0% | 0 | — |
+| pqblocks-scan | 0.1.0 | 90% | 43% | 58% | 36% | 38% | 78% | 40% | 3 | ✅ |
 | oqs-scanner | v2.2.1 · ast-grep 0.51.4 | 100% | 36% | 53% | 54% | 0% | 11% | 0% | 0 | ✅ |
 | regex-baseline | repo | 77% | 38% | 51% | 31% | 38% | 67% | 40% | 7 | — |
 | codeql | 2.27.7 · experimental crypto inventory | 81% | 36% | 50% | 28% | 62% | 67% | 0% | 0 | — |

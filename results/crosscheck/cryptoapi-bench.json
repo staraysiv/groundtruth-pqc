@@ -833,6 +833,23 @@
         "InsecureAsymmetricCipherABMCCase1",
         "InsecureAsymmetricCipherBBCase1"
       ]
+    },
+    "pqblocks-scan": {
+      "version": "0.1.0",
+      "hits": [
+        "BrokenHashABICase1",
+        "BrokenHashABICase10",
+        "BrokenHashABICase2",
+        "BrokenHashABICase5",
+        "BrokenHashABICase6",
+        "BrokenHashABICase9",
+        "BrokenHashABMCCase1",
+        "BrokenHashABMCCase2",
+        "BrokenHashABSCase1",
+        "BrokenHashABSCase2",
+        "BrokenHashBBCase1",
+        "BrokenHashBBCase2"
+      ]
     }
   }
 }

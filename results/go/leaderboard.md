@@ -1,11 +1,12 @@
 # Leaderboard: Go
 
-Corpus `0425f4ff1541` · 51 cases, 56 labelled assets · run 2026-12-17T22:32:43Z
+Corpus `0425f4ff1541` · 51 cases, 56 labelled assets · run 2026-12-18T00:23:54Z
 
 | Scanner | Version | Precision | Recall | F1 | direct recall | alias recall | wrapper recall | runtime-config recall | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
 | cryptoscan | 1.5.0 | 86% | 57% | 69% | 55% | 83% | 50% | 50% | 0 | ✅ |
 | cipherscope | 0.3.0 | 100% | 45% | 62% | 50% | 17% | 67% | 0% | 0 | — |
+| pqblocks-scan | 0.1.0 | 83% | 45% | 58% | 42% | 67% | 50% | 25% | 5 | ✅ |
 | oqs-scanner | v2.2.1 · ast-grep 0.51.4 | 100% | 34% | 51% | 45% | 0% | 17% | 0% | 0 | ✅ |
 | pqc-cbom-scan | 0.3.0 · `29c5aa6` | 82% | 32% | 46% | 25% | 67% | 50% | 25% | 4 | ✅ |
 | regex-baseline | repo | 70% | 34% | 46% | 25% | 67% | 67% | 25% | 4 | — |

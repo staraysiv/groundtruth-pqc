@@ -1,9 +1,10 @@
 # Leaderboard: C
 
-Corpus `0425f4ff1541` · 87 cases, 93 labelled assets · run 2026-12-17T22:32:48Z
+Corpus `0425f4ff1541` · 87 cases, 93 labelled assets · run 2026-12-18T00:24:00Z
 
 | Scanner | Version | Precision | Recall | F1 | direct recall | alias recall | wrapper recall | runtime-config recall | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
+| pqblocks-scan | 0.1.0 | 79% | 40% | 53% | 40% | 62% | 18% | 50% | 6 | ✅ |
 | cipherscope | 0.3.0 | 100% | 31% | 48% | 36% | 38% | 9% | 0% | 0 | — |
 | oqs-scanner | v2.2.1 · ast-grep 0.51.4 | 100% | 22% | 35% | 27% | 0% | 9% | 0% | 0 | ✅ |
 | cryptoscan | 1.5.0 | 91% | 22% | 35% | 19% | 25% | 18% | 75% | 2 | ✅ |

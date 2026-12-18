@@ -1,0 +1,891 @@
+{
+  "scanner": "pqblocks-scan",
+  "version": "0.1.0",
+  "score": {
+    "overall": {
+      "tp": 25,
+      "fp": 5,
+      "fn": 31,
+      "precision": 0.8333333333333334,
+      "recall": 0.44642857142857145,
+      "f1": 0.5813953488372092
+    },
+    "categories": {
+      "direct": {
+        "tp": 17,
+        "fp": 0,
+        "fn": 23,
+        "precision": 1.0,
+        "recall": 0.425,
+        "f1": 0.5964912280701754
+      },
+      "alias": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "wrapper": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "runtime-config": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "negative": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "cases": [
+      {
+        "case": "d01_rsa_keygen",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@go/d01_rsa_keygen/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d02_ecdsa_p256",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d03_ed25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d04_x25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d05_md5",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d06_sha1",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d07_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@go/d07_aes_gcm/main.go:14"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d08_sha256",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d09_hmac_sha256",
+        "category": "direct",
+        "tp": 1,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HMAC@go/d09_hmac_sha256/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d10_triple_des",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "3DES@go/d10_triple_des/main.go:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d11_des",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "DES@go/d11_des/main.go:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d12_rc4",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RC4@go/d12_rc4/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d13_ml_kem",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@go/d13_ml_kem/main.go:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d14_ml_dsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d15_sha3",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SHA3@go/d15_sha3/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d16_pbkdf2",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "PBKDF2@go/d16_pbkdf2/main.go:14"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d17_hkdf",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HKDF@go/d17_hkdf/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d18_hpke_hybrid",
+        "category": "direct",
+        "tp": 3,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d19_rsa_oaep",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "RSA@go/d19_rsa_oaep/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d20_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "DSA@go/d20_dsa/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d21_ecdh_p256",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@go/d21_ecdh_p256/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d22_x_chacha20poly1305",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@go/d22_x_chacha20poly1305/main.go:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d23_x_argon2id",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ARGON2@go/d23_x_argon2id/main.go:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d24_x_bcrypt",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "BCRYPT@go/d24_x_bcrypt/main.go:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d25_x_scrypt",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SCRYPT@go/d25_x_scrypt/main.go:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d26_x_nacl_box",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@go/d26_x_nacl_box/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d27_x_nacl_sign",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@go/d27_x_nacl_sign/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d28_x_curve25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d29_x_blowfish",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "BLOWFISH@go/d29_x_blowfish/main.go:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d30_x_md4",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "MD4@go/d30_x_md4/main.go:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d31_x_ssh_kex",
+        "category": "direct",
+        "tp": 4,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "DH@go/d31_x_ssh_kex/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d32_x_ssh_hostkey",
+        "category": "direct",
+        "tp": 1,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "MD5@go/d32_x_ssh_hostkey/main.go:19"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a01_import_alias",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a02_dot_import",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a03_crypto_hash_const",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a04_func_value",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a05_x_import_alias",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SCRYPT@go/a05_x_import_alias/main.go:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a06_ssh_cipher_literal",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@go/a06_ssh_cipher_literal/main.go:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w01_dispatch_map",
+        "category": "wrapper",
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w02_helper_file",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EC@go/w02_helper_file/signer.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w03_hash_param",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "w04_struct_field",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "DES@go/w04_struct_field/main.go:14"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w05_x_hasher_func",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "MD4@go/w05_x_hasher_func/main.go:17"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c01_env_hpke_kem",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@go/c01_env_hpke_kem/main.go:13"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c02_json_config",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@go/c02_json_config/config.json:3"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c03_env_ssh_kex",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "DH@go/c03_env_ssh_kex/main.go:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "n01_comment",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 1,
+        "misses": [],
+        "false_positives": [
+          "MD5@go/n01_comment/main.go:9"
+        ]
+      },
+      {
+        "case": "n02_log_string",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 2,
+        "misses": [],
+        "false_positives": [
+          "SHA1@go/n02_log_string/main.go:9",
+          "AES@go/n02_log_string/main.go:10"
+        ]
+      },
+      {
+        "case": "n03_misleading_names",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 2,
+        "misses": [],
+        "false_positives": [
+          "SHA2@go/n03_misleading_names/main.go:13",
+          "SHA2@go/n03_misleading_names/main.go:21"
+        ]
+      },
+      {
+        "case": "n04_rand_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n05_x_unused_names",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      }
+    ],
+    "unclassified_findings": 0,
+    "redundant_findings": 15,
+    "out_of_corpus_findings": 0,
+    "cbom": {
+      "valid": true,
+      "errors": 0,
+      "first_error": null
+    }
+  },
+  "findings": [
+    {
+      "file": "go/a01_import_alias/main.go",
+      "line": 4,
+      "family": "SHA-1",
+      "raw_rule": "SHA-1"
+    },
+    {
+      "file": "go/a02_dot_import/main.go",
+      "line": 4,
+      "family": "MD5",
+      "raw_rule": "MD5"
+    },
+    {
+      "file": "go/a03_crypto_hash_const/main.go",
+      "line": 5,
+      "family": "SHA-1",
+      "raw_rule": "SHA-1"
+    },
+    {
+      "file": "go/a03_crypto_hash_const/main.go",
+      "line": 11,
+      "family": "SHA-1",
+      "raw_rule": "SHA-1"
+    },
+    {
+      "file": "go/a04_func_value/main.go",
+      "line": 4,
+      "family": "MD5",
+      "raw_rule": "MD5"
+    },
+    {
+      "file": "go/a04_func_value/main.go",
+      "line": 9,
+      "family": "MD5",
+      "raw_rule": "MD5"
+    },
+    {
+      "file": "go/c03_env_ssh_kex/main.go",
+      "line": 12,
+      "family": "SHA-1",
+      "raw_rule": "SHA-1"
+    },
+    {
+      "file": "go/d02_ecdsa_p256/main.go",
+      "line": 11,
+      "family": "ECDSA-P256",
+      "raw_rule": "ECDSA-P256"
+    },
+    {
+      "file": "go/d03_ed25519/main.go",
+      "line": 4,
+      "family": "ED25519",
+      "raw_rule": "ED25519"
+    },
+    {
+      "file": "go/d03_ed25519/main.go",
+      "line": 10,
+      "family": "ED25519",
+      "raw_rule": "ED25519"
+    },
+    {
+      "file": "go/d03_ed25519/main.go",
+      "line": 14,
+      "family": "ED25519",
+      "raw_rule": "ED25519"
+    },
+    {
+      "file": "go/d04_x25519/main.go",
+      "line": 10,
+      "family": "X25519",
+      "raw_rule": "X25519"
+    },
+    {
+      "file": "go/d05_md5/main.go",
+      "line": 4,
+      "family": "MD5",
+      "raw_rule": "MD5"
+    },
+    {
+      "file": "go/d05_md5/main.go",
+      "line": 10,
+      "family": "MD5",
+      "raw_rule": "MD5"
+    },
+    {
+      "file": "go/d06_sha1/main.go",
+      "line": 4,
+      "family": "SHA-1",
+      "raw_rule": "SHA-1"
+    },
+    {
+      "file": "go/d06_sha1/main.go",
+      "line": 10,
+      "family": "SHA-1",
+      "raw_rule": "SHA-1"
+    },
+    {
+      "file": "go/d08_sha256/main.go",
+      "line": 4,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/d08_sha256/main.go",
+      "line": 10,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/d09_hmac_sha256/main.go",
+      "line": 5,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/d09_hmac_sha256/main.go",
+      "line": 11,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/d14_ml_dsa/main.go",
+      "line": 10,
+      "family": "ML-DSA-65",
+      "raw_rule": "ML-DSA-65"
+    },
+    {
+      "file": "go/d16_pbkdf2/main.go",
+      "line": 6,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/d16_pbkdf2/main.go",
+      "line": 14,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/d17_hkdf/main.go",
+      "line": 5,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/d17_hkdf/main.go",
+      "line": 11,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/d18_hpke_hybrid/main.go",
+      "line": 10,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "go/d18_hpke_hybrid/main.go",
+      "line": 10,
+      "family": "X25519",
+      "raw_rule": "X25519"
+    },
+    {
+      "file": "go/d18_hpke_hybrid/main.go",
+      "line": 15,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/d18_hpke_hybrid/main.go",
+      "line": 15,
+      "family": "AES-256",
+      "raw_rule": "AES-256"
+    },
+    {
+      "file": "go/d19_rsa_oaep/main.go",
+      "line": 6,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/d19_rsa_oaep/main.go",
+      "line": 10,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/d28_x_curve25519/main.go",
+      "line": 12,
+      "family": "X25519",
+      "raw_rule": "X25519"
+    },
+    {
+      "file": "go/d31_x_ssh_kex/main.go",
+      "line": 11,
+      "family": "SHA-1",
+      "raw_rule": "SHA-1"
+    },
+    {
+      "file": "go/d31_x_ssh_kex/main.go",
+      "line": 11,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "go/d31_x_ssh_kex/main.go",
+      "line": 11,
+      "family": "X25519",
+      "raw_rule": "X25519"
+    },
+    {
+      "file": "go/d31_x_ssh_kex/main.go",
+      "line": 12,
+      "family": "AES-256",
+      "raw_rule": "AES-256"
+    },
+    {
+      "file": "go/d32_x_ssh_hostkey/main.go",
+      "line": 4,
+      "family": "ED25519",
+      "raw_rule": "ED25519"
+    },
+    {
+      "file": "go/d32_x_ssh_hostkey/main.go",
+      "line": 11,
+      "family": "ED25519",
+      "raw_rule": "ED25519"
+    },
+    {
+      "file": "go/n01_comment/main.go",
+      "line": 9,
+      "family": "MD5",
+      "raw_rule": "MD5"
+    },
+    {
+      "file": "go/n02_log_string/main.go",
+      "line": 9,
+      "family": "SHA-1",
+      "raw_rule": "SHA-1"
+    },
+    {
+      "file": "go/n02_log_string/main.go",
+      "line": 10,
+      "family": "AES-256",
+      "raw_rule": "AES-256"
+    },
+    {
+      "file": "go/n03_misleading_names/main.go",
+      "line": 13,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/n03_misleading_names/main.go",
+      "line": 21,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/w01_dispatch_map/main.go",
+      "line": 4,
+      "family": "MD5",
+      "raw_rule": "MD5"
+    },
+    {
+      "file": "go/w01_dispatch_map/main.go",
+      "line": 5,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/w01_dispatch_map/main.go",
+      "line": 12,
+      "family": "MD5",
+      "raw_rule": "MD5"
+    },
+    {
+      "file": "go/w01_dispatch_map/main.go",
+      "line": 13,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "go/w03_hash_param/main.go",
+      "line": 5,
+      "family": "SHA-1",
+      "raw_rule": "SHA-1"
+    },
+    {
+      "file": "go/w03_hash_param/main.go",
+      "line": 17,
+      "family": "SHA-1",
+      "raw_rule": "SHA-1"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T22:29:25Z",
+  "timestamp": "2026-12-18T00:20:48Z",
   "corpus_sha256": "0425f4ff15419a0d5d2199a4539b3745e1d03ef8a112956c18b43b3a6ad057ce",
   "language": "java",
   "cases": 70,
@@ -17,6 +17,7 @@
     "pqswitch": "1.0.10",
     "qcbom-scanner": "0.1.1",
     "pqc-cbom-scan": "0.3.0 \u00b7 `29c5aa6`",
-    "torvon": "0.1.2"
+    "torvon": "0.1.2",
+    "pqblocks-scan": "0.1.0"
   }
 }
