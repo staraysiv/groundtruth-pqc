@@ -1,6 +1,6 @@
 # groundtruth-pqc
 
-![status](https://img.shields.io/badge/status-v0.22-orange)
+![status](https://img.shields.io/badge/status-v0.23-orange)
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 An accuracy benchmark for tools that find cryptography in source code and report it as a CycloneDX CBOM. It has 318 hand-labelled test programs in Python, Java, Go and C, and the scores of 13 scanners on them.
@@ -314,7 +314,7 @@ CBOMkit, cryptosweep and Torvon run in Docker with `--network none`, at pinned v
 
 ## Status
 
-v0.22 has 318 cases and 326 labelled assets in four languages, 13 scanners scored, the CryptoAPI-Bench cross-check, the local app and the CI gate. The git log and the [releases](https://github.com/staraysiv/groundtruth-pqc/releases) record what each version added. Next: more C and Go libraries, and binaries. TLS endpoint scanning is out of scope; [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) covers it.
+v0.23 has 318 cases and 326 labelled assets in four languages, 13 scanners scored, the CryptoAPI-Bench cross-check, the local app and the CI gate. The git log and the [releases](https://github.com/staraysiv/groundtruth-pqc/releases) record what each version added. Next: more C and Go libraries, and binaries. TLS endpoint scanning is out of scope; [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) covers it.
 
 ## Contributing
 
