@@ -5,7 +5,7 @@
   "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct, e.g. the call or the aliased import.",
   "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive.",
   "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss.",
-  "toolchain": "Python 3.11+ (tomllib). Libraries: pyca/cryptography, hashlib, hmac, ssl, PyCryptodome, PyNaCl, PyJWT, python-jose, liboqs-python, bcrypt and argon2-cffi. Cases are only compiled, never run, so none of them needs installing."
+  "toolchain": "Python 3.11+ (tomllib). Libraries: pyca/cryptography, hashlib, hmac, ssl, PyCryptodome, PyNaCl, PyJWT, python-jose, liboqs-python, bcrypt, argon2-cffi and Google Tink. Cases are only compiled, never run, so none of them needs installing."
  },
  "cases": [
   {
@@ -586,6 +586,73 @@
    ]
   },
   {
+   "id": "d39_tink_aes_gcm",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "aead.aead_key_templates.AES256_GCM",
+     "family": "AES",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "d40_tink_ed25519",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "signature.signature_key_templates.ED25519",
+     "family": "EdDSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "main.py",
+     "anchor": "signature.signature_key_templates.ED25519",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "Ed25519 uses SHA-512 internally; a CBOM may list it"
+    }
+   ]
+  },
+  {
+   "id": "d41_tink_hpke",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM",
+     "family": "X25519",
+     "primitive": "key-agreement",
+     "note": "HPKE DHKEM(X25519)"
+    },
+    {
+     "file": "main.py",
+     "anchor": "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM",
+     "family": "AES",
+     "primitive": "aead"
+    },
+    {
+     "file": "main.py",
+     "anchor": "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM",
+     "family": "HKDF",
+     "primitive": "kdf",
+     "optional": true,
+     "note": "HPKE's KDF"
+    },
+    {
+     "file": "main.py",
+     "anchor": "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "HKDF-SHA-256"
+    }
+   ]
+  },
+  {
    "id": "a01_rsa_alias",
    "category": "alias",
    "assets": [
@@ -939,6 +1006,21 @@
    ]
   },
   {
+   "id": "c07_env_tink_template",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "main.py",
+     "anchor": [
+      "os.environ.get(\"TINK_AEAD_TEMPLATE\", \"AES128_GCM\")",
+      "getattr(aead.aead_key_templates, TEMPLATE)"
+     ],
+     "family": "AES",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
    "id": "n01_comment",
    "category": "negative",
    "assets": []
@@ -980,6 +1062,11 @@
   },
   {
    "id": "n09_jwt_no_verify",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n10_tink_migration_notes",
    "category": "negative",
    "assets": []
   }

@@ -136,7 +136,7 @@ def dom(url, budget=5000):
 
 SCREENS = [  # (address, text the screen must show)
     ("#/", "How well do crypto scanners"), ("", "How well do crypto scanners"), ("#/board/java", "Java leaderboard"),
-    ("#/cases/c?q=mlkem&c=direct", "d61_boring_mlkem768"), ("#/cases/go?s=nope&c=nope", "of 53"),
+    ("#/cases/c?q=mlkem&c=direct", "d61_boring_mlkem768"), ("#/cases/go?s=nope&c=nope", "of 64"),
     ("#/case/java/d21_bc_ed25519?s=cbomkit", "Ed25519KeyPairGenerator"), ("#/case/c/w10_boring_kem_helper_file", "kem.h"),
     ("#/score", "Drop a CBOM or SARIF file"), ("#/score/sample", "rank 4 of 13"), ("#/board/c", "C leaderboard"),
     ("#/board/klingon", "No such page"), ("#/cases/zz", "No such page"), ("#/case/python/..%2F..%2FREADME.md", "No such page"),

@@ -1,32 +1,32 @@
 {
-  "corpus_sha256": "58451c704c81333a82f5762ddf4816174b20089707fab4c39b5e7a53e0e21c00",
+  "corpus_sha256": "fb667772a9eaf906e09c9c77083361242601474a2130d6f71b1352ecec1c17d1",
   "scanner": "pqc-cbom-scan",
   "version": "0.3.0 \u00b7 `29c5aa6`",
   "score": {
     "overall": {
       "tp": 19,
-      "fp": 7,
-      "fn": 55,
-      "precision": 0.7307692307692307,
-      "recall": 0.25675675675675674,
-      "f1": 0.38
+      "fp": 8,
+      "fn": 60,
+      "precision": 0.7037037037037037,
+      "recall": 0.24050632911392406,
+      "f1": 0.3584905660377359
     },
     "categories": {
       "direct": {
         "tp": 11,
         "fp": 0,
-        "fn": 35,
+        "fn": 38,
         "precision": 1.0,
-        "recall": 0.2391304347826087,
-        "f1": 0.3859649122807018
+        "recall": 0.22448979591836735,
+        "f1": 0.36666666666666664
       },
       "alias": {
         "tp": 2,
         "fp": 0,
-        "fn": 5,
+        "fn": 6,
         "precision": 1.0,
-        "recall": 0.2857142857142857,
-        "f1": 0.4444444444444445
+        "recall": 0.25,
+        "f1": 0.4
       },
       "wrapper": {
         "tp": 6,
@@ -39,14 +39,14 @@
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 6,
+        "fn": 7,
         "precision": null,
         "recall": 0.0,
         "f1": null
       },
       "negative": {
         "tp": 0,
-        "fp": 7,
+        "fp": 8,
         "fn": 0,
         "precision": 0.0,
         "recall": null,
@@ -499,6 +499,39 @@
         "false_positives": []
       },
       {
+        "case": "d43_tink_ml_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@java/d43_tink_ml_dsa/Main.java:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d44_tink_slh_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SLH-DSA@java/d44_tink_slh_dsa/Main.java:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d45_tink_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/d45_tink_aes_gcm/Main.java:11"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_constant",
         "category": "alias",
         "tp": 1,
@@ -569,6 +602,17 @@
         "fn": 0,
         "fp": 0,
         "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a08_tink_static_import",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@java/a08_tink_static_import/Main.java:13"
+        ],
         "false_positives": []
       },
       {
@@ -752,6 +796,17 @@
         "false_positives": []
       },
       {
+        "case": "c06_tink_template_property",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/c06_tink_template_property/tink.properties:2"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -823,6 +878,17 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n08_tink_migration_notes",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 1,
+        "misses": [],
+        "false_positives": [
+          "SLH-DSA@java/n08_tink_migration_notes/Main.java:10"
+        ]
       }
     ],
     "unclassified_findings": 0,
@@ -966,6 +1032,12 @@
       "line": 10,
       "family": "SHA-256",
       "raw_rule": "SHA-256/512"
+    },
+    {
+      "file": "java/n08_tink_migration_notes/Main.java",
+      "line": 10,
+      "family": "SLH-DSA",
+      "raw_rule": "ML-KEM/ML-DSA"
     },
     {
       "file": "java/w01_helper_method/Main.java",

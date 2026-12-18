@@ -1,45 +1,45 @@
 {
-  "corpus_sha256": "8461b0f6d0d5cdb80861399deee5cc4a8c5f64c5430987b48e277f5a2bdba99d",
+  "corpus_sha256": "f4a7938a2f44234c866cd904d5c4fede6a9a33331b2e35dfc0b305dfd289419b",
   "scanner": "cipherscope",
   "version": "0.3.0",
   "score": {
     "overall": {
-      "tp": 25,
+      "tp": 27,
       "fp": 0,
-      "fn": 33,
+      "fn": 43,
       "precision": 1.0,
-      "recall": 0.43103448275862066,
-      "f1": 0.6024096385542169
+      "recall": 0.38571428571428573,
+      "f1": 0.5567010309278351
     },
     "categories": {
       "direct": {
-        "tp": 20,
+        "tp": 22,
         "fp": 0,
-        "fn": 20,
+        "fn": 27,
         "precision": 1.0,
-        "recall": 0.5,
-        "f1": 0.6666666666666666
+        "recall": 0.4489795918367347,
+        "f1": 0.6197183098591549
       },
       "alias": {
         "tp": 1,
         "fp": 0,
-        "fn": 5,
+        "fn": 6,
         "precision": 1.0,
-        "recall": 0.16666666666666666,
-        "f1": 0.2857142857142857
+        "recall": 0.14285714285714285,
+        "f1": 0.25
       },
       "wrapper": {
         "tp": 4,
         "fp": 0,
-        "fn": 2,
+        "fn": 3,
         "precision": 1.0,
-        "recall": 0.6666666666666666,
-        "f1": 0.8
+        "recall": 0.5714285714285714,
+        "f1": 0.7272727272727273
       },
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 6,
+        "fn": 7,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -377,6 +377,81 @@
         "false_positives": []
       },
       {
+        "case": "d33_circl_ml_kem",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d34_circl_ml_dsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d35_circl_hybrid_kem",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@go/d35_circl_hybrid_kem/main.go:10",
+          "X25519@go/d35_circl_hybrid_kem/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d36_circl_ed448",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@go/d36_circl_ed448/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d37_tink_ml_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@go/d37_tink_ml_dsa/main.go:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d38_tink_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@go/d38_tink_aes_gcm/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d39_tink_hpke",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "X25519@go/d39_tink_hpke/main.go:11",
+          "AES@go/d39_tink_hpke/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_import_alias",
         "category": "alias",
         "tp": 0,
@@ -441,6 +516,17 @@
         "false_positives": []
       },
       {
+        "case": "a07_circl_alias",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@go/a07_circl_alias/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "w01_dispatch_map",
         "category": "wrapper",
         "tp": 2,
@@ -486,6 +572,17 @@
         "fp": 0,
         "misses": [
           "MD4@go/w05_x_hasher_func/main.go:17"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "w06_mlkem_helper",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@go/w06_mlkem_helper/kem.go:7"
         ],
         "false_positives": []
       },
@@ -536,6 +633,17 @@
         "false_positives": []
       },
       {
+        "case": "c05_env_circl_kem",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@go/c05_env_circl_kem/main.go:13"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -582,6 +690,15 @@
       },
       {
         "case": "n06_subtle_hex_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n07_pq_names",
         "category": "negative",
         "tp": 0,
         "fn": 0,
@@ -743,6 +860,18 @@
       "file": "go/d32_x_ssh_hostkey/main.go",
       "line": 11,
       "family": "Ed25519",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "go/d33_circl_ml_kem/main.go",
+      "line": 11,
+      "family": "ML-KEM-768",
+      "raw_rule": "keyexchange"
+    },
+    {
+      "file": "go/d34_circl_ml_dsa/main.go",
+      "line": 11,
+      "family": "ML-DSA-65",
       "raw_rule": "signature"
     },
     {

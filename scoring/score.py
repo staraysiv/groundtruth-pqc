@@ -187,7 +187,7 @@ def score(findings, cases):
     # A second finding of an algorithm already credited in the same file (e.g. the import line
     # as well as the call) is redundant for an inventory, not wrong: it is neither TP nor FP.
     credited = {(clean[i]["file"], clean[i]["family"]) for i in used}
-    stray_fp = redundant = 0
+    outside = redundant = 0
     for i, f in enumerate(clean):
         if i in used:
             continue
@@ -195,8 +195,8 @@ def score(findings, cases):
             redundant += 1
             continue
         c = _case_of(f["file"], cases)
-        if c is None:
-            stray_fp += 1
+        if c is None:  # e.g. a dependency in go.mod: no case labels it, so it isn't scored (as in the gate)
+            outside += 1
             continue
         by_id[c["id"]]["fp"] += 1
         by_id[c["id"]]["false_positives"].append(f"{f['family']}@{f['file']}:{f['line']}")
@@ -207,10 +207,9 @@ def score(findings, cases):
         for m in ("tp", "fp", "fn"):
             k[m] += d[m]
     overall = {m: sum(k[m] for k in cats.values()) for m in ("tp", "fp", "fn")}
-    overall["fp"] += stray_fp
     return {"overall": _rates(overall), "categories": {k: _rates(v) for k, v in cats.items()},
             "cases": detail, "unclassified_findings": unclassified, "redundant_findings": redundant,
-            "out_of_corpus_findings": stray_fp}
+            "out_of_corpus_findings": outside}
 
 
 def _rates(k):

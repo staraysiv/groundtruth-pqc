@@ -38,7 +38,7 @@ python3 -m app        # opens http://127.0.0.1:8765; --port to change it, --no-b
 
 1. **Overview.** F1 for every scanner in every language, as a chart per language and as one table, plus the cross-check.
 2. **Leaderboards** (sidebar). Precision, recall, recall per category, false alarms on negative cases and CBOM validity for one language. Click a column header to sort; *Export CSV* downloads the table as you see it.
-3. **Cases** (sidebar). All 296 test programs. Filter by algorithm, category or language; "Found by" shows how many scanners found each one. Open a case to see its source with the answer key's lines highlighted, and pick a scanner on the left to see what it reported on each line (green: matched an asset, red: false alarm, amber: a name that maps to no algorithm) and what it missed.
+3. **Cases** (sidebar). All 318 test programs. Filter by algorithm, category or language; "Found by" shows how many scanners found each one. Open a case to see its source with the answer key's lines highlighted, and pick a scanner on the left to see what it reported on each line (green: matched an asset, red: false alarm, amber: a name that maps to no algorithm) and what it missed.
 4. **Score history** (sidebar). Each scanner's F1 at every benchmark release that changed its result, from the git history of `results/`, and your own scanner's gate runs with `python3 -m app --gate-history FILE` (written by `python3 -m scoring.gate --history FILE`). Every move says why: the answer key changed (and by how many cases), the scanner changed, your commit, or none of these, with the assets it stopped or started finding, each linked to its case.
 5. **Score your scanner.** Run your scanner on `corpus/` (or `corpus/<lang>/`), save its CycloneDX CBOM or SARIF output, and drop the file on the page. You get precision, recall and F1, the rank it would take on the leaderboard, and the result for every case, exportable as CSV. *Try a sample CBOM* shows the flow with PQBlocks cbom-scanner's output.
 6. **Search** from any screen: press `/` or Ctrl+K (⌘K on a Mac) and type a case, an algorithm such as ML-KEM, or a scanner.
@@ -98,7 +98,7 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
 | Wrapper and alias cases | ✅ dedicated categories | — | partial | — |
 | Negative cases | ✅ dedicated category | — | — | — |
 | Independent of the tools scored | ✅ | ✅ | ✅ | — self-reported |
-| Maturity | working: 296 cases, 13 scanners scored, results reproducible | ✅ released dataset | ✅ established (2019) | varies |
+| Maturity | working: 318 cases, 13 scanners scored, results reproducible | ✅ released dataset | ✅ established (2019) | varies |
 
 ## A look around
 
@@ -118,59 +118,59 @@ An honest comparison. These projects are good at what they do; groundtruth-pqc c
 <!-- summary -->
 | Scanner | Python | Java | Go | C | CryptoAPI-Bench (67) |
 |---|---:|---:|---:|---:|---:|
-| CryptoScan (CSNP) | **74%** | 50% | **67%** | 35% | 37 |
-| PQBlocks cbom-scanner | 57% | 46% | 57% | **59%** | 12 |
-| cipherscope | 60% | 39% | 60% | 42% | 18 |
-| Open Quantum Secure (oqs-scanner) | 53% | 47% | 49% | 31% | 22 |
-| pqc-cbom-scan | 67% | 38% | 45% | 27% | 29 |
-| regex baseline | 49% | 33% | 45% | 25% | 29 |
-| CodeQL | 48% | 51% | — | 28% | **51** |
-| cryptosweep | 44% | 24% | 41% | — | 11 |
-| CBOMkit | 23% | **70%** | — | — | 42 |
-| Torvon | — | 67% | — | — | 40 |
-| Semgrep CE | 27% | 13% | 18% | — | 8 |
-| PQSwitch | 14% | 5% | 29% | 5% | 10 |
-| qcbom-scanner | 14% | 13% | 13% | — | 5 |
+| CryptoScan (CSNP) | **72%** | 52% | **66%** | 35% | 37 |
+| PQBlocks cbom-scanner | 57% | 46% | 60% | **59%** | 12 |
+| cipherscope | 58% | 37% | 56% | 42% | 18 |
+| pqc-cbom-scan | 64% | 36% | 48% | 27% | 29 |
+| Open Quantum Secure (oqs-scanner) | 51% | 45% | 48% | 31% | 22 |
+| regex baseline | 48% | 32% | 39% | 25% | 29 |
+| CodeQL | 46% | 49% | — | 28% | **51** |
+| cryptosweep | 42% | 22% | 35% | — | 11 |
+| CBOMkit | 21% | **67%** | — | — | 42 |
+| Torvon | — | 64% | — | — | 40 |
+| Semgrep CE | 25% | 12% | 16% | — | 8 |
+| PQSwitch | 14% | 5% | 25% | 5% | 10 |
+| qcbom-scanner | 13% | 12% | 11% | — | 5 |
 <!-- /summary -->
 
 <details>
-<summary><b>Leaderboard: Java</b> (73 cases, 74 labelled assets; standard JCA, Bouncy Castle 1.87, Spring Security Crypto and three JWT libraries)</summary>
+<summary><b>Leaderboard: Java</b> (79 cases, 79 labelled assets; standard JCA, Bouncy Castle 1.87, Spring Security Crypto, three JWT libraries and Google Tink 1.24, including ML-DSA and SLH-DSA)</summary>
 
-| Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM | JCA | Bouncy Castle | Spring + JWT |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CBOMkit | action v2.4.0 | 100% | 54% | 70% | 61% | 86% | 40% | 0% | 0 | ✅ | 26/39 | 14/17 | 0/18 |
-| Torvon | 0.1.2 | 100% | 50% | 67% | 63% | 71% | 20% | 0% | 0 | ✅ | 20/39 | 16/17 | 1/18 |
-| CodeQL + Java crypto inventory slices | 2.27.7 | 93% | 35% | 51% | 24% | 43% | 53% | 67% | 0 | — | 25/39 | 1/17 | 0/18 |
-| CryptoScan (CSNP) | 1.5.0 | 79% | 36% | 50% | 33% | 43% | 47% | 33% | 2 | ✅ | 22/39 | 5/17 | 0/18 |
-| Open Quantum Secure (oqs-scanner) | v2.2.1 · ast-grep 0.51.4 | 100% | 31% | 47% | 46% | 0% | 7% | 17% | 0 | ✅ | 17/39 | 1/17 | 5/18 |
-| PQBlocks cbom-scanner | 0.1.0 | 74% | 34% | 46% | 33% | 29% | 47% | 17% | 9 | ✅ | 17/39 | 8/17 | 0/18 |
-| cipherscope | 0.3.0 | 95% | 24% | 39% | 28% | 29% | 13% | 17% | 0 | — | 17/39 | 1/17 | 0/18 |
-| pqc-cbom-scan | 0.3.0 · `29c5aa6` | 73% | 26% | 38% | 24% | 29% | 40% | 0% | 7 | ✅ | 17/39 | 0/17 | 2/18 |
-| regex baseline | this repo | 73% | 22% | 33% | 17% | 29% | 33% | 17% | 6 | — | 15/39 | 1/17 | 0/18 |
-| cryptosweep | 0.2.0 · `57e542a` | 100% | 14% | 24% | 20% | 14% | 0% | 0% | 0 | ✅ | 10/39 | 0/17 | 0/18 |
-| qcbom-scanner | 0.1.1 | 100% | 7% | 13% | 11% | 0% | 0% | 0% | 0 | ❌ 11 errors | 4/39 | 1/17 | 0/18 |
-| Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 100% | 7% | 13% | 9% | 14% | 0% | 0% | 0 | — | 5/39 | 0/17 | 0/18 |
-| PQSwitch | 1.0.10 | 100% | 3% | 5% | 4% | 0% | 0% | 0% | 0 | — | 2/39 | 0/17 | 0/18 |
+| Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM | JCA | Bouncy Castle | Spring + JWT | Tink |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CBOMkit | action v2.4.0 | 100% | 51% | 67% | 57% | 75% | 40% | 0% | 0 | ✅ | 26/39 | 14/17 | 0/18 | 0/5 |
+| Torvon | 0.1.2 | 100% | 47% | 64% | 59% | 62% | 20% | 0% | 0 | ✅ | 20/39 | 16/17 | 1/18 | 0/5 |
+| CryptoScan (CSNP) | 1.5.0 | 76% | 39% | 52% | 35% | 50% | 47% | 43% | 5 | ✅ | 22/39 | 5/17 | 0/18 | 4/5 |
+| CodeQL + Java crypto inventory slices | 2.27.7 | 93% | 33% | 49% | 22% | 38% | 53% | 57% | 0 | — | 25/39 | 1/17 | 0/18 | 0/5 |
+| PQBlocks cbom-scanner | 0.1.0 | 71% | 34% | 46% | 35% | 25% | 47% | 14% | 11 | ✅ | 17/39 | 8/17 | 0/18 | 2/5 |
+| Open Quantum Secure (oqs-scanner) | v2.2.1 · ast-grep 0.51.4 | 100% | 29% | 45% | 43% | 0% | 7% | 14% | 0 | ✅ | 17/39 | 1/17 | 5/18 | 0/5 |
+| cipherscope | 0.3.0 | 95% | 23% | 37% | 27% | 25% | 13% | 14% | 0 | — | 17/39 | 1/17 | 0/18 | 0/5 |
+| pqc-cbom-scan | 0.3.0 · `29c5aa6` | 70% | 24% | 36% | 22% | 25% | 40% | 0% | 8 | ✅ | 17/39 | 0/17 | 2/18 | 0/5 |
+| regex baseline | this repo | 73% | 20% | 32% | 16% | 25% | 33% | 14% | 6 | — | 15/39 | 1/17 | 0/18 | 0/5 |
+| cryptosweep | 0.2.0 · `57e542a` | 100% | 13% | 22% | 18% | 12% | 0% | 0% | 0 | ✅ | 10/39 | 0/17 | 0/18 | 0/5 |
+| qcbom-scanner | 0.1.1 | 100% | 6% | 12% | 10% | 0% | 0% | 0% | 0 | ❌ 11 errors | 4/39 | 1/17 | 0/18 | 0/5 |
+| Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 100% | 6% | 12% | 8% | 12% | 0% | 0% | 0 | — | 5/39 | 0/17 | 0/18 | 0/5 |
+| PQSwitch | 1.0.10 | 100% | 3% | 5% | 4% | 0% | 0% | 0% | 0 | — | 2/39 | 0/17 | 0/18 | 0/5 |
 
 The last three columns split recall by library. Spring + JWT covers Spring Security Crypto 7.2.0 (bcrypt, PBKDF2, scrypt, Argon2, `Encryptors`) and jjwt 0.13.0, Auth0 java-jwt 4.6.2 and Nimbus JOSE+JWT 10.11.1 (HS256, RS256, ES256, EdDSA, JWE). A library a scanner has no rules for is a scope gap rather than a detection failure; the benchmark still scores it on the full answer key, because an inventory that misses a library misses its crypto.
 
 </details>
 
 <details>
-<summary><b>Leaderboard: Go</b> (53 cases, 58 labelled assets; Go 1.27 standard library, including ML-KEM, ML-DSA and hybrid HPKE, and golang.org/x/crypto v0.62.0)</summary>
+<summary><b>Leaderboard: Go</b> (64 cases, 70 labelled assets; Go 1.27 standard library, including ML-KEM, ML-DSA and hybrid HPKE, golang.org/x/crypto v0.62.0, Cloudflare CIRCL v1.6.5 and Google Tink v2.9.0)</summary>
 
 | Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
-| CryptoScan (CSNP) | 1.5.0 | 86% | 55% | 67% | 55% | 83% | 50% | 33% | 0 | ✅ |
-| cipherscope | 0.3.0 | 100% | 43% | 60% | 50% | 17% | 67% | 0% | 0 | — |
-| PQBlocks cbom-scanner | 0.1.0 | 83% | 43% | 57% | 42% | 67% | 50% | 17% | 5 | ✅ |
-| Open Quantum Secure (oqs-scanner) | v2.2.1 · ast-grep 0.51.4 | 100% | 33% | 49% | 45% | 0% | 17% | 0% | 0 | ✅ |
-| pqc-cbom-scan | 0.3.0 · `29c5aa6` | 82% | 31% | 45% | 25% | 67% | 50% | 17% | 4 | ✅ |
-| regex baseline | this repo | 70% | 33% | 45% | 25% | 67% | 67% | 17% | 4 | — |
-| cryptosweep | 0.2.0 · `57e542a` | 100% | 26% | 41% | 35% | 0% | 17% | 0% | 0 | ✅ |
-| PQSwitch | 1.0.10 | 100% | 17% | 29% | 10% | 67% | 33% | 0% | 0 | — |
-| Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 86% | 10% | 18% | 12% | 17% | 0% | 0% | 0 | — |
-| qcbom-scanner | 0.1.1 | 100% | 7% | 13% | 8% | 0% | 17% | 0% | 0 | ❌ 18 errors |
+| CryptoScan (CSNP) | 1.5.0 | 84% | 54% | 66% | 51% | 86% | 57% | 43% | 2 | ✅ |
+| PQBlocks cbom-scanner | 0.1.0 | 79% | 49% | 60% | 51% | 57% | 43% | 29% | 9 | ✅ |
+| cipherscope | 0.3.0 | 100% | 39% | 56% | 45% | 14% | 57% | 0% | 0 | — |
+| pqc-cbom-scan | 0.3.0 · `29c5aa6` | 80% | 34% | 48% | 27% | 71% | 57% | 29% | 6 | ✅ |
+| Open Quantum Secure (oqs-scanner) | v2.2.1 · ast-grep 0.51.4 | 100% | 31% | 48% | 41% | 0% | 29% | 0% | 0 | ✅ |
+| regex baseline | this repo | 70% | 27% | 39% | 20% | 57% | 57% | 14% | 4 | — |
+| cryptosweep | 0.2.0 · `57e542a` | 100% | 21% | 35% | 29% | 0% | 14% | 0% | 0 | ✅ |
+| PQSwitch | 1.0.10 | 100% | 14% | 25% | 8% | 57% | 29% | 0% | 0 | — |
+| Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 86% | 9% | 16% | 10% | 14% | 0% | 0% | 0 | — |
+| qcbom-scanner | 0.1.1 | 100% | 6% | 11% | 6% | 0% | 14% | 0% | 0 | ❌ 18 errors |
 | CBOMkit | action v2.4.0 | no Go support | | | | | | | | |
 | CodeQL | 2.27.7 | no Go crypto query | | | | | | | | |
 | Torvon | 0.1.2 | no Go support | | | | | | | | |
@@ -214,22 +214,22 @@ CodeQL runs its experimental `cpp/quantum-readiness/cbom/all-cryptographic-algor
 </details>
 
 <details>
-<summary><b>Leaderboard: Python</b> (69 cases, 63 labelled assets; pyca/cryptography, hashlib, ssl, PyCryptodome, PyNaCl, PyJWT, python-jose, liboqs, bcrypt, argon2-cffi)</summary>
+<summary><b>Leaderboard: Python</b> (74 cases, 68 labelled assets; pyca/cryptography, hashlib, ssl, PyCryptodome, PyNaCl, PyJWT, python-jose, liboqs, bcrypt, argon2-cffi, Google Tink)</summary>
 
 | Scanner | Version | Precision | Recall | F1 | direct | alias | wrapper | runtime-config | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
-| CryptoScan (CSNP) | 1.5.0 | 91% | 62% | 74% | 62% | 50% | 78% | 50% | 3 | ✅ |
-| pqc-cbom-scan | 0.3.0 · `29c5aa6` | 85% | 56% | 67% | 42% | 50% | 89% | 100% | 6 | ✅ |
-| cipherscope | 0.3.0 | 100% | 43% | 60% | 62% | 0% | 22% | 0% | 0 | — |
-| PQBlocks cbom-scanner | 0.1.0 | 90% | 41% | 57% | 35% | 38% | 78% | 33% | 3 | ✅ |
-| Open Quantum Secure (oqs-scanner) | v2.2.1 · ast-grep 0.51.4 | 100% | 37% | 53% | 52% | 0% | 11% | 17% | 0 | ✅ |
-| regex baseline | this repo | 77% | 37% | 49% | 30% | 38% | 67% | 33% | 7 | — |
-| CodeQL + Python crypto inventory query | 2.27.7 | 79% | 35% | 48% | 28% | 62% | 67% | 0% | 0 | — |
-| cryptosweep | 0.2.0 · `57e542a` | 100% | 29% | 44% | 40% | 0% | 11% | 17% | 0 | ✅ |
-| Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 83% | 16% | 27% | 18% | 25% | 11% | 0% | 0 | — |
-| CBOMkit | action v2.4.0 | 100% | 13% | 23% | 18% | 12% | 0% | 0% | 0 | ✅ |
-| PQSwitch | 1.0.10 | 83% | 8% | 14% | 5% | 25% | 11% | 0% | 0 | — |
-| qcbom-scanner | 0.1.1 | 71% | 8% | 14% | 10% | 0% | 0% | 17% | 0 | ❌ 19 errors |
+| CryptoScan (CSNP) | 1.5.0 | 88% | 62% | 72% | 61% | 50% | 78% | 57% | 5 | ✅ |
+| pqc-cbom-scan | 0.3.0 · `29c5aa6` | 85% | 51% | 64% | 39% | 50% | 89% | 86% | 6 | ✅ |
+| cipherscope | 0.3.0 | 100% | 41% | 58% | 59% | 0% | 22% | 0% | 0 | — |
+| PQBlocks cbom-scanner | 0.1.0 | 81% | 44% | 57% | 41% | 38% | 78% | 29% | 7 | ✅ |
+| Open Quantum Secure (oqs-scanner) | v2.2.1 · ast-grep 0.51.4 | 100% | 34% | 51% | 48% | 0% | 11% | 14% | 0 | ✅ |
+| regex baseline | this repo | 77% | 35% | 48% | 30% | 38% | 67% | 29% | 7 | — |
+| CodeQL + Python crypto inventory query | 2.27.7 | 79% | 32% | 46% | 25% | 62% | 67% | 0% | 0 | — |
+| cryptosweep | 0.2.0 · `57e542a` | 100% | 26% | 42% | 36% | 0% | 11% | 14% | 0 | ✅ |
+| Semgrep CE + crypto rules | 1.189.0 · rules `bcee624` | 83% | 15% | 25% | 16% | 25% | 11% | 0% | 0 | — |
+| CBOMkit | action v2.4.0 | 100% | 12% | 21% | 16% | 12% | 0% | 0% | 0 | ✅ |
+| PQSwitch | 1.0.10 | 83% | 7% | 14% | 5% | 25% | 11% | 0% | 0 | — |
+| qcbom-scanner | 0.1.1 | 71% | 7% | 13% | 9% | 0% | 0% | 14% | 0 | ❌ 19 errors |
 | Torvon | 0.1.2 | no Python support | | | | | | | | |
 
 Recall by library:
@@ -243,6 +243,7 @@ Recall by library:
 | JWT (PyJWT, python-jose) | 7 | 0 | 5 | 0 | 0 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 1 |
 | liboqs (ML-KEM, ML-DSA) | 2 | 2 | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | bcrypt, argon2-cffi | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Google Tink | 5 | 3 | 0 | 1 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 CodeQL locates pyca/cryptography algorithms at the `import` line rather than the call; in Python an import needn't be used, so those count as misplaced.
 
@@ -376,7 +377,7 @@ CBOMkit, cryptosweep and Torvon run in Docker with `--network none`, at pinned v
 
 ## Status & roadmap
 
-groundtruth-pqc is at **v0.21**: 296 cases and 304 labelled assets across Python (pyca/cryptography, hashlib, PyCryptodome, PyNaCl, JWT libraries, liboqs), Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries), Go (standard library, `golang.org/x/crypto`) and C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS, liboqs, BoringSSL), a CryptoAPI-Bench cross-check, and thirteen scanners scored on the languages they read, with their CBOMs checked against the CycloneDX 1.6 schema, plus a local app to browse the results, follow each scanner's score history and score any scanner's CBOM or SARIF, and a CI gate (GitHub Action, GitLab template, Docker image) that fails a build when a scanner regresses, takes an organisation's own private cases, and keeps a history of its runs. Every planned item is done; the git log records how each version grew the answer key.
+groundtruth-pqc is at **v0.21**: 318 cases and 326 labelled assets across Python (pyca/cryptography, hashlib, PyCryptodome, PyNaCl, JWT libraries, liboqs, Tink), Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries, Tink), Go (standard library, `golang.org/x/crypto`, CIRCL, Tink) and C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS, liboqs, BoringSSL), a CryptoAPI-Bench cross-check, and thirteen scanners scored on the languages they read, with their CBOMs checked against the CycloneDX 1.6 schema, plus a local app to browse the results, follow each scanner's score history and score any scanner's CBOM or SARIF, and a CI gate (GitHub Action, GitLab template, Docker image) that fails a build when a scanner regresses, takes an organisation's own private cases, and keeps a history of its runs. Every planned item is done; the git log records how each version grew the answer key.
 
 Out of scope: TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) already covers.
 

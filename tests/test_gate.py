@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from scoring import gate  # noqa: E402
 
-SAMPLE = ROOT / "app" / "sample-cbom.json"  # PQBlocks on the Python cases: tp 26, fp 3, fn 37
+SAMPLE = ROOT / "app" / "sample-cbom.json"  # PQBlocks on the Python cases: tp 30, fp 7, fn 38
 
 
 def run(*args):
@@ -27,10 +27,10 @@ def main():
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
         # thresholds and exit codes: 0 pass, 1 fail, 2 unusable
-        assert run(SAMPLE, "--min-f1", "50%", "--max-false-alarms", "3", "--min-recall-for", "direct=0.3")[0] == 0
+        assert run(SAMPLE, "--min-f1", "50%", "--max-false-alarms", "7", "--min-recall-for", "direct=0.3")[0] == 0
         code, out = run(SAMPLE, "--min-recall", "50")
         assert code == 1 and "FAIL  python: recall at least 50%" in out, out
-        assert run(SAMPLE, "--max-false-alarms", "2")[0] == 1
+        assert run(SAMPLE, "--max-false-alarms", "6")[0] == 1
         assert run(t / "missing.json")[0] == 2
         assert run(SAMPLE, "--min-f1", "140%")[0] == 2
         assert run(SAMPLE, "--min-recall-for", "bogus=10%")[0] == 2

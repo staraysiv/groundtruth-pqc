@@ -20,7 +20,7 @@
  "components": [
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-0",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-0",
    "name": "MD5",
    "version": "1.0",
    "evidence": {
@@ -42,7 +42,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-1",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-1",
    "name": "SHA-1",
    "version": "1.0",
    "evidence": {
@@ -64,7 +64,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-2",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-2",
    "name": "SHA-1",
    "version": "1.0",
    "evidence": {
@@ -86,7 +86,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-3",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-3",
    "name": "SHA-1",
    "version": "1.0",
    "evidence": {
@@ -108,7 +108,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-4",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-4",
    "name": "MD5",
    "version": "1.0",
    "evidence": {
@@ -130,7 +130,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-5",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-5",
    "name": "RSA-2048",
    "version": "1.0",
    "evidence": {
@@ -152,7 +152,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-6",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-6",
    "name": "ECDSA-P256",
    "version": "1.0",
    "evidence": {
@@ -174,7 +174,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-7",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-7",
    "name": "ED25519",
    "version": "1.0",
    "evidence": {
@@ -196,7 +196,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-8",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-8",
    "name": "ED25519",
    "version": "1.0",
    "evidence": {
@@ -218,7 +218,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-9",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-9",
    "name": "X25519",
    "version": "1.0",
    "evidence": {
@@ -240,7 +240,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-10",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-10",
    "name": "X25519",
    "version": "1.0",
    "evidence": {
@@ -262,7 +262,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-11",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-11",
    "name": "MD5",
    "version": "1.0",
    "evidence": {
@@ -284,7 +284,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-12",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-12",
    "name": "SHA-1",
    "version": "1.0",
    "evidence": {
@@ -306,7 +306,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-13",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-13",
    "name": "SHA-256",
    "version": "1.0",
    "evidence": {
@@ -328,7 +328,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-14",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-14",
    "name": "SHA-256",
    "version": "1.0",
    "evidence": {
@@ -350,7 +350,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-15",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-15",
    "name": "SHA-256",
    "version": "1.0",
    "evidence": {
@@ -372,7 +372,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-16",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-16",
    "name": "SHA-256",
    "version": "1.0",
    "evidence": {
@@ -394,7 +394,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-17",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-17",
    "name": "SHA-256",
    "version": "1.0",
    "evidence": {
@@ -416,7 +416,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-18",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-18",
    "name": "AES-256",
    "version": "1.0",
    "evidence": {
@@ -438,7 +438,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-19",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-19",
    "name": "RSA-2048",
    "version": "1.0",
    "evidence": {
@@ -460,7 +460,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-20",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-20",
    "name": "MD5",
    "version": "1.0",
    "evidence": {
@@ -482,7 +482,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-21",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-21",
    "name": "MD5",
    "version": "1.0",
    "evidence": {
@@ -504,7 +504,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-22",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-22",
    "name": "SHA-256",
    "version": "1.0",
    "evidence": {
@@ -526,7 +526,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-23",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-23",
    "name": "SHA-256",
    "version": "1.0",
    "evidence": {
@@ -548,7 +548,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-24",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-24",
    "name": "ML-KEM-768",
    "version": "1.0",
    "evidence": {
@@ -571,7 +571,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-25",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-25",
    "name": "ML-DSA-65",
    "version": "1.0",
    "evidence": {
@@ -594,7 +594,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-26",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-26",
    "name": "SHA-256",
    "version": "1.0",
    "evidence": {
@@ -616,7 +616,117 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-27",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-27",
+   "name": "AES-256",
+   "version": "1.0",
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "./d39_tink_aes_gcm/main.py",
+      "line": 5
+     }
+    ]
+   },
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "block-cipher",
+     "parameterSetIdentifier": "256",
+     "executionEnvironment": "software-plain-ram"
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-28",
+   "name": "ED25519",
+   "version": "1.0",
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "./d40_tink_ed25519/main.py",
+      "line": 5
+     }
+    ]
+   },
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "parameterSetIdentifier": "256",
+     "executionEnvironment": "software-plain-ram"
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-29",
+   "name": "SHA-256",
+   "version": "1.0",
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "./d41_tink_hpke/main.py",
+      "line": 6
+     }
+    ]
+   },
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "parameterSetIdentifier": "256",
+     "executionEnvironment": "software-plain-ram"
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-30",
+   "name": "AES-256",
+   "version": "1.0",
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "./d41_tink_hpke/main.py",
+      "line": 6
+     }
+    ]
+   },
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "block-cipher",
+     "parameterSetIdentifier": "256",
+     "executionEnvironment": "software-plain-ram"
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-31",
+   "name": "X25519",
+   "version": "1.0",
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "./d41_tink_hpke/main.py",
+      "line": 6
+     }
+    ]
+   },
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "parameterSetIdentifier": "256",
+     "executionEnvironment": "software-plain-ram"
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-32",
    "name": "MD5",
    "version": "1.0",
    "evidence": {
@@ -638,7 +748,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-28",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-33",
    "name": "SHA-1",
    "version": "1.0",
    "evidence": {
@@ -660,7 +770,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-29",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-34",
    "name": "SHA-1",
    "version": "1.0",
    "evidence": {
@@ -682,7 +792,96 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-30",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-35",
+   "name": "ML-DSA-65",
+   "version": "1.0",
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "./n10_tink_migration_notes/main.py",
+      "line": 4
+     }
+    ]
+   },
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "parameterSetIdentifier": "65",
+     "executionEnvironment": "software-plain-ram",
+     "nistQuantumSecurityLevel": 3
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-36",
+   "name": "AES-256",
+   "version": "1.0",
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "./n10_tink_migration_notes/main.py",
+      "line": 5
+     }
+    ]
+   },
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "block-cipher",
+     "parameterSetIdentifier": "256",
+     "executionEnvironment": "software-plain-ram"
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-37",
+   "name": "SHA-256",
+   "version": "1.0",
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "./n10_tink_migration_notes/main.py",
+      "line": 6
+     }
+    ]
+   },
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "parameterSetIdentifier": "256",
+     "executionEnvironment": "software-plain-ram"
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-38",
+   "name": "X25519",
+   "version": "1.0",
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "./n10_tink_migration_notes/main.py",
+      "line": 6
+     }
+    ]
+   },
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "parameterSetIdentifier": "256",
+     "executionEnvironment": "software-plain-ram"
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-39",
    "name": "MD5",
    "version": "1.0",
    "evidence": {
@@ -704,7 +903,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-31",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-40",
    "name": "SHA-1",
    "version": "1.0",
    "evidence": {
@@ -726,7 +925,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-32",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-41",
    "name": "MD5",
    "version": "1.0",
    "evidence": {
@@ -748,7 +947,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-33",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-42",
    "name": "SHA-256",
    "version": "1.0",
    "evidence": {
@@ -770,7 +969,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-34",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-43",
    "name": "SHA-1",
    "version": "1.0",
    "evidence": {
@@ -792,7 +991,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-35",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-44",
    "name": "MD5",
    "version": "1.0",
    "evidence": {
@@ -814,7 +1013,7 @@
   },
   {
    "type": "cryptographic-asset",
-   "bom-ref": "urn:uuid:a53bbcfc-b352-439f-9381-a30a1789a8a8:crypto-36",
+   "bom-ref": "urn:uuid:155877e0-384e-4e2e-ad60-886f0d42ea77:crypto-45",
    "name": "SHA-1",
    "version": "1.0",
    "evidence": {

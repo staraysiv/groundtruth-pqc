@@ -1,54 +1,54 @@
 {
-  "corpus_sha256": "8461b0f6d0d5cdb80861399deee5cc4a8c5f64c5430987b48e277f5a2bdba99d",
+  "corpus_sha256": "f4a7938a2f44234c866cd904d5c4fede6a9a33331b2e35dfc0b305dfd289419b",
   "scanner": "cryptoscan",
   "version": "1.5.0",
   "score": {
     "overall": {
-      "tp": 32,
-      "fp": 5,
-      "fn": 26,
-      "precision": 0.8648648648648649,
-      "recall": 0.5517241379310345,
-      "f1": 0.6736842105263158
+      "tp": 38,
+      "fp": 7,
+      "fn": 32,
+      "precision": 0.8444444444444444,
+      "recall": 0.5428571428571428,
+      "f1": 0.6608695652173913
     },
     "categories": {
       "direct": {
-        "tp": 22,
+        "tp": 25,
         "fp": 5,
-        "fn": 18,
-        "precision": 0.8148148148148148,
-        "recall": 0.55,
-        "f1": 0.6567164179104479
+        "fn": 24,
+        "precision": 0.8333333333333334,
+        "recall": 0.5102040816326531,
+        "f1": 0.6329113924050633
       },
       "alias": {
-        "tp": 5,
+        "tp": 6,
         "fp": 0,
         "fn": 1,
         "precision": 1.0,
-        "recall": 0.8333333333333334,
-        "f1": 0.9090909090909091
+        "recall": 0.8571428571428571,
+        "f1": 0.923076923076923
       },
       "wrapper": {
-        "tp": 3,
+        "tp": 4,
         "fp": 0,
         "fn": 3,
         "precision": 1.0,
-        "recall": 0.5,
-        "f1": 0.6666666666666666
+        "recall": 0.5714285714285714,
+        "f1": 0.7272727272727273
       },
       "runtime-config": {
-        "tp": 2,
+        "tp": 3,
         "fp": 0,
         "fn": 4,
         "precision": 1.0,
-        "recall": 0.3333333333333333,
-        "f1": 0.5
+        "recall": 0.42857142857142855,
+        "f1": 0.6
       },
       "negative": {
         "tp": 0,
-        "fp": 0,
+        "fp": 2,
         "fn": 0,
-        "precision": null,
+        "precision": 0.0,
         "recall": null,
         "f1": null
       }
@@ -380,6 +380,79 @@
         "false_positives": []
       },
       {
+        "case": "d33_circl_ml_kem",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d34_circl_ml_dsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d35_circl_hybrid_kem",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@go/d35_circl_hybrid_kem/main.go:10",
+          "X25519@go/d35_circl_hybrid_kem/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d36_circl_ed448",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@go/d36_circl_ed448/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d37_tink_ml_dsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d38_tink_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@go/d38_tink_aes_gcm/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d39_tink_hpke",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "X25519@go/d39_tink_hpke/main.go:11",
+          "AES@go/d39_tink_hpke/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_import_alias",
         "category": "alias",
         "tp": 1,
@@ -436,6 +509,15 @@
         "false_positives": []
       },
       {
+        "case": "a07_circl_alias",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "w01_dispatch_map",
         "category": "wrapper",
         "tp": 1,
@@ -487,6 +569,15 @@
         "false_positives": []
       },
       {
+        "case": "w06_mlkem_helper",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "c01_env_hpke_kem",
         "category": "runtime-config",
         "tp": 0,
@@ -527,6 +618,15 @@
           "EC@go/c04_flag_cipher_suite/main.go:10",
           "AES@go/c04_flag_cipher_suite/main.go:10"
         ],
+        "false_positives": []
+      },
+      {
+        "case": "c05_env_circl_kem",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
         "false_positives": []
       },
       {
@@ -582,11 +682,23 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n07_pq_names",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 2,
+        "misses": [],
+        "false_positives": [
+          "ML-KEM@go/n07_pq_names/main.go:7",
+          "ML-DSA@go/n07_pq_names/main.go:8"
+        ]
       }
     ],
-    "unclassified_findings": 2,
-    "redundant_findings": 28,
-    "out_of_corpus_findings": 0,
+    "unclassified_findings": 10,
+    "redundant_findings": 38,
+    "out_of_corpus_findings": 1,
     "cbom": {
       "valid": true,
       "errors": 0,
@@ -637,6 +749,18 @@
       "raw_rule": "KDF-SCRYPT-001-4-26"
     },
     {
+      "file": "go/a07_circl_alias/main.go",
+      "line": 7,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-7-38"
+    },
+    {
+      "file": "go/a07_circl_alias/main.go",
+      "line": 7,
+      "family": "Post-Quantum Crypto Library",
+      "raw_rule": "PQC-LIB-001-7-5"
+    },
+    {
       "file": "go/c03_env_ssh_kex/main.go",
       "line": 12,
       "family": "DH",
@@ -647,6 +771,18 @@
       "line": 12,
       "family": "SHA-1",
       "raw_rule": "SHA1-001-12-32"
+    },
+    {
+      "file": "go/c05_env_circl_kem/main.go",
+      "line": 7,
+      "family": "Post-Quantum Crypto Library",
+      "raw_rule": "PQC-LIB-001-7-2"
+    },
+    {
+      "file": "go/c05_env_circl_kem/main.go",
+      "line": 13,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-13-10"
     },
     {
       "file": "go/d01_rsa_keygen/main.go",
@@ -943,6 +1079,126 @@
       "raw_rule": "ECC-001-11-17"
     },
     {
+      "file": "go/d33_circl_ml_kem/main.go",
+      "line": 7,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-7-34"
+    },
+    {
+      "file": "go/d33_circl_ml_kem/main.go",
+      "line": 7,
+      "family": "Post-Quantum Crypto Library",
+      "raw_rule": "PQC-LIB-001-7-2"
+    },
+    {
+      "file": "go/d33_circl_ml_kem/main.go",
+      "line": 11,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-11-16"
+    },
+    {
+      "file": "go/d33_circl_ml_kem/main.go",
+      "line": 15,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-15-20"
+    },
+    {
+      "file": "go/d33_circl_ml_kem/main.go",
+      "line": 16,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-16-20"
+    },
+    {
+      "file": "go/d34_circl_ml_dsa/main.go",
+      "line": 7,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-7-35"
+    },
+    {
+      "file": "go/d34_circl_ml_dsa/main.go",
+      "line": 7,
+      "family": "Post-Quantum Crypto Library",
+      "raw_rule": "PQC-LIB-001-7-2"
+    },
+    {
+      "file": "go/d34_circl_ml_dsa/main.go",
+      "line": 11,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-11-16"
+    },
+    {
+      "file": "go/d34_circl_ml_dsa/main.go",
+      "line": 15,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-15-21"
+    },
+    {
+      "file": "go/d34_circl_ml_dsa/main.go",
+      "line": 16,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-16-11"
+    },
+    {
+      "file": "go/d34_circl_ml_dsa/main.go",
+      "line": 19,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-19-13"
+    },
+    {
+      "file": "go/d35_circl_hybrid_kem/main.go",
+      "line": 6,
+      "family": "Post-Quantum Crypto Library",
+      "raw_rule": "PQC-LIB-001-6-2"
+    },
+    {
+      "file": "go/d35_circl_hybrid_kem/main.go",
+      "line": 10,
+      "family": "Hybrid-KEM",
+      "raw_rule": "HYBRID-001-10-18"
+    },
+    {
+      "file": "go/d36_circl_ed448/main.go",
+      "line": 7,
+      "family": "Post-Quantum Crypto Library",
+      "raw_rule": "PQC-LIB-001-7-2"
+    },
+    {
+      "file": "go/d37_tink_ml_dsa/main.go",
+      "line": 8,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-8-46"
+    },
+    {
+      "file": "go/d37_tink_ml_dsa/main.go",
+      "line": 12,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-12-16"
+    },
+    {
+      "file": "go/go.mod",
+      "line": 1,
+      "family": "ML-KEM, X25519, P-256",
+      "raw_rule": "DEP-circl-go.mod"
+    },
+    {
+      "file": "go/n07_pq_names/main.go",
+      "line": 7,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-7-14"
+    },
+    {
+      "file": "go/n07_pq_names/main.go",
+      "line": 8,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-8-14"
+    },
+    {
+      "file": "go/n07_pq_names/main.go",
+      "line": 9,
+      "family": "Hybrid-KEM",
+      "raw_rule": "HYBRID-001-9-14"
+    },
+    {
       "file": "go/w01_dispatch_map/main.go",
       "line": 4,
       "family": "MD5",
@@ -995,6 +1251,24 @@
       "line": 18,
       "family": "BLAKE2",
       "raw_rule": "HASH-BLAKE2-001-18-9"
+    },
+    {
+      "file": "go/w06_mlkem_helper/kem.go",
+      "line": 3,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-3-15"
+    },
+    {
+      "file": "go/w06_mlkem_helper/kem.go",
+      "line": 6,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-6-23"
+    },
+    {
+      "file": "go/w06_mlkem_helper/kem.go",
+      "line": 7,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-7-8"
     }
   ]
 }

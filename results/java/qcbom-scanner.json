@@ -1,29 +1,29 @@
 {
-  "corpus_sha256": "58451c704c81333a82f5762ddf4816174b20089707fab4c39b5e7a53e0e21c00",
+  "corpus_sha256": "fb667772a9eaf906e09c9c77083361242601474a2130d6f71b1352ecec1c17d1",
   "scanner": "qcbom-scanner",
   "version": "0.1.1",
   "score": {
     "overall": {
       "tp": 5,
       "fp": 0,
-      "fn": 69,
+      "fn": 74,
       "precision": 1.0,
-      "recall": 0.06756756756756757,
-      "f1": 0.12658227848101267
+      "recall": 0.06329113924050633,
+      "f1": 0.11904761904761907
     },
     "categories": {
       "direct": {
         "tp": 5,
         "fp": 0,
-        "fn": 41,
+        "fn": 44,
         "precision": 1.0,
-        "recall": 0.10869565217391304,
-        "f1": 0.19607843137254902
+        "recall": 0.10204081632653061,
+        "f1": 0.1851851851851852
       },
       "alias": {
         "tp": 0,
         "fp": 0,
-        "fn": 7,
+        "fn": 8,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -39,7 +39,7 @@
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 6,
+        "fn": 7,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -512,6 +512,39 @@
         "false_positives": []
       },
       {
+        "case": "d43_tink_ml_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@java/d43_tink_ml_dsa/Main.java:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d44_tink_slh_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SLH-DSA@java/d44_tink_slh_dsa/Main.java:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d45_tink_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/d45_tink_aes_gcm/Main.java:11"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_constant",
         "category": "alias",
         "tp": 0,
@@ -585,6 +618,17 @@
         "fp": 0,
         "misses": [
           "MD5@java/a07_instance_field_literal/Main.java:6"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a08_tink_static_import",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@java/a08_tink_static_import/Main.java:13"
         ],
         "false_positives": []
       },
@@ -780,6 +824,17 @@
         "false_positives": []
       },
       {
+        "case": "c06_tink_template_property",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@java/c06_tink_template_property/tink.properties:2"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -835,6 +890,15 @@
       },
       {
         "case": "n07_jwt_decode_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n08_tink_migration_notes",
         "category": "negative",
         "tp": 0,
         "fn": 0,

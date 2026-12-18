@@ -1,45 +1,45 @@
 {
-  "corpus_sha256": "8461b0f6d0d5cdb80861399deee5cc4a8c5f64c5430987b48e277f5a2bdba99d",
+  "corpus_sha256": "f4a7938a2f44234c866cd904d5c4fede6a9a33331b2e35dfc0b305dfd289419b",
   "scanner": "pqswitch",
   "version": "1.0.10",
   "score": {
     "overall": {
       "tp": 10,
       "fp": 0,
-      "fn": 48,
+      "fn": 60,
       "precision": 1.0,
-      "recall": 0.1724137931034483,
-      "f1": 0.29411764705882354
+      "recall": 0.14285714285714285,
+      "f1": 0.25
     },
     "categories": {
       "direct": {
         "tp": 4,
         "fp": 0,
-        "fn": 36,
+        "fn": 45,
         "precision": 1.0,
-        "recall": 0.1,
-        "f1": 0.18181818181818182
+        "recall": 0.08163265306122448,
+        "f1": 0.15094339622641506
       },
       "alias": {
         "tp": 4,
         "fp": 0,
-        "fn": 2,
+        "fn": 3,
         "precision": 1.0,
-        "recall": 0.6666666666666666,
-        "f1": 0.8
+        "recall": 0.5714285714285714,
+        "f1": 0.7272727272727273
       },
       "wrapper": {
         "tp": 2,
         "fp": 0,
-        "fn": 4,
+        "fn": 5,
         "precision": 1.0,
-        "recall": 0.3333333333333333,
-        "f1": 0.5
+        "recall": 0.2857142857142857,
+        "f1": 0.4444444444444445
       },
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 6,
+        "fn": 7,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -407,6 +407,85 @@
         "false_positives": []
       },
       {
+        "case": "d33_circl_ml_kem",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@go/d33_circl_ml_kem/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d34_circl_ml_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@go/d34_circl_ml_dsa/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d35_circl_hybrid_kem",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@go/d35_circl_hybrid_kem/main.go:10",
+          "X25519@go/d35_circl_hybrid_kem/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d36_circl_ed448",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@go/d36_circl_ed448/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d37_tink_ml_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@go/d37_tink_ml_dsa/main.go:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d38_tink_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@go/d38_tink_aes_gcm/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d39_tink_hpke",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "X25519@go/d39_tink_hpke/main.go:11",
+          "AES@go/d39_tink_hpke/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_import_alias",
         "category": "alias",
         "tp": 1,
@@ -465,6 +544,17 @@
         "false_positives": []
       },
       {
+        "case": "a07_circl_alias",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@go/a07_circl_alias/main.go:11"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "w01_dispatch_map",
         "category": "wrapper",
         "tp": 1,
@@ -518,6 +608,17 @@
         "false_positives": []
       },
       {
+        "case": "w06_mlkem_helper",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@go/w06_mlkem_helper/kem.go:7"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "c01_env_hpke_kem",
         "category": "runtime-config",
         "tp": 0,
@@ -560,6 +661,17 @@
         "misses": [
           "EC@go/c04_flag_cipher_suite/main.go:10",
           "AES@go/c04_flag_cipher_suite/main.go:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c05_env_circl_kem",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@go/c05_env_circl_kem/main.go:13"
         ],
         "false_positives": []
       },
@@ -610,6 +722,15 @@
       },
       {
         "case": "n06_subtle_hex_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n07_pq_names",
         "category": "negative",
         "tp": 0,
         "fn": 0,

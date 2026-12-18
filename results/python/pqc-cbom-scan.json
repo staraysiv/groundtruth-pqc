@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "40af634ecbf3d81992fa452de30b5455d798e8cdf3ad1487f844ba4232befae8",
+  "corpus_sha256": "ad56129cd1c3742dbb02f01fe0212bcb792327e80f785562b07c7099dcc80d36",
   "scanner": "pqc-cbom-scan",
   "version": "0.3.0 \u00b7 `29c5aa6`",
   "score": {
     "overall": {
       "tp": 35,
       "fp": 6,
-      "fn": 28,
+      "fn": 33,
       "precision": 0.8536585365853658,
-      "recall": 0.5555555555555556,
-      "f1": 0.673076923076923
+      "recall": 0.5147058823529411,
+      "f1": 0.6422018348623854
     },
     "categories": {
       "direct": {
         "tp": 17,
         "fp": 0,
-        "fn": 23,
+        "fn": 27,
         "precision": 1.0,
-        "recall": 0.425,
-        "f1": 0.5964912280701754
+        "recall": 0.38636363636363635,
+        "f1": 0.5573770491803279
       },
       "alias": {
         "tp": 4,
@@ -39,10 +39,10 @@
       "runtime-config": {
         "tp": 6,
         "fp": 0,
-        "fn": 0,
+        "fn": 1,
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0
+        "recall": 0.8571428571428571,
+        "f1": 0.923076923076923
       },
       "negative": {
         "tp": 0,
@@ -443,6 +443,40 @@
         "false_positives": []
       },
       {
+        "case": "d39_tink_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@python/d39_tink_aes_gcm/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d40_tink_ed25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@python/d40_tink_ed25519/main.py:5"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d41_tink_hpke",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "X25519@python/d41_tink_hpke/main.py:6",
+          "AES@python/d41_tink_hpke/main.py:6"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_rsa_alias",
         "category": "alias",
         "tp": 0,
@@ -651,6 +685,17 @@
         "false_positives": []
       },
       {
+        "case": "c07_env_tink_template",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@python/c07_env_tink_template/main.py:6"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -733,6 +778,15 @@
       },
       {
         "case": "n09_jwt_no_verify",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "n10_tink_migration_notes",
         "category": "negative",
         "tp": 0,
         "fn": 0,

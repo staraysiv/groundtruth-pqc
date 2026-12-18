@@ -1,24 +1,24 @@
 {
-  "corpus_sha256": "40af634ecbf3d81992fa452de30b5455d798e8cdf3ad1487f844ba4232befae8",
+  "corpus_sha256": "ad56129cd1c3742dbb02f01fe0212bcb792327e80f785562b07c7099dcc80d36",
   "scanner": "pqblocks-scan",
   "version": "0.1.0",
   "score": {
     "overall": {
-      "tp": 26,
-      "fp": 3,
-      "fn": 37,
-      "precision": 0.896551724137931,
-      "recall": 0.4126984126984127,
-      "f1": 0.5652173913043478
+      "tp": 30,
+      "fp": 7,
+      "fn": 38,
+      "precision": 0.8108108108108109,
+      "recall": 0.4411764705882353,
+      "f1": 0.5714285714285715
     },
     "categories": {
       "direct": {
-        "tp": 14,
+        "tp": 18,
         "fp": 0,
         "fn": 26,
         "precision": 1.0,
-        "recall": 0.35,
-        "f1": 0.5185185185185185
+        "recall": 0.4090909090909091,
+        "f1": 0.5806451612903226
       },
       "alias": {
         "tp": 3,
@@ -39,14 +39,14 @@
       "runtime-config": {
         "tp": 2,
         "fp": 0,
-        "fn": 4,
+        "fn": 5,
         "precision": 1.0,
-        "recall": 0.3333333333333333,
-        "f1": 0.5
+        "recall": 0.2857142857142857,
+        "f1": 0.4444444444444445
       },
       "negative": {
         "tp": 0,
-        "fp": 3,
+        "fp": 7,
         "fn": 0,
         "precision": 0.0,
         "recall": null,
@@ -449,6 +449,33 @@
         "false_positives": []
       },
       {
+        "case": "d39_tink_aes_gcm",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d40_tink_ed25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d41_tink_hpke",
+        "category": "direct",
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "a01_rsa_alias",
         "category": "alias",
         "tp": 0,
@@ -669,6 +696,17 @@
         "false_positives": []
       },
       {
+        "case": "c07_env_tink_template",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@python/c07_env_tink_template/main.py:6"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -754,6 +792,20 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n10_tink_migration_notes",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 4,
+        "misses": [],
+        "false_positives": [
+          "ML-DSA@python/n10_tink_migration_notes/main.py:4",
+          "AES@python/n10_tink_migration_notes/main.py:5",
+          "SHA2@python/n10_tink_migration_notes/main.py:6",
+          "X25519@python/n10_tink_migration_notes/main.py:6"
+        ]
       }
     ],
     "unclassified_findings": 0,
@@ -929,6 +981,36 @@
       "raw_rule": "SHA-256"
     },
     {
+      "file": "python/d39_tink_aes_gcm/main.py",
+      "line": 5,
+      "family": "AES-256",
+      "raw_rule": "AES-256"
+    },
+    {
+      "file": "python/d40_tink_ed25519/main.py",
+      "line": 5,
+      "family": "ED25519",
+      "raw_rule": "ED25519"
+    },
+    {
+      "file": "python/d41_tink_hpke/main.py",
+      "line": 6,
+      "family": "AES-256",
+      "raw_rule": "AES-256"
+    },
+    {
+      "file": "python/d41_tink_hpke/main.py",
+      "line": 6,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "python/d41_tink_hpke/main.py",
+      "line": 6,
+      "family": "X25519",
+      "raw_rule": "X25519"
+    },
+    {
       "file": "python/n01_comment/main.py",
       "line": 1,
       "family": "MD5",
@@ -945,6 +1027,30 @@
       "line": 2,
       "family": "SHA-1",
       "raw_rule": "SHA-1"
+    },
+    {
+      "file": "python/n10_tink_migration_notes/main.py",
+      "line": 4,
+      "family": "ML-DSA-65",
+      "raw_rule": "ML-DSA-65"
+    },
+    {
+      "file": "python/n10_tink_migration_notes/main.py",
+      "line": 5,
+      "family": "AES-256",
+      "raw_rule": "AES-256"
+    },
+    {
+      "file": "python/n10_tink_migration_notes/main.py",
+      "line": 6,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "python/n10_tink_migration_notes/main.py",
+      "line": 6,
+      "family": "X25519",
+      "raw_rule": "X25519"
     },
     {
       "file": "python/w01_hashlib_new/main.py",

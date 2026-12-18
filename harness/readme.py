@@ -34,6 +34,8 @@ CATS = ["direct", "alias", "wrapper", "runtime-config"]
 
 
 def java_lib(cid):
+    if "tink" in cid:
+        return "Tink"
     if "_bc_" in cid:
         return "Bouncy Castle"
     if re.search("spring|jjwt|jwt|auth0|nimbus", cid):
@@ -45,7 +47,7 @@ PY_LIBS = {"pyca/cryptography": "d01 d02 d03 d04 d07 d08 d11 a01 a04 d12 d13 d14
            "hashlib, hmac, ssl": "d05 d06 d09 d10 a02 a03 w01 w02 w03 w04 c01 d16 d17 d18 d19 a07 w05 w07 c03 c04",
            "PyCryptodome": "d20 d21 d22 d23 d24 d25 d26 d27 a05", "PyNaCl": "d28 d29 d30 a08",
            "JWT (PyJWT, python-jose)": "d31 d32 d33 a06 w06 c05 c02", "liboqs (ML-KEM, ML-DSA)": "d34 d35",
-           "bcrypt, argon2-cffi": "d36 d37"}
+           "bcrypt, argon2-cffi": "d36 d37", "Google Tink": "d39 d40 d41 c07"}
 C_LIBS = {"OpenSSL 3.5": lambda c: not any(k in c for k in ("sodium", "wolf", "mbed", "oqs", "boring")),
           "libsodium": lambda c: "sodium" in c,
           "wolfSSL (including ML-KEM and the X25519MLKEM768 group)": lambda c: "wolf" in c,
@@ -77,7 +79,7 @@ def name(sc, lang):
 
 
 def table(lang):
-    libs = ["JCA", "Bouncy Castle", "Spring + JWT"] if lang == "java" else []
+    libs = ["JCA", "Bouncy Castle", "Spring + JWT", "Tink"] if lang == "java" else []
     head = ["Scanner", "Version", "Precision", "Recall", "F1", *CATS, "Negative FPs", "Valid CBOM", *libs]
     rows = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for sc, s in runs(lang):

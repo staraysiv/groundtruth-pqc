@@ -5,7 +5,7 @@
   "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct, e.g. the call or the aliased import. An asset can also list lines in another file of the case: \"also\" maps a file name to an anchor there.",
   "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive.",
   "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss.",
-  "toolchain": "Standard JCA, Bouncy Castle 1.87 (bcprov-jdk18on, lightweight API and BC provider), Spring Security Crypto 7.2.0, jjwt 0.13.0, Auth0 java-jwt 4.6.2 and Nimbus JOSE+JWT 10.11.1. ML-KEM and ML-DSA through JCA need JDK 24 or later; everything compiles with JDK 17+."
+  "toolchain": "Standard JCA, Bouncy Castle 1.87 (bcprov-jdk18on, lightweight API and BC provider), Spring Security Crypto 7.2.0, jjwt 0.13.0, Auth0 java-jwt 4.6.2, Nimbus JOSE+JWT 10.11.1 and Google Tink 1.24.0 (with protobuf-java 4.33.6). ML-KEM and ML-DSA through JCA need JDK 24 or later; everything compiles with JDK 17+."
  },
  "cases": [
   {
@@ -721,6 +721,50 @@
    ]
   },
   {
+   "id": "d43_tink_ml_dsa",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "MlDsaInstance.ML_DSA_65",
+     "family": "ML-DSA",
+     "primitive": "signature"
+    }
+   ]
+  },
+  {
+   "id": "d44_tink_slh_dsa",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "createSlhDsaWithSha2And128S(",
+     "family": "SLH-DSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "Main.java",
+     "anchor": "createSlhDsaWithSha2And128S(",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "SLH-DSA-SHA2-128s"
+    }
+   ]
+  },
+  {
+   "id": "d45_tink_aes_gcm",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": "PredefinedAeadParameters.AES256_GCM",
+     "family": "AES",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
    "id": "a01_constant",
    "category": "alias",
    "assets": [
@@ -823,6 +867,21 @@
      "family": "MD5",
      "primitive": "hash",
      "note": "a non-static final field, unlike a01's static constant"
+    }
+   ]
+  },
+  {
+   "id": "a08_tink_static_import",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "Main.java",
+     "anchor": [
+      "MlDsaParameters.create(ML_DSA_87",
+      "import static com.google.crypto.tink.signature.MlDsaParameters.MlDsaInstance.ML_DSA_87;"
+     ],
+     "family": "ML-DSA",
+     "primitive": "signature"
     }
    ]
   },
@@ -1160,6 +1219,24 @@
    ]
   },
   {
+   "id": "c06_tink_template_property",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "tink.properties",
+     "anchor": "aead.template=AES128_GCM",
+     "family": "AES",
+     "primitive": "aead",
+     "also": {
+      "Main.java": [
+       "p.getProperty(\"aead.template\")",
+       "KeyTemplates.get(template)"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "n01_comment",
    "category": "negative",
    "assets": []
@@ -1191,6 +1268,11 @@
   },
   {
    "id": "n07_jwt_decode_only",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n08_tink_migration_notes",
    "category": "negative",
    "assets": []
   }

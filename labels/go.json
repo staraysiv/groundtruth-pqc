@@ -5,7 +5,7 @@
   "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct, e.g. the call or the import.",
   "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive. Non-cryptographic checksums (hash/crc32, hash/fnv) and random bytes alone are not assets.",
   "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss.",
-  "toolchain": "Go standard library and golang.org/x/crypto (pinned in corpus/go/go.mod); crypto/mlkem and crypto/hpke need Go 1.26 or later, crypto/mldsa Go 1.27. Every case is its own main package in one module (corpus/go/go.mod)."
+  "toolchain": "Go standard library, golang.org/x/crypto, Cloudflare CIRCL and Google Tink (all pinned in corpus/go/go.mod); crypto/mlkem and crypto/hpke need Go 1.26 or later, crypto/mldsa Go 1.27. Every case is its own main package in one module (corpus/go/go.mod)."
  },
  "cases": [
   {
@@ -627,6 +627,144 @@
    ]
   },
   {
+   "id": "d33_circl_ml_kem",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "mlkem768.GenerateKeyPair(",
+      "\"github.com/cloudflare/circl/kem/mlkem/mlkem768\""
+     ],
+     "family": "ML-KEM",
+     "primitive": "kem"
+    }
+   ]
+  },
+  {
+   "id": "d34_circl_ml_dsa",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "mldsa65.GenerateKey(",
+      "\"github.com/cloudflare/circl/sign/mldsa/mldsa65\""
+     ],
+     "family": "ML-DSA",
+     "primitive": "signature"
+    }
+   ]
+  },
+  {
+   "id": "d35_circl_hybrid_kem",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": "hybrid.X25519MLKEM768()",
+     "family": "ML-KEM",
+     "primitive": "kem",
+     "note": "hybrid X25519MLKEM768"
+    },
+    {
+     "file": "main.go",
+     "anchor": "hybrid.X25519MLKEM768()",
+     "family": "X25519",
+     "primitive": "key-agreement",
+     "note": "the classical half of the hybrid"
+    }
+   ]
+  },
+  {
+   "id": "d36_circl_ed448",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "ed448.GenerateKey(",
+      "\"github.com/cloudflare/circl/sign/ed448\""
+     ],
+     "family": "EdDSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "main.go",
+     "anchor": [
+      "ed448.GenerateKey(",
+      "\"github.com/cloudflare/circl/sign/ed448\""
+     ],
+     "family": "SHA3",
+     "primitive": "hash",
+     "optional": true,
+     "note": "Ed448 uses SHAKE256 internally"
+    }
+   ]
+  },
+  {
+   "id": "d37_tink_ml_dsa",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "mldsa.NewParameters(mldsa.MLDSA65",
+      "\"github.com/tink-crypto/tink-go/v2/signature/mldsa\""
+     ],
+     "family": "ML-DSA",
+     "primitive": "signature"
+    }
+   ]
+  },
+  {
+   "id": "d38_tink_aes_gcm",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": "aead.AES256GCMKeyTemplate()",
+     "family": "AES",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "d39_tink_hpke",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template()",
+     "family": "X25519",
+     "primitive": "key-agreement",
+     "note": "HPKE DHKEM(X25519)"
+    },
+    {
+     "file": "main.go",
+     "anchor": "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template()",
+     "family": "AES",
+     "primitive": "aead"
+    },
+    {
+     "file": "main.go",
+     "anchor": "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template()",
+     "family": "HKDF",
+     "primitive": "kdf",
+     "optional": true,
+     "note": "HPKE's KDF"
+    },
+    {
+     "file": "main.go",
+     "anchor": "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template()",
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "HKDF-SHA-256"
+    }
+   ]
+  },
+  {
    "id": "a01_import_alias",
    "category": "alias",
    "assets": [
@@ -719,6 +857,21 @@
    ]
   },
   {
+   "id": "a07_circl_alias",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "pq.GenerateKey(",
+      "pq \"github.com/cloudflare/circl/sign/mldsa/mldsa87\""
+     ],
+     "family": "ML-DSA",
+     "primitive": "signature"
+    }
+   ]
+  },
+  {
    "id": "w01_dispatch_map",
    "category": "wrapper",
    "assets": [
@@ -801,6 +954,21 @@
      "family": "MD4",
      "primitive": "hash",
      "note": "the constructor is passed as a value"
+    }
+   ]
+  },
+  {
+   "id": "w06_mlkem_helper",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "kem.go",
+     "anchor": [
+      "mlkem.GenerateKey1024()",
+      "\"crypto/mlkem\""
+     ],
+     "family": "ML-KEM",
+     "primitive": "kem"
     }
    ]
   },
@@ -902,6 +1070,23 @@
    ]
   },
   {
+   "id": "c05_env_circl_kem",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "main.go",
+     "anchor": [
+      "name = \"ML-KEM-768\"",
+      "os.Getenv(\"KEM_SCHEME\")",
+      "schemes.ByName(name)"
+     ],
+     "family": "ML-KEM",
+     "primitive": "kem",
+     "note": "CIRCL scheme chosen by name; the default is ML-KEM-768"
+    }
+   ]
+  },
+  {
    "id": "n01_comment",
    "category": "negative",
    "assets": []
@@ -928,6 +1113,11 @@
   },
   {
    "id": "n06_subtle_hex_only",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n07_pq_names",
    "category": "negative",
    "assets": []
   }

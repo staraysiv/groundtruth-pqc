@@ -1,32 +1,32 @@
 {
-  "corpus_sha256": "58451c704c81333a82f5762ddf4816174b20089707fab4c39b5e7a53e0e21c00",
+  "corpus_sha256": "fb667772a9eaf906e09c9c77083361242601474a2130d6f71b1352ecec1c17d1",
   "scanner": "cryptoscan",
   "version": "1.5.0",
   "score": {
     "overall": {
-      "tp": 27,
-      "fp": 7,
-      "fn": 47,
-      "precision": 0.7941176470588235,
-      "recall": 0.36486486486486486,
-      "f1": 0.5
+      "tp": 31,
+      "fp": 10,
+      "fn": 48,
+      "precision": 0.7560975609756098,
+      "recall": 0.3924050632911392,
+      "f1": 0.5166666666666666
     },
     "categories": {
       "direct": {
-        "tp": 15,
+        "tp": 17,
         "fp": 5,
-        "fn": 31,
-        "precision": 0.75,
-        "recall": 0.32608695652173914,
-        "f1": 0.45454545454545453
+        "fn": 32,
+        "precision": 0.7727272727272727,
+        "recall": 0.3469387755102041,
+        "f1": 0.47887323943661975
       },
       "alias": {
-        "tp": 3,
+        "tp": 4,
         "fp": 0,
         "fn": 4,
         "precision": 1.0,
-        "recall": 0.42857142857142855,
-        "f1": 0.6
+        "recall": 0.5,
+        "f1": 0.6666666666666666
       },
       "wrapper": {
         "tp": 7,
@@ -37,16 +37,16 @@
         "f1": 0.6363636363636364
       },
       "runtime-config": {
-        "tp": 2,
+        "tp": 3,
         "fp": 0,
         "fn": 4,
         "precision": 1.0,
-        "recall": 0.3333333333333333,
-        "f1": 0.5
+        "recall": 0.42857142857142855,
+        "f1": 0.6
       },
       "negative": {
         "tp": 0,
-        "fp": 2,
+        "fp": 5,
         "fn": 0,
         "precision": 0.0,
         "recall": null,
@@ -501,6 +501,35 @@
         "false_positives": []
       },
       {
+        "case": "d43_tink_ml_dsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d44_tink_slh_dsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SLH-DSA@java/d44_tink_slh_dsa/Main.java:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d45_tink_aes_gcm",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "a01_constant",
         "category": "alias",
         "tp": 1,
@@ -564,6 +593,15 @@
       },
       {
         "case": "a07_instance_field_literal",
+        "category": "alias",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a08_tink_static_import",
         "category": "alias",
         "tp": 1,
         "fn": 0,
@@ -748,6 +786,15 @@
         "false_positives": []
       },
       {
+        "case": "c06_tink_template_property",
+        "category": "runtime-config",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "n01_comment",
         "category": "negative",
         "tp": 0,
@@ -812,10 +859,23 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n08_tink_migration_notes",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 3,
+        "misses": [],
+        "false_positives": [
+          "ML-DSA@java/n08_tink_migration_notes/Main.java:8",
+          "AES@java/n08_tink_migration_notes/Main.java:9",
+          "SLH-DSA@java/n08_tink_migration_notes/Main.java:10"
+        ]
       }
     ],
     "unclassified_findings": 14,
-    "redundant_findings": 2,
+    "redundant_findings": 3,
     "out_of_corpus_findings": 0,
     "cbom": {
       "valid": true,
@@ -843,6 +903,18 @@
       "raw_rule": "MD5-001-6-46"
     },
     {
+      "file": "java/a08_tink_static_import/Main.java",
+      "line": 3,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-3-77"
+    },
+    {
+      "file": "java/a08_tink_static_import/Main.java",
+      "line": 13,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-13-44"
+    },
+    {
       "file": "java/c01_env_default/Main.java",
       "line": 9,
       "family": "Weak Certificate Signature (SHA-1)",
@@ -865,6 +937,12 @@
       "line": 8,
       "family": "HMAC-SHA2",
       "raw_rule": "MAC-HMAC-SHA2-001-8-66"
+    },
+    {
+      "file": "java/c06_tink_template_property/tink.properties",
+      "line": 2,
+      "family": "AES-GCM",
+      "raw_rule": "SYM-AESGCM-001-2-14"
     },
     {
       "file": "java/d01_rsa_keygen/Main.java",
@@ -1035,6 +1113,18 @@
       "raw_rule": "HASH-SHA3-001-7-54"
     },
     {
+      "file": "java/d43_tink_ml_dsa/Main.java",
+      "line": 12,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-12-69"
+    },
+    {
+      "file": "java/d45_tink_aes_gcm/Main.java",
+      "line": 11,
+      "family": "AES-GCM",
+      "raw_rule": "SYM-AESGCM-001-11-80"
+    },
+    {
       "file": "java/n02_log_string/Main.java",
       "line": 9,
       "family": "RSA",
@@ -1051,6 +1141,24 @@
       "line": 9,
       "family": "Certificate Subject/Issuer",
       "raw_rule": "CERT-SUBJECT-001-9-77"
+    },
+    {
+      "file": "java/n08_tink_migration_notes/Main.java",
+      "line": 8,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-8-24"
+    },
+    {
+      "file": "java/n08_tink_migration_notes/Main.java",
+      "line": 9,
+      "family": "AES-GCM",
+      "raw_rule": "SYM-AESGCM-001-9-24"
+    },
+    {
+      "file": "java/n08_tink_migration_notes/Main.java",
+      "line": 10,
+      "family": "SLH-DSA",
+      "raw_rule": "PQC-SLHDSA-001-10-24"
     },
     {
       "file": "java/w01_helper_method/Main.java",
