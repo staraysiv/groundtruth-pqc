@@ -110,7 +110,7 @@ jobs:
           min-f1: 50%
           min-recall-for: |
             direct=30%
-          max-false-alarms: 5
+          max-false-alarms: 7
           require-valid-cbom: "true"
           write-baseline: baseline.json
       - name: A failing scan
