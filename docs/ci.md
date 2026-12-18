@@ -99,7 +99,7 @@ The second line copies the corpus out for your scanner. Or check out this reposi
 | Workflow | When | What it checks |
 |---|---|---|
 | [CI](../.github/workflows/ci.yml) | every push and pull request | the answer key, scorer, app and gate tests; the gate on Python 3.9; the front end's typecheck, tests and build, and that the committed `app/static` matches the source; the gate run as an Action (a passing and a failing scan) and as the Docker image (offline, as its own user) |
-| [Security](../.github/workflows/security.yml) | every push and pull request, and weekly | secrets anywhere in the git history (gitleaks; test programs in `corpus/` are allowed in `.gitleaks.toml`); known vulnerabilities in the npm lockfile and the pinned Python packages (osv-scanner); unsafe workflow patterns (zizmor); CodeQL once the repository is public |
+| [Security](../.github/workflows/security.yml) | every push and pull request, and weekly | secrets anywhere in the git history (gitleaks; the test programs in `corpus/` and the code they quote in `labels/` are allowed in `.gitleaks.toml`); known vulnerabilities in the npm lockfile and the pinned Python packages (osv-scanner); unsafe workflow patterns (zizmor); CodeQL once the repository is public |
 | [Release](../.github/workflows/release.yml) | a `v*` tag | CI, then the gate image on ghcr.io with an SBOM and build provenance, and a GitHub release naming the image digest; signed attestations once the repository is public |
 
 Every action is pinned by commit and every tool by checksum; jobs start with no permissions and get only what

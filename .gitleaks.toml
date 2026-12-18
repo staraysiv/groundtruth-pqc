@@ -1,5 +1,6 @@
 # gitleaks: the default rules, minus test material. corpus/ holds sample programs whose keys and passwords are
-# deliberate placeholders for scanners to find; results/ and crosscheck/ hold scanner output that quotes them.
+# deliberate placeholders for scanners to find; labels/ quotes their code as anchors ("psa_aead_encrypt(key, PSA_ALG_..."
+# reads as an API key), and results/ and crosscheck/ hold scanner output that quotes them.
 [extend]
 useDefault = true
 
@@ -7,6 +8,7 @@ useDefault = true
 description = "Test programs and recorded scanner output, not secrets"
 paths = [
   '''^corpus/''',
+  '''^labels/''',
   '''^results/''',
   '''^crosscheck/''',
 ]
