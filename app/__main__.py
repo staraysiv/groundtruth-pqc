@@ -9,6 +9,7 @@ nothing outside this repository.
 import argparse
 import json
 import threading
+import traceback
 import webbrowser
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -31,9 +32,15 @@ def load_state():
     for lang, _ in LANGS:
         for f in sorted((RESULTS / lang).glob("*.json")):
             if f.name != "manifest.json":
-                r = json.loads(f.read_text())
-                results[lang][r["scanner"]] = r
-    cc = json.loads((RESULTS / "crosscheck" / "cryptoapi-bench.json").read_text())
+                try:
+                    r = json.loads(f.read_text())
+                    results[lang][r["scanner"]] = r
+                except (OSError, ValueError, KeyError, TypeError) as e:  # one bad file must not stop the app
+                    print(f"skipping {f.relative_to(ROOT)}: {e}")
+    try:
+        cc = json.loads((RESULTS / "crosscheck" / "cryptoapi-bench.json").read_text())
+    except (OSError, ValueError):
+        cc = {"cases": [], "scanners": {}}
     return cases, results, cc
 
 
@@ -86,7 +93,9 @@ def case_detail(lang, cid):
                "note": a.get("note", ""), "primitive": a.get("primitive", "")} for a in c["assets"]]
     scanners = {}
     for sc, r in RESULTS_BY_LANG[lang].items():
-        detail = next(x for x in r["score"]["cases"] if x["case"] == cid)
+        detail = next((x for x in r["score"]["cases"] if x["case"] == cid), None)
+        if detail is None:  # results from an older corpus that lacks this case
+            continue
         fps = set(detail["false_positives"])
         fs = []
         for f in r["findings"]:
@@ -103,32 +112,60 @@ def case_detail(lang, cid):
 
 # --- scoring an upload ----------------------------------------------------------------
 
+# Uploads are untrusted: every field may be missing, null or the wrong type. These keep the walk from failing.
+def _d(x):
+    return x if isinstance(x, dict) else {}
+
+
+def _l(x):
+    return x if isinstance(x, list) else []
+
+
+def _s(x):
+    return x if isinstance(x, str) and x.strip() else None
+
+
+def _line(x):
+    try:
+        n = int(x)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return n if 0 < n < 10_000_000 and not isinstance(x, bool) else None
+
+
+def _fam(x):
+    try:
+        return normalize_family(x) if _s(x) else None
+    except TypeError:
+        return None
+
+
 def _findings_from_cbom(bom):
     out = []
-    for comp in bom.get("components", []):
-        props = comp.get("cryptoProperties") or {}
-        algo = props.get("algorithmProperties") or {}
-        raw = comp.get("name") or algo.get("algorithmFamily") or algo.get("parameterSetIdentifier")
-        if normalize_family(raw) is None and normalize_family(algo.get("algorithmFamily")):
+    for comp in map(_d, _l(bom.get("components"))):
+        algo = _d(_d(comp.get("cryptoProperties")).get("algorithmProperties"))
+        raw = _s(comp.get("name")) or _s(algo.get("algorithmFamily")) or _s(algo.get("parameterSetIdentifier"))
+        if _fam(raw) is None and _fam(algo.get("algorithmFamily")):
             raw = algo["algorithmFamily"]
-        for o in (comp.get("evidence") or {}).get("occurrences", []):
-            if o.get("location") and o.get("line"):
-                out.append((o["location"], int(o["line"]), raw))
+        for o in map(_d, _l(_d(comp.get("evidence")).get("occurrences"))):
+            loc, line = _s(o.get("location")), _line(o.get("line"))
+            if loc and line:
+                out.append((loc, line, raw))
     return out
 
 
 def _findings_from_sarif(sarif):
     out = []
-    for run in sarif.get("runs", []):
-        for res in run.get("results", []):
-            fam = next((x for x in (res.get("ruleId"), (res.get("properties") or {}).get("algorithm"),
-                                    (res.get("message") or {}).get("text")) if normalize_family(x)), None)
-            for loc in res.get("locations", []):
-                phys = loc.get("physicalLocation") or {}
-                uri = (phys.get("artifactLocation") or {}).get("uri")
-                line = (phys.get("region") or {}).get("startLine")
+    for run in map(_d, _l(sarif.get("runs"))):
+        for res in map(_d, _l(run.get("results"))):
+            fam = next((x for x in (res.get("ruleId"), _d(res.get("properties")).get("algorithm"),
+                                    _d(res.get("message")).get("text")) if _fam(x)), None)
+            for loc in map(_d, _l(res.get("locations"))):
+                phys = _d(loc.get("physicalLocation"))
+                uri = _s(_d(phys.get("artifactLocation")).get("uri"))
+                line = _line(_d(phys.get("region")).get("startLine"))
                 if uri and line:
-                    out.append((uri, int(line), fam))
+                    out.append((uri, line, fam))
     return out
 
 
@@ -149,13 +186,21 @@ def _to_corpus_path(path, lang_hint):
 
 
 def score_upload(data, lang_hint="auto"):
-    doc = json.loads(data)
+    """Raises ValueError (with a message for the person) for anything it can't score; nothing else."""
+    try:
+        doc = json.loads(data)
+    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as e:
+        raise ValueError(f"this file isn't valid JSON ({str(e)[:120]})") from None
+    if not isinstance(doc, dict):
+        raise ValueError("this JSON isn't a CycloneDX CBOM or a SARIF log (its top level is not an object)")
     if doc.get("bomFormat") == "CycloneDX":
         kind, raw = "CycloneDX CBOM", _findings_from_cbom(doc)
     elif "runs" in doc:
         kind, raw = "SARIF", _findings_from_sarif(doc)
     else:
-        raise ValueError("not a CycloneDX CBOM (bomFormat) or a SARIF log (runs)")
+        raise ValueError("this JSON isn't a CycloneDX CBOM (no \"bomFormat\": \"CycloneDX\") or a SARIF log (no \"runs\")")
+    if not raw:
+        raise ValueError(f"this {kind} has no findings with a file and line to score")
     by_lang, unplaced = {}, 0
     if lang_hint == "auto":  # a bare case id like n01_comment exists in every language: let the majority decide
         votes = {}
@@ -171,7 +216,8 @@ def score_upload(data, lang_hint="auto"):
             continue
         by_lang.setdefault(lang, []).append({"file": rel, "line": line, "family": fam})
     if not by_lang:
-        raise ValueError(f"none of the {len(raw)} findings point into corpus/<lang>/<case>/; scan the corpus folder itself")
+        raise ValueError(f"none of the {len(raw)} findings point into a test case; run the scanner on the corpus/ folder "
+                         "(or corpus/<language>/) so its paths name the case folders")
     out = {"format": kind, "findings": len(raw), "outside_corpus": unplaced, "languages": {}}
     for lang, fs in by_lang.items():
         s = score(fs, CASES[lang])
@@ -186,54 +232,102 @@ def score_upload(data, lang_hint="auto"):
             out["cbom"] = validate_cbom(doc)
         except ImportError:  # the schema check is the one part that needs a package: pip install jsonschema
             out["cbom"] = {"skipped": True}
+        except Exception:  # a schema library failure must not lose the score
+            out["cbom"] = {"skipped": True}
     return out
 
 
 # --- HTTP ------------------------------------------------------------------------------
 
+# The page runs only its own inline script and talks only to this server; nothing else may load or frame it.
+CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; "
+       "img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+
+
 class Handler(BaseHTTPRequestHandler):
+    server_version = "groundtruth-pqc"
+    sys_version = ""
+
     def log_message(self, *args):
         pass
 
     def _send(self, body, ctype="application/json", status=HTTPStatus.OK):
         data = body if isinstance(body, bytes) else json.dumps(body).encode()
-        self.send_response(status)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.send_response(status)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Content-Security-Policy", CSP)
+            self.end_headers()
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):  # the browser went away mid-answer
+            pass
+
+    def _error(self, status, msg):
+        self._send({"error": msg}, status=status)
+
+    def _local(self):
+        """Refuse requests whose Host isn't this machine: a web page that rebinds its DNS name to 127.0.0.1 can't use the app."""
+        port = self.server.server_address[1]
+        if self.headers.get("Host", "") in {f"127.0.0.1:{port}", f"localhost:{port}", f"[::1]:{port}"}:
+            return True
+        self._error(HTTPStatus.FORBIDDEN, "open the app at http://127.0.0.1:%d/" % port)
+        return False
+
+    def _guard(self, fn):
+        try:
+            if self._local():
+                fn()
+        except Exception as e:  # never drop the connection without an answer
+            traceback.print_exc()
+            self._error(HTTPStatus.INTERNAL_SERVER_ERROR, f"the app hit an error: {type(e).__name__}: {str(e)[:200]}")
 
     def do_GET(self):
+        self._guard(self._get)
+
+    def do_POST(self):
+        self._guard(self._post)
+
+    def _get(self):
         u = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         lang = q.get("lang")
-        if u.path == "/":
+        if u.path in ("/", "/index.html"):
             return self._send((HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
         if u.path == "/api/overview":
             return self._send(overview())
-        if u.path == "/api/cases" and lang in CASES:
+        if u.path in ("/api/cases", "/api/case") and lang not in CASES:
+            return self._error(HTTPStatus.NOT_FOUND, f"no language {str(lang)[:40]!r}; the languages are {', '.join(CASES)}")
+        if u.path == "/api/cases":
             return self._send(case_list(lang))
-        if u.path == "/api/case" and lang in CASES:
+        if u.path == "/api/case":
             d = case_detail(lang, q.get("id", ""))
-            return self._send(d) if d else self._send({"error": "no such case"}, status=HTTPStatus.NOT_FOUND)
+            return self._send(d) if d else self._error(HTTPStatus.NOT_FOUND, f"no case {q.get('id', '')[:80]!r} in {lang}")
         if u.path == "/api/sample":
             return self._send((HERE / "sample-cbom.json").read_bytes())
-        self._send({"error": "not found"}, status=HTTPStatus.NOT_FOUND)
+        self._error(HTTPStatus.NOT_FOUND, "not found")
 
-    def do_POST(self):
+    def _post(self):
         u = urlparse(self.path)
         if u.path != "/api/score":
-            return self._send({"error": "not found"}, status=HTTPStatus.NOT_FOUND)
-        n = int(self.headers.get("Content-Length") or 0)
-        if not 0 < n <= MAX_UPLOAD:
-            return self._send({"error": f"upload must be 1 byte to {MAX_UPLOAD // 2**20} MB"}, status=HTTPStatus.BAD_REQUEST)
-        lang = parse_qs(u.query).get("lang", ["auto"])[0]
+            return self._error(HTTPStatus.NOT_FOUND, "not found")
         try:
-            self._send(score_upload(self.rfile.read(n), lang if lang in CASES else "auto"))
-        except (ValueError, json.JSONDecodeError) as e:
-            self._send({"error": str(e)}, status=HTTPStatus.BAD_REQUEST)
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            n = -1
+        if not 0 < n <= MAX_UPLOAD:
+            self.close_connection = True  # the body is left unread
+            return self._error(HTTPStatus.REQUEST_ENTITY_TOO_LARGE if n > MAX_UPLOAD else HTTPStatus.BAD_REQUEST,
+                               f"the file must be between 1 byte and {MAX_UPLOAD // 2**20} MB")
+        lang = parse_qs(u.query).get("lang", ["auto"])[0]
+        body = self.rfile.read(n)
+        try:
+            self._send(score_upload(body, lang if lang in CASES else "auto"))
+        except ValueError as e:
+            self._error(HTTPStatus.BAD_REQUEST, str(e))
 
 
 def main(argv=None):

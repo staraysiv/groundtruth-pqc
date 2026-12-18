@@ -41,7 +41,7 @@ python3 -m app        # opens http://127.0.0.1:8765; --port to change it, --no-b
 3. **A case.** Its source, with the answer key's lines shaded. Pick a scanner on the left to see what it reported on each line (green: matched an asset, red: false alarm, amber: a name that maps to no algorithm) and what it missed.
 4. **Score your scanner.** Run your scanner on `corpus/` (or `corpus/<lang>/`), save its CycloneDX CBOM or SARIF output, and drop the file on the page. You get precision, recall and F1, the rank it would take on the leaderboard, and the result for every case; click a case to see it. *Try a sample CBOM* shows the flow with PQBlocks cbom-scanner's output.
 
-Reported paths can be absolute, relative or `file://` URIs, from any operating system, as long as they contain the case folder; language is detected from them, or pick it. The app listens on 127.0.0.1 only, reads nothing outside the repository and sends nothing anywhere. Refresh the demo with `python3 app/record_demo.py` (needs Chrome and Pillow).
+Reported paths can be absolute, relative or `file://` URIs, from any operating system, as long as they contain the case folder; language is detected from them, or pick it. If something goes wrong (the app was stopped, a link points nowhere, a file isn't a CBOM or SARIF) the page says what happened and how to fix it, with a *Try again* button. Everything works from the keyboard. The app listens on 127.0.0.1 only, refuses requests addressed to any other host name, reads nothing outside the repository and sends nothing anywhere. Refresh the demo with `python3 app/record_demo.py` (needs Chrome and Pillow).
 
 ## What GROUND is
 
@@ -326,6 +326,7 @@ Full diagram and the reasoning behind each design decision: [docs/architecture.m
 git clone https://github.com/staraysiv/groundtruth-pqc.git
 cd groundtruth-pqc
 python3 tests/test_bench.py      # check the answer key and the scorer
+python3 tests/test_app.py        # check the app: API, any-shape uploads, every screen in headless Chrome
 
 # optional: install the third-party scanners (skipped automatically if missing)
 python3 -m venv .venv && .venv/bin/pip install semgrep
