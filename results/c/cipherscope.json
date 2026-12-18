@@ -5,40 +5,40 @@
     "overall": {
       "tp": 29,
       "fp": 0,
-      "fn": 64,
+      "fn": 83,
       "precision": 1.0,
-      "recall": 0.3118279569892473,
-      "f1": 0.4754098360655738
+      "recall": 0.25892857142857145,
+      "f1": 0.4113475177304965
     },
     "categories": {
       "direct": {
         "tp": 25,
         "fp": 0,
-        "fn": 45,
+        "fn": 60,
         "precision": 1.0,
-        "recall": 0.35714285714285715,
-        "f1": 0.5263157894736842
+        "recall": 0.29411764705882354,
+        "f1": 0.45454545454545453
       },
       "alias": {
         "tp": 3,
         "fp": 0,
-        "fn": 5,
+        "fn": 6,
         "precision": 1.0,
-        "recall": 0.375,
-        "f1": 0.5454545454545454
+        "recall": 0.3333333333333333,
+        "f1": 0.5
       },
       "wrapper": {
         "tp": 1,
         "fp": 0,
-        "fn": 10,
+        "fn": 11,
         "precision": 1.0,
-        "recall": 0.09090909090909091,
-        "f1": 0.16666666666666669
+        "recall": 0.08333333333333333,
+        "f1": 0.15384615384615385
       },
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 4,
+        "fn": 6,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -656,6 +656,121 @@
         "false_positives": []
       },
       {
+        "case": "d59_boring_aead_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/d59_boring_aead_aes_gcm/main.c:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d60_boring_aead_chacha",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@c/d60_boring_aead_chacha/main.c:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d61_boring_mlkem768",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d61_boring_mlkem768/main.c:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d62_boring_mldsa65",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-DSA@c/d62_boring_mldsa65/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d63_boring_slhdsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SLH-DSA@c/d63_boring_slhdsa/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d64_boring_xwing",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d64_boring_xwing/main.c:9",
+          "X25519@c/d64_boring_xwing/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d65_boring_x25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "X25519@c/d65_boring_x25519/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d66_boring_ed25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "EdDSA@c/d66_boring_ed25519/main.c:7"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d67_boring_hpke_mlkem",
+        "category": "direct",
+        "tp": 0,
+        "fn": 4,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d67_boring_hpke_mlkem/main.c:11",
+          "HKDF@c/d67_boring_hpke_mlkem/main.c:14",
+          "SHA2@c/d67_boring_hpke_mlkem/main.c:14",
+          "AES@c/d67_boring_hpke_mlkem/main.c:14"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d68_boring_tls_group_ids",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d68_boring_tls_group_ids/main.c:6",
+          "X25519@c/d68_boring_tls_group_ids/main.c:6"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_macro",
         "category": "alias",
         "tp": 1,
@@ -734,6 +849,17 @@
         "fp": 0,
         "misses": [
           "SHA1@c/a08_mbed_alg_macro/main.c:4"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a09_boring_aead_ptr",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/a09_boring_aead_ptr/main.c:6"
         ],
         "false_positives": []
       },
@@ -837,6 +963,17 @@
         "false_positives": []
       },
       {
+        "case": "w10_boring_kem_helper_file",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/w10_boring_kem_helper_file/kem.c:8"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "c01_env_default",
         "category": "runtime-config",
         "tp": 0,
@@ -877,6 +1014,18 @@
         "fp": 0,
         "misses": [
           "ML-KEM@c/c04_env_oqs_kem/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c05_env_boring_groups",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/c05_env_boring_groups/main.c:8",
+          "X25519@c/c05_env_boring_groups/main.c:8"
         ],
         "false_positives": []
       },
@@ -951,6 +1100,15 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n09_boring_base64_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
       }
     ],
     "unclassified_findings": 0,
@@ -965,12 +1123,6 @@
       "raw_rule": "symmetric"
     },
     {
-      "file": "c/d23_sodium_box/main.c",
-      "line": 7,
-      "family": "X25519",
-      "raw_rule": "keyexchange"
-    },
-    {
       "file": "c/d25_sodium_xchacha20/main.c",
       "line": 10,
       "family": "XChaCha20-Poly1305",
@@ -981,6 +1133,12 @@
       "line": 12,
       "family": "XChaCha20-Poly1305",
       "raw_rule": "symmetric"
+    },
+    {
+      "file": "c/d23_sodium_box/main.c",
+      "line": 7,
+      "family": "X25519",
+      "raw_rule": "keyexchange"
     },
     {
       "file": "c/d32_wolf_ecc_keygen/main.c",
@@ -1007,12 +1165,6 @@
       "raw_rule": "hash"
     },
     {
-      "file": "c/d56_oqs_ml_dsa/main.c",
-      "line": 5,
-      "family": "ML-DSA-65",
-      "raw_rule": "signature"
-    },
-    {
       "file": "c/d09_hmac_sha256/main.c",
       "line": 11,
       "family": "SHA-256",
@@ -1025,9 +1177,129 @@
       "raw_rule": "mac"
     },
     {
+      "file": "c/d20_rsa_legacy/main.c",
+      "line": 10,
+      "family": "RSA",
+      "raw_rule": "signature"
+    },
+    {
       "file": "c/d11_des_legacy/main.c",
       "line": 10,
       "family": "DES",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "c/d30_sodium_kx/main.c",
+      "line": 7,
+      "family": "X25519",
+      "raw_rule": "keyexchange"
+    },
+    {
+      "file": "c/d18_dh_params/main.c",
+      "line": 11,
+      "family": "DH",
+      "raw_rule": "keyexchange"
+    },
+    {
+      "file": "c/d06_sha1_evp/main.c",
+      "line": 11,
+      "family": "SHA-1",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "c/a07_oqs_name_string/main.c",
+      "line": 7,
+      "family": "ML-DSA-87",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "c/d31_wolf_rsa_keygen/main.c",
+      "line": 11,
+      "family": "RSA",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "c/d16_pbkdf2/main.c",
+      "line": 9,
+      "family": "PBKDF2",
+      "raw_rule": "kdf"
+    },
+    {
+      "file": "c/d16_pbkdf2/main.c",
+      "line": 9,
+      "family": "SHA-256",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "c/d17_chacha20_poly1305/main.c",
+      "line": 11,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "c/d08_sha256_oneshot/main.c",
+      "line": 9,
+      "family": "SHA-256",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "c/d10_triple_des/main.c",
+      "line": 11,
+      "family": "3DES",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "c/a01_macro/main.c",
+      "line": 13,
+      "family": "SHA-1",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "c/d12_rc4/main.c",
+      "line": 11,
+      "family": "RC4",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "c/d24_sodium_sign/main.c",
+      "line": 7,
+      "family": "Ed25519",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "c/d19_ecdsa_legacy/main.c",
+      "line": 9,
+      "family": "ECDSA-P256",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "c/a06_sodium_macro/main.c",
+      "line": 10,
+      "family": "AES-256-GCM",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "c/d56_oqs_ml_dsa/main.c",
+      "line": 5,
+      "family": "ML-DSA-65",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "c/d26_sodium_aes256gcm/main.c",
+      "line": 10,
+      "family": "AES-256-GCM",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "c/d26_sodium_aes256gcm/main.c",
+      "line": 11,
+      "family": "AES-256-GCM",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "c/d07_aes_gcm/main.c",
+      "line": 11,
+      "family": "AES-GCM",
       "raw_rule": "symmetric"
     },
     {
@@ -1043,124 +1315,10 @@
       "raw_rule": "mac"
     },
     {
-      "file": "c/d16_pbkdf2/main.c",
-      "line": 9,
-      "family": "SHA-256",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "c/d16_pbkdf2/main.c",
-      "line": 9,
-      "family": "PBKDF2",
-      "raw_rule": "kdf"
-    },
-    {
-      "file": "c/a01_macro/main.c",
-      "line": 13,
-      "family": "SHA-1",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "c/d20_rsa_legacy/main.c",
-      "line": 10,
-      "family": "RSA",
-      "raw_rule": "signature"
-    },
-    {
-      "file": "c/d08_sha256_oneshot/main.c",
-      "line": 9,
-      "family": "SHA-256",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "c/d10_triple_des/main.c",
-      "line": 11,
-      "family": "3DES",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/d06_sha1_evp/main.c",
-      "line": 11,
-      "family": "SHA-1",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "c/d31_wolf_rsa_keygen/main.c",
-      "line": 11,
-      "family": "RSA",
-      "raw_rule": "signature"
-    },
-    {
-      "file": "c/d26_sodium_aes256gcm/main.c",
-      "line": 10,
-      "family": "AES-256-GCM",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/d26_sodium_aes256gcm/main.c",
-      "line": 11,
-      "family": "AES-256-GCM",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/d24_sodium_sign/main.c",
-      "line": 7,
-      "family": "Ed25519",
-      "raw_rule": "signature"
-    },
-    {
-      "file": "c/d12_rc4/main.c",
-      "line": 11,
-      "family": "RC4",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/d17_chacha20_poly1305/main.c",
-      "line": 11,
-      "family": "ChaCha20-Poly1305",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/d30_sodium_kx/main.c",
-      "line": 7,
-      "family": "X25519",
-      "raw_rule": "keyexchange"
-    },
-    {
-      "file": "c/a06_sodium_macro/main.c",
-      "line": 10,
-      "family": "AES-256-GCM",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/d19_ecdsa_legacy/main.c",
-      "line": 9,
-      "family": "ECDSA-P256",
-      "raw_rule": "signature"
-    },
-    {
-      "file": "c/d18_dh_params/main.c",
-      "line": 11,
-      "family": "DH",
-      "raw_rule": "keyexchange"
-    },
-    {
-      "file": "c/a07_oqs_name_string/main.c",
-      "line": 7,
-      "family": "ML-DSA-87",
-      "raw_rule": "signature"
-    },
-    {
       "file": "c/d58_oqs_falcon/main.c",
       "line": 5,
       "family": "Falcon-512",
       "raw_rule": "signature"
-    },
-    {
-      "file": "c/d07_aes_gcm/main.c",
-      "line": 11,
-      "family": "AES-GCM",
-      "raw_rule": "symmetric"
     },
     {
       "file": "c/d15_sha3/main.c",

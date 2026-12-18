@@ -3,45 +3,45 @@
   "version": "1.5.0",
   "score": {
     "overall": {
-      "tp": 20,
-      "fp": 2,
-      "fn": 73,
-      "precision": 0.9090909090909091,
-      "recall": 0.21505376344086022,
-      "f1": 0.3478260869565218
+      "tp": 24,
+      "fp": 4,
+      "fn": 88,
+      "precision": 0.8571428571428571,
+      "recall": 0.21428571428571427,
+      "f1": 0.34285714285714286
     },
     "categories": {
       "direct": {
-        "tp": 13,
-        "fp": 0,
-        "fn": 57,
-        "precision": 1.0,
-        "recall": 0.18571428571428572,
-        "f1": 0.3132530120481928
+        "tp": 16,
+        "fp": 2,
+        "fn": 69,
+        "precision": 0.8888888888888888,
+        "recall": 0.18823529411764706,
+        "f1": 0.3106796116504854
       },
       "alias": {
         "tp": 2,
         "fp": 0,
-        "fn": 6,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.2222222222222222,
+        "f1": 0.3636363636363636
+      },
+      "wrapper": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 9,
         "precision": 1.0,
         "recall": 0.25,
         "f1": 0.4
       },
-      "wrapper": {
-        "tp": 2,
-        "fp": 0,
-        "fn": 9,
-        "precision": 1.0,
-        "recall": 0.18181818181818182,
-        "f1": 0.3076923076923077
-      },
       "runtime-config": {
         "tp": 3,
         "fp": 0,
-        "fn": 1,
+        "fn": 3,
         "precision": 1.0,
-        "recall": 0.75,
-        "f1": 0.8571428571428571
+        "recall": 0.5,
+        "f1": 0.6666666666666666
       },
       "negative": {
         "tp": 0,
@@ -679,6 +679,119 @@
         "false_positives": []
       },
       {
+        "case": "d59_boring_aead_aes_gcm",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/d59_boring_aead_aes_gcm/main.c:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d60_boring_aead_chacha",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@c/d60_boring_aead_chacha/main.c:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d61_boring_mlkem768",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d62_boring_mldsa65",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d63_boring_slhdsa",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d64_boring_xwing",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d64_boring_xwing/main.c:9",
+          "X25519@c/d64_boring_xwing/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d65_boring_x25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 1,
+        "misses": [
+          "X25519@c/d65_boring_x25519/main.c:7"
+        ],
+        "false_positives": [
+          "EC@c/d65_boring_x25519/main.c:3"
+        ]
+      },
+      {
+        "case": "d66_boring_ed25519",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 1,
+        "misses": [
+          "EdDSA@c/d66_boring_ed25519/main.c:7"
+        ],
+        "false_positives": [
+          "EC@c/d66_boring_ed25519/main.c:3"
+        ]
+      },
+      {
+        "case": "d67_boring_hpke_mlkem",
+        "category": "direct",
+        "tp": 0,
+        "fn": 4,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d67_boring_hpke_mlkem/main.c:11",
+          "HKDF@c/d67_boring_hpke_mlkem/main.c:14",
+          "SHA2@c/d67_boring_hpke_mlkem/main.c:14",
+          "AES@c/d67_boring_hpke_mlkem/main.c:14"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d68_boring_tls_group_ids",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d68_boring_tls_group_ids/main.c:6",
+          "X25519@c/d68_boring_tls_group_ids/main.c:6"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_macro",
         "category": "alias",
         "tp": 0,
@@ -759,6 +872,17 @@
         "fp": 0,
         "misses": [
           "SHA1@c/a08_mbed_alg_macro/main.c:4"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a09_boring_aead_ptr",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/a09_boring_aead_ptr/main.c:6"
         ],
         "false_positives": []
       },
@@ -860,6 +984,15 @@
         "false_positives": []
       },
       {
+        "case": "w10_boring_kem_helper_file",
+        "category": "wrapper",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "c01_env_default",
         "category": "runtime-config",
         "tp": 1,
@@ -895,6 +1028,18 @@
         "fn": 0,
         "fp": 0,
         "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "c05_env_boring_groups",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/c05_env_boring_groups/main.c:8",
+          "X25519@c/c05_env_boring_groups/main.c:8"
+        ],
         "false_positives": []
       },
       {
@@ -971,9 +1116,18 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n09_boring_base64_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
       }
     ],
-    "unclassified_findings": 10,
+    "unclassified_findings": 11,
     "redundant_findings": 5,
     "out_of_corpus_findings": 0,
     "cbom": {
@@ -1104,6 +1258,18 @@
       "raw_rule": "ECC-001-2-28"
     },
     {
+      "file": "c/d65_boring_x25519/main.c",
+      "line": 3,
+      "family": "ECC",
+      "raw_rule": "ECC-001-3-18"
+    },
+    {
+      "file": "c/d66_boring_ed25519/main.c",
+      "line": 3,
+      "family": "ECC",
+      "raw_rule": "ECC-001-3-18"
+    },
+    {
       "file": "c/d42_wolf_tls_hybrid/main.c",
       "line": 10,
       "family": "AES-GCM",
@@ -1132,6 +1298,12 @@
       "line": 8,
       "family": "ML-KEM",
       "raw_rule": "PQC-MLKEM-001-8-30"
+    },
+    {
+      "file": "c/c05_env_boring_groups/main.c",
+      "line": 8,
+      "family": "Hybrid-KEM",
+      "raw_rule": "HYBRID-001-8-27"
     },
     {
       "file": "c/d13_ml_kem/main.c",
@@ -1204,6 +1376,30 @@
       "line": 10,
       "family": "TLS",
       "raw_rule": "TLS-002-10-38"
+    },
+    {
+      "file": "c/d61_boring_mlkem768/main.c",
+      "line": 3,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-3-18"
+    },
+    {
+      "file": "c/d62_boring_mldsa65/main.c",
+      "line": 3,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-3-18"
+    },
+    {
+      "file": "c/d63_boring_slhdsa/main.c",
+      "line": 3,
+      "family": "SLH-DSA",
+      "raw_rule": "PQC-SLHDSA-001-3-18"
+    },
+    {
+      "file": "c/w10_boring_kem_helper_file/kem.c",
+      "line": 2,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-2-18"
     }
   ]
 }

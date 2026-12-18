@@ -59,7 +59,7 @@ flowchart LR
 ## Scope
 
 - **First version:** Python corpus, 3 scanners plus the regex baseline (`cryptoscan.py`).
-- **Now:** Python, C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS 4 and liboqs, one program per case, syntax-checked by clang against the header trees in `C_INCLUDES`), Go (1.27 standard library and `golang.org/x/crypto`, one module, `go vet` in the self-checks) and Java: standard JCA, Bouncy Castle 1.87, Spring Security Crypto and three JWT libraries. Each case is its own package, so Java tools see 70 distinct cases; CBOMkit gets the pinned jars (`harness/fetch_java_deps.sh`) on its classpath.
+- **Now:** Python, C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS 4, liboqs and BoringSSL, one program per case, syntax-checked by clang against the header trees in `C_INCLUDES`), Go (1.27 standard library and `golang.org/x/crypto`, one module, `go vet` in the self-checks) and Java: standard JCA, Bouncy Castle 1.87, Spring Security Crypto and three JWT libraries. Each case is its own package, so Java tools see 70 distinct cases; CBOMkit gets the pinned jars (`harness/fetch_java_deps.sh`) on its classpath.
 - **Cross-check:** CryptoAPI-Bench's 67 algorithm-choice cases, scored per case with its authors' labels (`crosscheck/`).
 - **Later:** more C and Go libraries, and binaries.
 - **Out of scope:** TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) already covers.

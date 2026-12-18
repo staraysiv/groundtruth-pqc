@@ -14,7 +14,7 @@ CodeQL has no crypto inventory query for Go.
 The queries are MIT; the CodeQL CLI is under the GitHub CodeQL Terms and Conditions (free for
 research and open-source code), so it is downloaded by you and never committed. C needs a build: the
 adapter compiles a temporary copy of each case with clang against the OpenSSL 3.5, libsodium, wolfSSL, mbedTLS and liboqs headers
-(C_INCLUDES, default Homebrew's) while CodeQL traces the compiler. Java is compiled the same way, with
+(C_INCLUDES, default Homebrew's; BoringSSL's for the BoringSSL cases) while CodeQL traces the compiler. Java is compiled the same way, with
 the bundle's own JDK 25 against the jars in vendor/java. Python is extracted without a build.
 # ponytail: runs on the host like Semgrep, not in a network-off container.
 """
@@ -34,6 +34,16 @@ JAVA_DEPS = ROOT / "vendor" / "java"  # the same jars CBOMkit compiles against (
 # Header trees for the C corpus, colon-separated in C_INCLUDES; default: Homebrew openssl@3.5, libsodium, wolfssl, mbedtls, liboqs.
 C_INCLUDES = [Path(p) for p in os.environ.get("C_INCLUDES", ":".join(
     f"/opt/homebrew/opt/{f}/include" for f in ("openssl@3.5", "libsodium", "wolfssl", "mbedtls", "liboqs"))).split(":")]
+# BoringSSL's headers are also named openssl/*.h, so cases whose dir name contains "boring" get them in place of OpenSSL's.
+# Setup: the release tarball, checksum-checked (sha256 422f8e94...), unpacked into vendor/boringssl/src:
+#   gh release download 0.20261208.0 -R google/boringssl -p 'boringssl-0.20261208.0.tar.gz' -D vendor/boringssl
+BORINGSSL_INCLUDE = Path(os.environ.get("BORINGSSL_INCLUDE", ROOT / "vendor" / "boringssl" / "src" / "include"))
+
+
+def c_includes(case_dir):
+    if "boring" in Path(case_dir).name:
+        return [BORINGSSL_INCLUDE, *(i for i in C_INCLUDES if "openssl" not in str(i))]
+    return C_INCLUDES
 INVENTORY = "experimental/cryptography/inventory/new_models/AllCryptoAlgorithms.ql"
 SLICES = "experimental/quantum/InventorySlices/Known{}Algorithm.ql"
 QUERIES = {"c": ("cpp", [INVENTORY]), "python": ("python", [INVENTORY]),
@@ -77,7 +87,7 @@ def _c_build(src):
     cmds = []
     for f in sorted(src.glob("*/*.c")):
         argv = [cc, "-c", *(["-isysroot", sdk] if sdk else []), "-Wno-deprecated-declarations",
-                *(f"-I{i}" for i in C_INCLUDES), f"-I{f.parent}", str(f), "-o", f"{f}.o"]
+                *(f"-I{i}" for i in c_includes(f.parent)), f"-I{f.parent}", str(f), "-o", f"{f}.o"]
         cmds.append("--command=" + " ".join(shlex.quote(a) for a in argv))
     return cmds
 
@@ -114,7 +124,10 @@ def scan(corpus_root, lang):
                 url = element.get("url") if isinstance(element, dict) else None
                 if not url or not url.get("uri", "").startswith("file://"):
                     continue  # no source location (e.g. an element inside a library jar)
-                findings.append({"file": os.path.relpath(url["uri"].removeprefix("file://"), src),
+                rel = os.path.relpath(url["uri"].removeprefix("file://"), src)
+                if rel.startswith(".."):
+                    continue  # inside a library's own headers (BoringSSL's sha2.h macros), not the case
+                findings.append({"file": rel,
                                  "line": url["startLine"], "family": str(name).removeprefix("Use of algorithm "),
                                  "raw_rule": f"{pack}/{path.stem}"})
     return findings

@@ -3,42 +3,42 @@
   "version": "2.27.7 \u00b7 experimental crypto inventory",
   "score": {
     "overall": {
-      "tp": 14,
-      "fp": 1,
-      "fn": 79,
-      "precision": 0.9333333333333333,
-      "recall": 0.15053763440860216,
-      "f1": 0.25925925925925924
+      "tp": 20,
+      "fp": 6,
+      "fn": 92,
+      "precision": 0.7692307692307693,
+      "recall": 0.17857142857142858,
+      "f1": 0.2898550724637681
     },
     "categories": {
       "direct": {
-        "tp": 12,
-        "fp": 1,
-        "fn": 58,
-        "precision": 0.9230769230769231,
-        "recall": 0.17142857142857143,
-        "f1": 0.2891566265060241
+        "tp": 18,
+        "fp": 6,
+        "fn": 67,
+        "precision": 0.75,
+        "recall": 0.21176470588235294,
+        "f1": 0.33027522935779813
       },
       "alias": {
         "tp": 1,
         "fp": 0,
-        "fn": 7,
+        "fn": 8,
         "precision": 1.0,
-        "recall": 0.125,
-        "f1": 0.2222222222222222
+        "recall": 0.1111111111111111,
+        "f1": 0.19999999999999998
       },
       "wrapper": {
         "tp": 1,
         "fp": 0,
-        "fn": 10,
+        "fn": 11,
         "precision": 1.0,
-        "recall": 0.09090909090909091,
-        "f1": 0.16666666666666669
+        "recall": 0.08333333333333333,
+        "f1": 0.15384615384615385
       },
       "runtime-config": {
         "tp": 0,
         "fp": 0,
-        "fn": 4,
+        "fn": 6,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -683,6 +683,118 @@
         "false_positives": []
       },
       {
+        "case": "d59_boring_aead_aes_gcm",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d60_boring_aead_chacha",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d61_boring_mlkem768",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d61_boring_mlkem768/main.c:10"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d62_boring_mldsa65",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 2,
+        "misses": [
+          "ML-DSA@c/d62_boring_mldsa65/main.c:8"
+        ],
+        "false_positives": [
+          "DSA@c/d62_boring_mldsa65/main.c:8",
+          "DSA@c/d62_boring_mldsa65/main.c:9"
+        ]
+      },
+      {
+        "case": "d63_boring_slhdsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 3,
+        "misses": [
+          "SLH-DSA@c/d63_boring_slhdsa/main.c:8"
+        ],
+        "false_positives": [
+          "DSA@c/d63_boring_slhdsa/main.c:8",
+          "DSA@c/d63_boring_slhdsa/main.c:9",
+          "DSA@c/d63_boring_slhdsa/main.c:10"
+        ]
+      },
+      {
+        "case": "d64_boring_xwing",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d64_boring_xwing/main.c:9",
+          "X25519@c/d64_boring_xwing/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d65_boring_x25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d66_boring_ed25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d67_boring_hpke_mlkem",
+        "category": "direct",
+        "tp": 2,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d67_boring_hpke_mlkem/main.c:11",
+          "HKDF@c/d67_boring_hpke_mlkem/main.c:14"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d68_boring_tls_group_ids",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d68_boring_tls_group_ids/main.c:6",
+          "X25519@c/d68_boring_tls_group_ids/main.c:6"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "a01_macro",
         "category": "alias",
         "tp": 1,
@@ -765,6 +877,17 @@
         "fp": 0,
         "misses": [
           "SHA1@c/a08_mbed_alg_macro/main.c:4"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "a09_boring_aead_ptr",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/a09_boring_aead_ptr/main.c:6"
         ],
         "false_positives": []
       },
@@ -868,6 +991,17 @@
         "false_positives": []
       },
       {
+        "case": "w10_boring_kem_helper_file",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/w10_boring_kem_helper_file/kem.c:8"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "c01_env_default",
         "category": "runtime-config",
         "tp": 0,
@@ -908,6 +1042,18 @@
         "fp": 0,
         "misses": [
           "ML-KEM@c/c04_env_oqs_kem/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "c05_env_boring_groups",
+        "category": "runtime-config",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/c05_env_boring_groups/main.c:8",
+          "X25519@c/c05_env_boring_groups/main.c:8"
         ],
         "false_positives": []
       },
@@ -982,10 +1128,19 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n09_boring_base64_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
       }
     ],
-    "unclassified_findings": 9,
-    "redundant_findings": 6,
+    "unclassified_findings": 13,
+    "redundant_findings": 12,
     "out_of_corpus_findings": 0
   },
   "findings": [
@@ -1010,13 +1165,13 @@
     {
       "file": "c/d07_aes_gcm/main.c",
       "line": 11,
-      "family": "AES256",
+      "family": "GCM",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
       "file": "c/d07_aes_gcm/main.c",
       "line": 11,
-      "family": "GCM",
+      "family": "AES256",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
@@ -1161,6 +1316,138 @@
       "file": "c/d20_rsa_legacy/main.c",
       "line": 14,
       "family": "RSA",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d59_boring_aead_aes_gcm/main.c",
+      "line": 12,
+      "family": "GCM",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d59_boring_aead_aes_gcm/main.c",
+      "line": 12,
+      "family": "AES256",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d60_boring_aead_chacha/main.c",
+      "line": 12,
+      "family": "UNKNOWN",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d60_boring_aead_chacha/main.c",
+      "line": 12,
+      "family": "POLY1305",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d60_boring_aead_chacha/main.c",
+      "line": 12,
+      "family": "CHACHA20POLY1305",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d62_boring_mldsa65/main.c",
+      "line": 8,
+      "family": "DSA",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d62_boring_mldsa65/main.c",
+      "line": 9,
+      "family": "DSA",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d63_boring_slhdsa/main.c",
+      "line": 8,
+      "family": "DSA",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d63_boring_slhdsa/main.c",
+      "line": 8,
+      "family": "SHA2",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d63_boring_slhdsa/main.c",
+      "line": 9,
+      "family": "DSA",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d63_boring_slhdsa/main.c",
+      "line": 9,
+      "family": "SHA2",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d63_boring_slhdsa/main.c",
+      "line": 10,
+      "family": "DSA",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d63_boring_slhdsa/main.c",
+      "line": 10,
+      "family": "SHA2",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d65_boring_x25519/main.c",
+      "line": 7,
+      "family": "X25519",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d65_boring_x25519/main.c",
+      "line": 8,
+      "family": "X25519",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d65_boring_x25519/main.c",
+      "line": 9,
+      "family": "X25519",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d66_boring_ed25519/main.c",
+      "line": 7,
+      "family": "ED25519",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d66_boring_ed25519/main.c",
+      "line": 8,
+      "family": "ED25519",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d66_boring_ed25519/main.c",
+      "line": 9,
+      "family": "ED25519",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d67_boring_hpke_mlkem/main.c",
+      "line": 14,
+      "family": "SHA256",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d67_boring_hpke_mlkem/main.c",
+      "line": 14,
+      "family": "GCM",
+      "raw_rule": "cpp/AllCryptoAlgorithms"
+    },
+    {
+      "file": "c/d67_boring_hpke_mlkem/main.c",
+      "line": 14,
+      "family": "AES256",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {

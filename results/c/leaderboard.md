@@ -1,17 +1,17 @@
 # Leaderboard: C
 
-Corpus `0425f4ff1541` · 87 cases, 93 labelled assets · run 2026-12-18T00:24:00Z
+Corpus `462d1c3534cf` · 101 cases, 112 labelled assets · run 2026-12-18T00:44:20Z
 
 | Scanner | Version | Precision | Recall | F1 | direct recall | alias recall | wrapper recall | runtime-config recall | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|
-| pqblocks-scan | 0.1.0 | 79% | 40% | 53% | 40% | 62% | 18% | 50% | 6 | ✅ |
-| cipherscope | 0.3.0 | 100% | 31% | 48% | 36% | 38% | 9% | 0% | 0 | — |
-| oqs-scanner | v2.2.1 · ast-grep 0.51.4 | 100% | 22% | 35% | 27% | 0% | 9% | 0% | 0 | ✅ |
-| cryptoscan | 1.5.0 | 91% | 22% | 35% | 19% | 25% | 18% | 75% | 2 | ✅ |
-| codeql | 2.27.7 · experimental crypto inventory | 93% | 15% | 26% | 17% | 12% | 9% | 0% | 0 | — |
-| regex-baseline | repo | 65% | 16% | 26% | 16% | 0% | 18% | 50% | 4 | — |
-| pqc-cbom-scan | 0.3.0 · `29c5aa6` | 71% | 13% | 22% | 10% | 25% | 9% | 50% | 5 | ✅ |
-| pqswitch | 1.0.10 | 100% | 3% | 6% | 3% | 0% | 9% | 0% | 0 | — |
+| pqblocks-scan | 0.1.0 | 83% | 44% | 57% | 45% | 56% | 17% | 67% | 6 | ✅ |
+| cipherscope | 0.3.0 | 100% | 26% | 41% | 29% | 33% | 8% | 0% | 0 | — |
+| cryptoscan | 1.5.0 | 86% | 21% | 34% | 19% | 22% | 25% | 50% | 2 | ✅ |
+| oqs-scanner | v2.2.1 · ast-grep 0.51.4 | 100% | 18% | 30% | 22% | 0% | 8% | 0% | 0 | ✅ |
+| codeql | 2.27.7 · experimental crypto inventory | 77% | 18% | 29% | 21% | 11% | 8% | 0% | 0 | — |
+| pqc-cbom-scan | 0.3.0 · `29c5aa6` | 78% | 16% | 27% | 13% | 22% | 17% | 50% | 5 | ✅ |
+| regex-baseline | repo | 68% | 15% | 25% | 14% | 0% | 17% | 50% | 4 | — |
+| pqswitch | 1.0.10 | 100% | 3% | 5% | 2% | 0% | 8% | 0% | 0 | — |
 | semgrep | no c support | | | | | | | | | |
 | cryptosweep | no c support | | | | | | | | | |
 | cbomkit | no c support | | | | | | | | | |

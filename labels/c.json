@@ -5,7 +5,7 @@
   "anchor": "A substring that appears on exactly one line of the file. The loader turns it into a line number, so labels survive edits. A list gives alternative lines that are equally correct.",
   "negative": "Negative cases contain crypto words but no crypto. Any finding in them is a false positive. Non-cryptographic hashes, random bytes alone and Base64 are not assets.",
   "optional": "An optional asset is implied by another (e.g. SHA-512 inside Ed25519). Reporting it is not a false positive; missing it is not a miss.",
-  "toolchain": "OpenSSL 3.5 (ML-KEM, ML-DSA and the X25519MLKEM768 TLS group need 3.5 or later), libsodium 1.0.22, wolfSSL 5.9.4 (Homebrew's build: ML-KEM but not ML-DSA), mbedTLS 4.3 (the PSA Crypto API; no DES) and liboqs 0.17; legacy low-level OpenSSL APIs are deprecated but still built. Each case is its own program."
+  "toolchain": "OpenSSL 3.5 (ML-KEM, ML-DSA and the X25519MLKEM768 TLS group need 3.5 or later), libsodium 1.0.22, wolfSSL 5.9.4 (Homebrew's build: ML-KEM but not ML-DSA), mbedTLS 4.3 (the PSA Crypto API; no DES), liboqs 0.17 and BoringSSL 0.20261208.0 (cases whose id contains \"boring\", built against BoringSSL's headers instead of OpenSSL's); legacy low-level OpenSSL APIs are deprecated but still built. Each case is its own program."
  },
  "cases": [
   {
@@ -974,6 +974,206 @@
    ]
   },
   {
+   "id": "d59_boring_aead_aes_gcm",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.c",
+     "anchor": "EVP_aead_aes_256_gcm()",
+     "family": "AES",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "d60_boring_aead_chacha",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.c",
+     "anchor": "EVP_aead_chacha20_poly1305()",
+     "family": "ChaCha20",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "d61_boring_mlkem768",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.c",
+     "anchor": [
+      "MLKEM768_generate_key(",
+      "MLKEM768_encap(",
+      "MLKEM768_decap(",
+      "openssl/mlkem.h"
+     ],
+     "family": "ML-KEM",
+     "primitive": "kem"
+    }
+   ]
+  },
+  {
+   "id": "d62_boring_mldsa65",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.c",
+     "anchor": [
+      "MLDSA65_generate_key(",
+      "MLDSA65_sign(",
+      "openssl/mldsa.h"
+     ],
+     "family": "ML-DSA",
+     "primitive": "signature"
+    }
+   ]
+  },
+  {
+   "id": "d63_boring_slhdsa",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.c",
+     "anchor": [
+      "SLHDSA_SHA2_128S_generate_key(",
+      "SLHDSA_SHA2_128S_sign(",
+      "openssl/slhdsa.h"
+     ],
+     "family": "SLH-DSA",
+     "primitive": "signature"
+    },
+    {
+     "file": "main.c",
+     "anchor": [
+      "SLHDSA_SHA2_128S_generate_key(",
+      "SLHDSA_SHA2_128S_sign("
+     ],
+     "family": "SHA2",
+     "primitive": "hash",
+     "optional": true,
+     "note": "the parameter set's internal hash"
+    }
+   ]
+  },
+  {
+   "id": "d64_boring_xwing",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.c",
+     "anchor": [
+      "XWING_generate_key(",
+      "XWING_encap(",
+      "XWING_decap(",
+      "openssl/xwing.h"
+     ],
+     "family": "ML-KEM",
+     "primitive": "kem",
+     "note": "X-Wing: ML-KEM-768 combined with X25519"
+    },
+    {
+     "file": "main.c",
+     "anchor": [
+      "XWING_generate_key(",
+      "XWING_encap(",
+      "XWING_decap(",
+      "openssl/xwing.h"
+     ],
+     "family": "X25519",
+     "primitive": "key-agreement",
+     "note": "the classical half of X-Wing"
+    }
+   ]
+  },
+  {
+   "id": "d65_boring_x25519",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.c",
+     "anchor": [
+      "X25519_keypair(a_pub",
+      "X25519(shared"
+     ],
+     "family": "X25519",
+     "primitive": "key-agreement"
+    }
+   ]
+  },
+  {
+   "id": "d66_boring_ed25519",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.c",
+     "anchor": [
+      "ED25519_keypair(",
+      "ED25519_sign("
+     ],
+     "family": "EdDSA",
+     "primitive": "signature"
+    }
+   ]
+  },
+  {
+   "id": "d67_boring_hpke_mlkem",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.c",
+     "anchor": [
+      "EVP_HPKE_KEY_generate(key, EVP_hpke_mlkem768())",
+      "sizeof enc, EVP_hpke_mlkem768(),"
+     ],
+     "family": "ML-KEM",
+     "primitive": "kem"
+    },
+    {
+     "file": "main.c",
+     "anchor": "EVP_hpke_hkdf_sha256()",
+     "family": "HKDF",
+     "primitive": "kdf"
+    },
+    {
+     "file": "main.c",
+     "anchor": "EVP_hpke_hkdf_sha256()",
+     "family": "SHA2",
+     "primitive": "hash"
+    },
+    {
+     "file": "main.c",
+     "anchor": "EVP_hpke_aes_256_gcm()",
+     "family": "AES",
+     "primitive": "aead"
+    }
+   ]
+  },
+  {
+   "id": "d68_boring_tls_group_ids",
+   "category": "direct",
+   "assets": [
+    {
+     "file": "main.c",
+     "anchor": "SSL_GROUP_X25519_MLKEM768",
+     "family": "ML-KEM",
+     "primitive": "kem",
+     "note": "hybrid TLS group"
+    },
+    {
+     "file": "main.c",
+     "anchor": [
+      "SSL_GROUP_X25519_MLKEM768",
+      "SSL_GROUP_X25519}"
+     ],
+     "family": "X25519",
+     "primitive": "key-agreement",
+     "note": "hybrid half and classical fallback"
+    }
+   ]
+  },
+  {
    "id": "a01_macro",
    "category": "alias",
    "assets": [
@@ -1088,6 +1288,22 @@
      ],
      "family": "SHA1",
      "primitive": "hash"
+    }
+   ]
+  },
+  {
+   "id": "a09_boring_aead_ptr",
+   "category": "alias",
+   "assets": [
+    {
+     "file": "main.c",
+     "anchor": [
+      "= EVP_aead_aes_128_gcm_siv;",
+      "EVP_AEAD_CTX_init(&ctx, record_aead()"
+     ],
+     "family": "AES",
+     "primitive": "aead",
+     "note": "AES-GCM-SIV chosen through a function pointer"
     }
    ]
   },
@@ -1230,6 +1446,25 @@
    ]
   },
   {
+   "id": "w10_boring_kem_helper_file",
+   "category": "wrapper",
+   "assets": [
+    {
+     "file": "kem.c",
+     "anchor": [
+      "MLKEM1024_generate_key(",
+      "MLKEM1024_encap(",
+      "openssl/mlkem.h"
+     ],
+     "family": "ML-KEM",
+     "primitive": "kem",
+     "also": {
+      "main.c": "session_key(key)"
+     }
+    }
+   ]
+  },
+  {
    "id": "c01_env_default",
    "category": "runtime-config",
    "assets": [
@@ -1296,6 +1531,30 @@
    ]
   },
   {
+   "id": "c05_env_boring_groups",
+   "category": "runtime-config",
+   "assets": [
+    {
+     "file": "main.c",
+     "anchor": [
+      "groups = \"X25519MLKEM768:X25519\"",
+      "SSL_CTX_set1_groups_list(ctx, groups)"
+     ],
+     "family": "ML-KEM",
+     "primitive": "kem"
+    },
+    {
+     "file": "main.c",
+     "anchor": [
+      "groups = \"X25519MLKEM768:X25519\"",
+      "SSL_CTX_set1_groups_list(ctx, groups)"
+     ],
+     "family": "X25519",
+     "primitive": "key-agreement"
+    }
+   ]
+  },
+  {
    "id": "n01_comment",
    "category": "negative",
    "assets": []
@@ -1332,6 +1591,11 @@
   },
   {
    "id": "n08_mbed_base64",
+   "category": "negative",
+   "assets": []
+  },
+  {
+   "id": "n09_boring_base64_only",
    "category": "negative",
    "assets": []
   }

@@ -3,45 +3,45 @@
   "version": "0.1.0",
   "score": {
     "overall": {
-      "tp": 37,
+      "tp": 49,
       "fp": 10,
-      "fn": 56,
-      "precision": 0.7872340425531915,
-      "recall": 0.3978494623655914,
-      "f1": 0.5285714285714286
+      "fn": 63,
+      "precision": 0.8305084745762712,
+      "recall": 0.4375,
+      "f1": 0.5730994152046783
     },
     "categories": {
       "direct": {
-        "tp": 28,
+        "tp": 38,
         "fp": 4,
-        "fn": 42,
-        "precision": 0.875,
-        "recall": 0.4,
-        "f1": 0.5490196078431373
+        "fn": 47,
+        "precision": 0.9047619047619048,
+        "recall": 0.4470588235294118,
+        "f1": 0.5984251968503936
       },
       "alias": {
         "tp": 5,
         "fp": 0,
-        "fn": 3,
+        "fn": 4,
         "precision": 1.0,
-        "recall": 0.625,
-        "f1": 0.7692307692307693
+        "recall": 0.5555555555555556,
+        "f1": 0.7142857142857143
       },
       "wrapper": {
         "tp": 2,
         "fp": 0,
-        "fn": 9,
+        "fn": 10,
         "precision": 1.0,
-        "recall": 0.18181818181818182,
-        "f1": 0.3076923076923077
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857
       },
       "runtime-config": {
-        "tp": 2,
+        "tp": 4,
         "fp": 0,
         "fn": 2,
         "precision": 1.0,
-        "recall": 0.5,
-        "f1": 0.6666666666666666
+        "recall": 0.6666666666666666,
+        "f1": 0.8
       },
       "negative": {
         "tp": 0,
@@ -664,6 +664,105 @@
         "false_positives": []
       },
       {
+        "case": "d59_boring_aead_aes_gcm",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d60_boring_aead_chacha",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ChaCha20@c/d60_boring_aead_chacha/main.c:12"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d61_boring_mlkem768",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d62_boring_mldsa65",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d63_boring_slhdsa",
+        "category": "direct",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "SLH-DSA@c/d63_boring_slhdsa/main.c:8"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d64_boring_xwing",
+        "category": "direct",
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/d64_boring_xwing/main.c:9",
+          "X25519@c/d64_boring_xwing/main.c:9"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d65_boring_x25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d66_boring_ed25519",
+        "category": "direct",
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "d67_boring_hpke_mlkem",
+        "category": "direct",
+        "tp": 3,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "HKDF@c/d67_boring_hpke_mlkem/main.c:14"
+        ],
+        "false_positives": []
+      },
+      {
+        "case": "d68_boring_tls_group_ids",
+        "category": "direct",
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
         "case": "a01_macro",
         "category": "alias",
         "tp": 1,
@@ -739,6 +838,17 @@
         "fn": 0,
         "fp": 0,
         "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "a09_boring_aead_ptr",
+        "category": "alias",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "AES@c/a09_boring_aead_ptr/main.c:6"
+        ],
         "false_positives": []
       },
       {
@@ -840,6 +950,17 @@
         "false_positives": []
       },
       {
+        "case": "w10_boring_kem_helper_file",
+        "category": "wrapper",
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "misses": [
+          "ML-KEM@c/w10_boring_kem_helper_file/kem.c:8"
+        ],
+        "false_positives": []
+      },
+      {
         "case": "c01_env_default",
         "category": "runtime-config",
         "tp": 1,
@@ -874,6 +995,15 @@
         "case": "c04_env_oqs_kem",
         "category": "runtime-config",
         "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
+      },
+      {
+        "case": "c05_env_boring_groups",
+        "category": "runtime-config",
+        "tp": 2,
         "fn": 0,
         "fp": 0,
         "misses": [],
@@ -960,10 +1090,19 @@
         "fp": 0,
         "misses": [],
         "false_positives": []
+      },
+      {
+        "case": "n09_boring_base64_only",
+        "category": "negative",
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "misses": [],
+        "false_positives": []
       }
     ],
     "unclassified_findings": 0,
-    "redundant_findings": 20,
+    "redundant_findings": 35,
     "out_of_corpus_findings": 0,
     "cbom": {
       "valid": true,
@@ -1013,6 +1152,18 @@
       "line": 8,
       "family": "ML-KEM-768",
       "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "c/c05_env_boring_groups/main.c",
+      "line": 8,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "c/c05_env_boring_groups/main.c",
+      "line": 8,
+      "family": "X25519",
+      "raw_rule": "X25519"
     },
     {
       "file": "c/d03_ed25519/main.c",
@@ -1343,6 +1494,156 @@
       "line": 8,
       "family": "ML-DSA-65",
       "raw_rule": "ML-DSA-65"
+    },
+    {
+      "file": "c/d59_boring_aead_aes_gcm/main.c",
+      "line": 12,
+      "family": "AES-256",
+      "raw_rule": "AES-256"
+    },
+    {
+      "file": "c/d61_boring_mlkem768/main.c",
+      "line": 6,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "c/d61_boring_mlkem768/main.c",
+      "line": 8,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "c/d61_boring_mlkem768/main.c",
+      "line": 9,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "c/d61_boring_mlkem768/main.c",
+      "line": 10,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "c/d61_boring_mlkem768/main.c",
+      "line": 11,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "c/d61_boring_mlkem768/main.c",
+      "line": 12,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "c/d61_boring_mlkem768/main.c",
+      "line": 13,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "c/d62_boring_mldsa65/main.c",
+      "line": 6,
+      "family": "ML-DSA-65",
+      "raw_rule": "ML-DSA-65"
+    },
+    {
+      "file": "c/d62_boring_mldsa65/main.c",
+      "line": 7,
+      "family": "ML-DSA-65",
+      "raw_rule": "ML-DSA-65"
+    },
+    {
+      "file": "c/d62_boring_mldsa65/main.c",
+      "line": 8,
+      "family": "ML-DSA-65",
+      "raw_rule": "ML-DSA-65"
+    },
+    {
+      "file": "c/d62_boring_mldsa65/main.c",
+      "line": 9,
+      "family": "ML-DSA-65",
+      "raw_rule": "ML-DSA-65"
+    },
+    {
+      "file": "c/d65_boring_x25519/main.c",
+      "line": 7,
+      "family": "X25519",
+      "raw_rule": "X25519"
+    },
+    {
+      "file": "c/d65_boring_x25519/main.c",
+      "line": 8,
+      "family": "X25519",
+      "raw_rule": "X25519"
+    },
+    {
+      "file": "c/d65_boring_x25519/main.c",
+      "line": 9,
+      "family": "X25519",
+      "raw_rule": "X25519"
+    },
+    {
+      "file": "c/d66_boring_ed25519/main.c",
+      "line": 6,
+      "family": "ED25519",
+      "raw_rule": "ED25519"
+    },
+    {
+      "file": "c/d66_boring_ed25519/main.c",
+      "line": 7,
+      "family": "ED25519",
+      "raw_rule": "ED25519"
+    },
+    {
+      "file": "c/d66_boring_ed25519/main.c",
+      "line": 8,
+      "family": "ED25519",
+      "raw_rule": "ED25519"
+    },
+    {
+      "file": "c/d66_boring_ed25519/main.c",
+      "line": 9,
+      "family": "ED25519",
+      "raw_rule": "ED25519"
+    },
+    {
+      "file": "c/d67_boring_hpke_mlkem/main.c",
+      "line": 11,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "c/d67_boring_hpke_mlkem/main.c",
+      "line": 13,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "c/d67_boring_hpke_mlkem/main.c",
+      "line": 14,
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
+    },
+    {
+      "file": "c/d67_boring_hpke_mlkem/main.c",
+      "line": 14,
+      "family": "AES-256",
+      "raw_rule": "AES-256"
+    },
+    {
+      "file": "c/d68_boring_tls_group_ids/main.c",
+      "line": 6,
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
+    },
+    {
+      "file": "c/d68_boring_tls_group_ids/main.c",
+      "line": 6,
+      "family": "X25519",
+      "raw_rule": "X25519"
     },
     {
       "file": "c/n01_comment/main.c",
