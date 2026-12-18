@@ -139,9 +139,8 @@ def replace_table(s, start_marker, new):
     return s[:j] + new + s[k:]
 
 
-if __name__ == "__main__":
-    p = ROOT / "README.md"
-    s = p.read_text()
+def update(s):
+    """The README text s with every generated table and count brought up to date from results/."""
     i, j = s.index("<!-- summary -->") + len("<!-- summary -->"), s.index("<!-- /summary -->")
     s = s[:i] + "\n" + summary() + "\n" + s[j:]
     for lang, label in LANGS:  # leaderboard headings carry the current counts
@@ -154,5 +153,10 @@ if __name__ == "__main__":
     j = s.index("| Library | assets |", i)
     k = s.index("\n\n", j)
     s = s[:j] + lib_table("c", C_LIBS) + s[k:]
-    p.write_text(s)
+    return s
+
+
+if __name__ == "__main__":
+    p = ROOT / "README.md"
+    p.write_text(update(p.read_text()))
     print(summary())

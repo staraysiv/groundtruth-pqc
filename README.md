@@ -287,6 +287,8 @@ python3 tests/test_bench.py      # check the answer key and the scorer
 python3 tests/test_app.py        # check the app: API, any-shape uploads, every screen in headless Chrome
 python3 tests/test_gate.py       # check the CI gate: thresholds, baselines, reports, the action's input handling
 python3 tests/test_history.py    # check the score history on a throwaway git repository
+python3 tests/test_adapters.py   # check how each scanner's output becomes findings (scanners faked)
+python3 tests/test_tools.py      # check the run harness, the README tables, the cross-check and the command lines
 
 # optional: install the third-party scanners (skipped automatically if missing)
 python3 -m venv .venv && .venv/bin/pip install semgrep

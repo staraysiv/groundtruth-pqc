@@ -45,6 +45,10 @@ jobs:
         run: python3 tests/test_history.py
       - name: Regex baseline scanner
         run: python3 test_cryptoscan.py
+      - name: Scanner adapters (each scanner's output faked)
+        run: python3 tests/test_adapters.py
+      - name: Run harness, README generator, cross-check and command lines
+        run: python3 tests/test_tools.py
 
   java-corpus:
     name: Java cases compile
