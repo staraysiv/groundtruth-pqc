@@ -14,7 +14,7 @@ An open, reproducible accuracy benchmark for tools that find crypto in source co
 ![java](https://img.shields.io/badge/java-JCA%20%C2%B7%20Bouncy%20Castle%20%C2%B7%20Spring%20%C2%B7%20JWT-b07219)
 ![go](https://img.shields.io/badge/go-1.27%20stdlib-00ADD8)
 ![c](https://img.shields.io/badge/c-OpenSSL%203.5-555555)
-![license](https://img.shields.io/badge/license-not%20chosen%20yet-lightgrey)
+![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 </div>
 
@@ -352,6 +352,10 @@ Out of scope: TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://g
 - **Write a test case.** Especially the tricky ones: wrappers, aliases, crypto chosen at runtime, misleading names.
 - **Add a scanner adapter.** One file, and your tool is on the leaderboard.
 - **Maintain a scanner?** Run it against the answer key and open an issue with what you see.
+
+## License
+
+Copyright 2026 Siva Chandra AV. Licensed under the [Apache License 2.0](LICENSE): the answer key, scorer, harness and results may be used, changed and redistributed, including commercially, provided the licence and notices are kept.
 
 ## Third-party licenses
 
