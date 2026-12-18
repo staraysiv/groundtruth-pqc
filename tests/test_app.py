@@ -44,7 +44,15 @@ def test_api():
     srv, base = serve(Handler)
     try:
         st, body, h = call(base + "/")
-        assert st == 200 and b"<main" in body and "frame-ancestors 'none'" in h["Content-Security-Policy"]
+        assert st == 200 and b'<div id="root">' in body and "script-src 'self'" in h["Content-Security-Policy"]
+        assets = sorted(p.name for p in (ROOT / "app" / "static" / "assets").iterdir())
+        assert any(a.endswith(".js") for a in assets) and any(a.endswith(".css") for a in assets), "run npm run build in app/web"
+        for a in assets:
+            st, _, h = call(f"{base}/assets/{a}")
+            assert st == 200 and "immutable" in h["Cache-Control"], a
+        for bad in ("/assets/../__main__.py", "/assets/..%2F__main__.py", "/assets/x.py", "/assets/", "/assets/.hidden.js",
+                    "/static/index.html", "/web/package.json"):
+            assert call(base + bad)[0] == 404, bad
         for path, want in [("/api/overview", 200), ("/api/cases?lang=go", 200), ("/api/case?lang=python&id=d05_md5", 200),
                            ("/api/sample", 200), ("/api/cases?lang=xx", 404), ("/api/cases", 404),
                            ("/api/case?lang=python&id=../../README.md", 404), ("/api/case?lang=python", 404),
@@ -130,7 +138,7 @@ SCREENS = [  # (address, text the screen must show)
     ("#/", "How well do crypto scanners"), ("", "How well do crypto scanners"), ("#/board/java", "Java leaderboard"),
     ("#/cases/c?q=mlkem&c=direct", "d61_boring_mlkem768"), ("#/cases/go?s=nope&c=nope", "of 53"),
     ("#/case/java/d21_bc_ed25519?s=cbomkit", "Ed25519KeyPairGenerator"), ("#/case/c/w10_boring_kem_helper_file", "kem.h"),
-    ("#/score", "Drop a CBOM or SARIF file"), ("#/score/sample", "rank 4 of 13"),
+    ("#/score", "Drop a CBOM or SARIF file"), ("#/score/sample", "rank 4 of 13"), ("#/board/c", "C leaderboard"),
     ("#/board/klingon", "No such page"), ("#/cases/zz", "No such page"), ("#/case/python/..%2F..%2FREADME.md", "No such page"),
     ("#/case/python", "No such page"), ("#/nowhere", "No such page"), ("#/case/python/%E0%A4%A", "No such page"),
     ("#/score/other", "No such page"),
@@ -147,9 +155,9 @@ def test_screens():
         print("skip screens: no Chrome or Chromium")
         return
     srv, base = serve(Handler)
-    static, sbase = serve(functools.partial(Quiet, directory=str(ROOT / "app")))  # the page without its API
+    static, sbase = serve(functools.partial(Quiet, directory=str(ROOT / "app" / "static")))  # the page without its API
     try:
-        jobs = [(base + "/" + frag, want) for frag, want in SCREENS] + [(sbase + "/index.html#/", "can't read")]
+        jobs = [(base + "/" + frag, want) for frag, want in SCREENS] + [(sbase + "/#/", "can't read")]
         with ThreadPoolExecutor(6) as ex:
             for (url, want), html in zip(jobs, ex.map(lambda j: dom(j[0]), jobs)):
                 assert 'data-crash=""' not in html, f"{url}: the page broke"  # the attribute as rendered, not the script text

@@ -54,7 +54,7 @@ flowchart LR
 | **Matcher** | Pairs each finding with a label one-to-one: same file, same algorithm family, line within ±1. Duplicate findings count once; an extra finding of an algorithm already credited in the same file (e.g. the import line) is *redundant*, neither TP nor FP. | A line window allows for multi-line calls. Algorithm families (e.g. `RSA`, `EC`, `ML-KEM`) avoid penalising naming differences. The redundancy rule keeps inventories that report imports as well as calls from being punished. |
 | **Metrics** | True positives, false positives and misses give precision, recall and F1, overall and per category. | Misses are counted against the full answer key, so recall has a real denominator. |
 | **CBOM validator** | Checks each scanner's CBOM against the CycloneDX schema. | Valid output is scored separately from finding crypto correctly. |
-| **App** | `python3 -m app`: a local page (standard library only, 127.0.0.1) to browse the stored results case by case and to score an uploaded CBOM or SARIF file with the same matcher. | Anyone can check a scanner without installing the harness or any scanner. |
+| **App** | `python3 -m app`: a server on 127.0.0.1 (standard library only) with a React + TypeScript front end (`app/web`, built into `app/static` and committed), to browse the stored results case by case and to score an uploaded CBOM or SARIF file with the same matcher. | Anyone can check a scanner without installing the harness, any scanner or Node. |
 | **Results** | Raw outcomes, a leaderboard, and a manifest of tool versions and the corpus hash. | Every published number traces back to a specific run. |
 
 ## Scope

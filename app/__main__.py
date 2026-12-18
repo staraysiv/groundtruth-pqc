@@ -21,6 +21,8 @@ from scoring.score import CORPUS, load_cases, normalize_family, score, validate_
 
 ROOT = Path(__file__).resolve().parent.parent
 HERE = Path(__file__).resolve().parent
+STATIC = HERE / "static"  # the built front end (app/web, npm run build); committed, so running the app needs no Node
+TYPES = {".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png"}
 RESULTS = ROOT / "results"
 MAX_UPLOAD = 64 * 1024 * 1024
 
@@ -239,9 +241,9 @@ def score_upload(data, lang_hint="auto"):
 
 # --- HTTP ------------------------------------------------------------------------------
 
-# The page runs only its own inline script and talks only to this server; nothing else may load or frame it.
-CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; "
-       "img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+# The page runs only its own built scripts and styles and talks only to this server; nothing else may load or frame it.
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; "
+       "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -251,13 +253,14 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def _send(self, body, ctype="application/json", status=HTTPStatus.OK):
+    def _send(self, body, ctype="application/json", status=HTTPStatus.OK, cache=False):
         data = body if isinstance(body, bytes) else json.dumps(body).encode()
         try:
             self.send_response(status)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(data)))
-            self.send_header("Cache-Control", "no-store")
+            # built assets have a content hash in their name, so they can be kept; everything else is always fresh
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable" if cache else "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("Content-Security-Policy", CSP)
@@ -296,7 +299,17 @@ class Handler(BaseHTTPRequestHandler):
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         lang = q.get("lang")
         if u.path in ("/", "/index.html"):
-            return self._send((HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
+            page = STATIC / "index.html"
+            if not page.exists():
+                return self._send(b"<!DOCTYPE html><p>The front end isn't built. Run: cd app/web && npm ci && npm run build</p>",
+                                  "text/html; charset=utf-8", HTTPStatus.SERVICE_UNAVAILABLE)
+            return self._send(page.read_bytes(), "text/html; charset=utf-8")
+        if u.path.startswith("/assets/"):  # only plain file names inside static/assets, never a path
+            name = u.path.removeprefix("/assets/")
+            f = STATIC / "assets" / name
+            if "/" in name or "\\" in name or name.startswith(".") or Path(name).suffix not in TYPES or not f.is_file():
+                return self._error(HTTPStatus.NOT_FOUND, "not found")
+            return self._send(f.read_bytes(), TYPES[f.suffix], cache=True)
         if u.path == "/api/overview":
             return self._send(overview())
         if u.path in ("/api/cases", "/api/case") and lang not in CASES:

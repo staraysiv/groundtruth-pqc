@@ -19,7 +19,7 @@ SCENES = [
     ("#/", "1  Start it with  python3 -m app : the overview ranks 13 scanners by language"),
     ("#/board/java", "2  Click a language for its full leaderboard"),
     ("#/cases/c?q=mlkem", "3  Cases: filter the 296 test programs, here ML-KEM in C"),
-    ("#/case/java/d21_bc_ed25519?s=cbomkit", "4  Open a case: shaded lines are the answer key, tags are what a scanner reported"),
+    ("#/case/java/d21_bc_ed25519?s=cbomkit", "4  Open a case: highlighted lines are the answer key, tags are what a scanner reported"),
     ("#/case/java/d21_bc_ed25519?s=codeql", "5  Switch scanners to compare: CodeQL misses this Bouncy Castle Ed25519"),
     ("#/score", "6  Score your own scanner: drop its CycloneDX CBOM or SARIF file"),
     ("#/score/sample", "7  Get precision, recall, F1 and its leaderboard rank, case by case"),
@@ -42,6 +42,7 @@ def capture(chrome, tmp):
     for i, (frag, _) in enumerate(SCENES):
         out = tmp / f"{i}.png"
         subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
+                        "--blink-settings=preferredColorScheme=1",  # light theme, whatever the machine uses
                         f"--user-data-dir={tmp / 'profile'}", f"--window-size={SIZE[0]},{SIZE[1]}",
                         "--virtual-time-budget=4000", f"--screenshot={out}", URL + frag],
                        check=True, capture_output=True)

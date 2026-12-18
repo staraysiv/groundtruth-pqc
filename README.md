@@ -43,6 +43,16 @@ python3 -m app        # opens http://127.0.0.1:8765; --port to change it, --no-b
 
 Reported paths can be absolute, relative or `file://` URIs, from any operating system, as long as they contain the case folder; language is detected from them, or pick it. If something goes wrong (the app was stopped, a link points nowhere, a file isn't a CBOM or SARIF) the page says what happened and how to fix it, with a *Try again* button. Everything works from the keyboard. The app listens on 127.0.0.1 only, refuses requests addressed to any other host name, reads nothing outside the repository and sends nothing anywhere. Refresh the demo with `python3 app/record_demo.py` (needs Chrome and Pillow).
 
+**Working on the app.** The front end is a React + TypeScript app in `app/web`, built with Vite into `app/static`. The build is committed, so running the app needs only Python; changing it needs Node 20 or later:
+
+```bash
+python3 -m app --no-browser &      # the API, on port 8765
+cd app/web && npm ci               # pinned versions from package-lock.json
+npm run dev                        # http://127.0.0.1:5173, reloads as you edit; /api goes to the Python app
+npm test                           # component tests
+npm run build                      # type-check, then write app/static: commit it with your change
+```
+
 ## What GROUND is
 
 > **G**raded **R**eproducible **O**pen **U**nbiased **N**egative-aware **D**iscovery benchmark
