@@ -2,7 +2,7 @@
 #   docker build -t groundtruth-pqc-gate .
 #   docker run --rm --network none -v "$PWD:/work" groundtruth-pqc-gate scan.cdx.json --min-f1 50%
 #   docker run --rm --entrypoint cp -v "$PWD:/work" groundtruth-pqc-gate -R /groundtruth/corpus /work/groundtruth-corpus
-# Base pinned by digest (python:3.12-slim); jsonschema pinned by hash. Runs as an unprivileged user.
+# Base pinned by digest (python:3.15-slim); jsonschema pinned by hash. Runs as an unprivileged user.
 FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
