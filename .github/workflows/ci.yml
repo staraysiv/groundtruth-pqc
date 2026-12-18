@@ -101,7 +101,7 @@ jobs:
           persist-credentials: false
       - name: A passing scan, with the scanner step and the schema check
         id: pass
-        uses: ./
+        uses: $/
         with:
           scan-command: cp app/sample-cbom.json scan.cdx.json && test -d "$GROUNDTRUTH_CORPUS/python"
           scan: scan.cdx.json
@@ -114,7 +114,7 @@ jobs:
       - name: A failing scan
         id: fail
         continue-on-error: true
-        uses: ./
+        uses: $/
         with:
           scan: app/sample-cbom.json
           min-recall: 90%

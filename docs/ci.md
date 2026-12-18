@@ -93,3 +93,17 @@ docker run --rm --entrypoint cp -v "$PWD:/work" groundtruth-pqc-gate -R /groundt
 
 The second line copies the corpus out for your scanner. Or check out this repository at a pinned commit and run
 `python3 -m scoring.gate` directly.
+
+## This repository's own pipeline
+
+| Workflow | When | What it checks |
+|---|---|---|
+| [CI](../.github/workflows/ci.yml) | every push and pull request | the answer key, scorer, app and gate tests; the gate on Python 3.9; the front end's typecheck, tests and build, and that the committed `app/static` matches the source; the gate run as an Action (a passing and a failing scan) and as the Docker image (offline, as its own user) |
+| [Security](../.github/workflows/security.yml) | every push and pull request, and weekly | secrets anywhere in the git history (gitleaks; test programs in `corpus/` are allowed in `.gitleaks.toml`); known vulnerabilities in the npm lockfile and the pinned Python packages (osv-scanner); unsafe workflow patterns (zizmor); CodeQL once the repository is public |
+| [Release](../.github/workflows/release.yml) | a `v*` tag | CI, then the gate image on ghcr.io with an SBOM and build provenance, and a GitHub release naming the image digest; signed attestations once the repository is public |
+
+Every action is pinned by commit and every tool by checksum; jobs start with no permissions and get only what
+they need; checkouts keep no credentials; npm installs run no package scripts. [Dependabot](../.github/dependabot.yml)
+proposes updates to the pins, the base image, npm and pip weekly, each at least a week old. A Dependabot pull
+request for npm packages fails the `app/static` check until someone rebuilds and commits the front end; that is on
+purpose, so a changed dependency is never shipped unreviewed.

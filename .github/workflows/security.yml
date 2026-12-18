@@ -33,7 +33,7 @@ jobs:
           echo "${GITLEAKS_SHA256}  /tmp/gitleaks.tgz" | sha256sum -c -
           tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
       - name: Scan every commit
-        run: /tmp/gitleaks git --config .gitleaks.toml --redact --no-banner --exit-code 1 .
+        run: /tmp/gitleaks git --config .gitleaks.toml --redact --verbose --no-banner --exit-code 1 .
 
   dependencies:
     name: Known vulnerabilities in dependencies (OSV)
