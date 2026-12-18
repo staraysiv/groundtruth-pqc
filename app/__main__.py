@@ -7,6 +7,7 @@ Standard library only, so it runs anywhere Python 3.10+ does. It listens on 127.
 nothing outside this repository.
 """
 import argparse
+import functools
 import json
 import threading
 import traceback
@@ -16,6 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from app.history import history
 from harness.readme import LANGS, NAMES, name
 from scoring import ingest
 from scoring.score import CORPUS, load_cases, normalize_family, score, validate_cbom
@@ -115,6 +117,17 @@ def case_detail(lang, cid):
 
 # --- scoring an upload ----------------------------------------------------------------
 
+@functools.lru_cache(maxsize=1)  # the results don't change while the app runs; load_state reads them once too
+def _history():
+    return history(ROOT)
+
+
+def score_history(lang):
+    """Each scanner's runs in one language, oldest first, with why each score moved."""
+    by = _history().get(lang, {})
+    return {"lang": lang, "scanners": [{"scanner": sc, "name": display(sc, lang), "points": pts} for sc, pts in by.items()]}
+
+
 def score_upload(data, lang_hint="auto"):
     """Raises ValueError (with a message for the person) for anything it can't score; nothing else."""
     doc, kind, raw = ingest.read(data)
@@ -211,13 +224,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(f.read_bytes(), TYPES[f.suffix], cache=True)
         if u.path == "/api/overview":
             return self._send(overview())
-        if u.path in ("/api/cases", "/api/case") and lang not in CASES:
+        if u.path in ("/api/cases", "/api/case", "/api/history") and lang not in CASES:
             return self._error(HTTPStatus.NOT_FOUND, f"no language {str(lang)[:40]!r}; the languages are {', '.join(CASES)}")
         if u.path == "/api/cases":
             return self._send(case_list(lang))
         if u.path == "/api/case":
             d = case_detail(lang, q.get("id", ""))
             return self._send(d) if d else self._error(HTTPStatus.NOT_FOUND, f"no case {q.get('id', '')[:80]!r} in {lang}")
+        if u.path == "/api/history":
+            return self._send(score_history(lang))
         if u.path == "/api/sample":
             return self._send((HERE / "sample-cbom.json").read_bytes())
         self._error(HTTPStatus.NOT_FOUND, "not found")

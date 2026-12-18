@@ -39,8 +39,9 @@ python3 -m app        # opens http://127.0.0.1:8765; --port to change it, --no-b
 1. **Overview.** F1 for every scanner in every language, as a chart per language and as one table, plus the cross-check.
 2. **Leaderboards** (sidebar). Precision, recall, recall per category, false alarms on negative cases and CBOM validity for one language. Click a column header to sort; *Export CSV* downloads the table as you see it.
 3. **Cases** (sidebar). All 296 test programs. Filter by algorithm, category or language; "Found by" shows how many scanners found each one. Open a case to see its source with the answer key's lines highlighted, and pick a scanner on the left to see what it reported on each line (green: matched an asset, red: false alarm, amber: a name that maps to no algorithm) and what it missed.
-4. **Score your scanner.** Run your scanner on `corpus/` (or `corpus/<lang>/`), save its CycloneDX CBOM or SARIF output, and drop the file on the page. You get precision, recall and F1, the rank it would take on the leaderboard, and the result for every case, exportable as CSV. *Try a sample CBOM* shows the flow with PQBlocks cbom-scanner's output.
-5. **Search** from any screen: press `/` or Ctrl+K (⌘K on a Mac) and type a case, an algorithm such as ML-KEM, or a scanner.
+4. **Score history** (sidebar). Each scanner's F1 at every benchmark release that changed its result, from the git history of `results/`. Every move says why: the answer key changed (and by how many cases), the scanner changed, or neither, with the assets it stopped or started finding, each linked to its case.
+5. **Score your scanner.** Run your scanner on `corpus/` (or `corpus/<lang>/`), save its CycloneDX CBOM or SARIF output, and drop the file on the page. You get precision, recall and F1, the rank it would take on the leaderboard, and the result for every case, exportable as CSV. *Try a sample CBOM* shows the flow with PQBlocks cbom-scanner's output.
+6. **Search** from any screen: press `/` or Ctrl+K (⌘K on a Mac) and type a case, an algorithm such as ML-KEM, or a scanner.
 
 Reported paths can be absolute, relative or `file://` URIs, from any operating system, as long as they contain the case folder; language is detected from them, or pick it. If something goes wrong (the app was stopped, a link points nowhere, a file isn't a CBOM or SARIF) the page says what happened and how to fix it, with a *Try again* button. Everything works from the keyboard. The app listens on 127.0.0.1 only, refuses requests addressed to any other host name, reads nothing outside the repository and sends nothing anywhere. Refresh the demo with `python3 app/record_demo.py` (needs Chrome and Pillow).
 
@@ -347,6 +348,7 @@ cd groundtruth-pqc
 python3 tests/test_bench.py      # check the answer key and the scorer
 python3 tests/test_app.py        # check the app: API, any-shape uploads, every screen in headless Chrome
 python3 tests/test_gate.py       # check the CI gate: thresholds, baselines, reports, the action's input handling
+python3 tests/test_history.py    # check the score history on a throwaway git repository
 
 # optional: install the third-party scanners (skipped automatically if missing)
 python3 -m venv .venv && .venv/bin/pip install semgrep

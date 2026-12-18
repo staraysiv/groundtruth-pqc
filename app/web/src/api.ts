@@ -71,6 +71,14 @@ export interface ScoreResult {
   cbom?: { valid?: boolean; errors?: number; skipped?: boolean };
 }
 
+export interface HistoryPoint {
+  commit: string; date: string; subject: string; version: string; answer_key: string; overall: Rates;
+  causes: string[]; change: number | null; previous_version: string; added_cases: number; removed_cases: number;
+  lost: string[]; gained: string[]; new_false_alarms: string[]; fixed_false_alarms: string[];
+}
+export interface HistoryScanner { scanner: string; name: string; points: HistoryPoint[] }
+export interface History { lang: string; scanners: HistoryScanner[] }
+
 export function checkOverview(o: Overview): Overview {
   if (!Array.isArray(o.languages) || !o.leaderboards || !o.names) throw new AppError("The app's results look incomplete. Restart python3 -m app.");
   for (const l of o.languages) o.leaderboards[l.lang] ??= [];

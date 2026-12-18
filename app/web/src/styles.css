@@ -229,3 +229,20 @@ body.busy #busy { opacity: 1; width: 75%; transition: width 6s cubic-bezier(.1, 
   .split { grid-template-columns: 1fr; }
   .page-header { flex-direction: column; }
 }
+
+/* ---- score history ---- */
+.trend { display: block; overflow: visible; }
+.trend .line { fill: none; stroke: var(--chart); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.trend .dot { fill: var(--chart); stroke: var(--surface); stroke-width: 2; }
+.trend .dot.drop { fill: var(--danger); }
+.trend .grid { stroke: var(--border); stroke-width: 1; }
+.trend .tick { fill: var(--text-3); font-size: 11px; }
+.trend .value { fill: var(--text); font-size: 12px; font-weight: 600; }
+.trend .hit { fill: transparent; }
+.trend-big { margin: 0 0 16px; max-width: 720px; }
+.trend-big svg { max-width: 100%; height: auto; }
+.assets summary { cursor: pointer; white-space: nowrap; }
+.assets ul { margin: 6px 0 4px; padding-left: 18px; }
+.assets li { margin: 2px 0; }
+.wrap { display: inline-block; white-space: normal; min-width: 240px; max-width: 380px; }
+.under { display: block; color: var(--text-3); font-size: 12px; }

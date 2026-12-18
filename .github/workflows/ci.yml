@@ -41,6 +41,8 @@ jobs:
         run: python3 tests/test_gate.py
       - name: App (API, uploads, every screen in headless Chrome)
         run: python3 tests/test_app.py
+      - name: Score history
+        run: python3 tests/test_history.py
       - name: Regex baseline scanner
         run: python3 test_cryptoscan.py
 

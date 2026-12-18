@@ -54,7 +54,7 @@ def test_api():
                     "/static/index.html", "/web/package.json"):
             assert call(base + bad)[0] == 404, bad
         for path, want in [("/api/overview", 200), ("/api/cases?lang=go", 200), ("/api/case?lang=python&id=d05_md5", 200),
-                           ("/api/sample", 200), ("/api/cases?lang=xx", 404), ("/api/cases", 404),
+                           ("/api/sample", 200), ("/api/history?lang=c", 200), ("/api/history?lang=xx", 404), ("/api/cases?lang=xx", 404), ("/api/cases", 404),
                            ("/api/case?lang=python&id=../../README.md", 404), ("/api/case?lang=python", 404),
                            ("/../README.md", 404), ("/app/__main__.py", 404), ("/api/case?lang=python&id=%00", 404)]:
             st, body, _ = call(base + path)
@@ -142,6 +142,7 @@ SCREENS = [  # (address, text the screen must show)
     ("#/board/klingon", "No such page"), ("#/cases/zz", "No such page"), ("#/case/python/..%2F..%2FREADME.md", "No such page"),
     ("#/case/python", "No such page"), ("#/nowhere", "No such page"), ("#/case/python/%E0%A4%A", "No such page"),
     ("#/score/other", "No such page"), ("#/", "F1 by scanner, per language"), ("#/case/go/d01_rsa_keygen", "Breadcrumb"),
+    ("#/history/java", "Java score history"), ("#/history/klingon", "No such page"),
 ]
 
 

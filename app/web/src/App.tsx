@@ -8,6 +8,7 @@ import { BoardPage } from "./pages/Board";
 import { CasesPage } from "./pages/Cases";
 import { CasePage } from "./pages/Case";
 import { ScorePage } from "./pages/Score";
+import { HistoryPage } from "./pages/History";
 
 const OverviewContext = createContext<Overview | null>(null);
 
@@ -31,6 +32,7 @@ function Page({ route }: { route: Route }) {
     case "board": return <BoardPage key={rest[0]} args={rest} />;
     case "cases": return <CasesPage key={rest[0]} args={rest} q={route.q} />;
     case "case": return <CasePage key={rest.join("/")} args={rest} q={route.q} />;
+    case "history": return <HistoryPage key={rest[0]} args={rest} q={route.q} />;
     case "score": return <ScorePage args={rest} />;
     default: throw notFound();
   }
@@ -63,6 +65,10 @@ function Sidebar({ route, ov, open, onClose }: { route: Route; ov: Overview | nu
           <span className="nav-label" id="nav-cases">Cases</span>
           <div role="group" aria-labelledby="nav-cases">{langs.map((l) => link(`#/cases/${enc(l.lang)}`, l.label, here("cases", l.lang), true))}</div>
         </div>
+        <div className="nav-group">
+          <span className="nav-label" id="nav-history">Score history</span>
+          <div role="group" aria-labelledby="nav-history">{langs.map((l) => link(`#/history/${enc(l.lang)}`, l.label, here("history", l.lang), true))}</div>
+        </div>
         {link("#/score", "Score your scanner", top === "score")}
       </nav>
       {ov && <p className="sidebar-foot">{cases} cases, {scanners} scanners<br />Running on this machine only</p>}
@@ -78,6 +84,7 @@ function Crumbs({ route, ov }: { route: Route; ov: Overview | null }) {
       : top === "board" ? [["Leaderboards", null], [label ?? "", null]]
         : top === "cases" ? [["Cases", null], [label ?? "", null]]
           : top === "case" ? [["Cases", null], [label ?? "", `#/cases/${enc(lang ?? "")}`], [id ?? "", null]]
+            : top === "history" ? [["Score history", null], [label ?? "", null]]
             : top === "score" ? [["Score your scanner", null]]
               : [["Not found", null]];
   return (
