@@ -5,6 +5,9 @@ import { AppError } from "./api";
 
 export const num = (x: unknown): number => (typeof x === "number" && Number.isFinite(x) ? x : 0);
 export const pct = (x: unknown): string => (typeof x === "number" && Number.isFinite(x) ? `${Math.round(x * 100)}%` : "—");
+// Five equal score bands, 0–20% … 80–100%; null when there's no score
+export const grade = (x: unknown): number | null => (typeof x === "number" && Number.isFinite(x) ? Math.min(4, Math.max(0, Math.floor(x * 5))) : null);
+export const BANDS = ["0–20%", "20–40%", "40–60%", "60–80%", "80–100%"];
 export const enc = encodeURIComponent;
 export const norm = (x: string) => x.toLowerCase().replace(/[-_\s]/g, "");
 

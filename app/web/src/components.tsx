@@ -1,6 +1,6 @@
 import { Component, useEffect, useRef, type ReactNode } from "react";
 import { AppError } from "./api";
-import type { Load } from "./lib";
+import { BANDS, grade, pct, type Load } from "./lib";
 
 let lastFocused = "";
 
@@ -76,6 +76,21 @@ export class Guard extends Component<{ resetKey: string; children: ReactNode }, 
 
 export function Pill({ kind, title, children }: { kind?: "good" | "bad" | "warn" | "label"; title?: string; children: ReactNode }) {
   return <span className={`pill ${kind ?? ""}`} title={title}>{children}</span>;
+}
+
+export function Score({ value, best }: { value: number | null | undefined; best?: boolean }) {
+  const g = grade(value);
+  if (g == null) return <span className="dim">—</span>;
+  return <span className={`grade g${g}${best ? " top" : ""}`} title={`${pct(value)}, in the ${BANDS[g]} band${best ? "; best in this column" : ""}`}>{pct(value)}</span>;
+}
+
+export function GradeLegend() {
+  return (
+    <div className="grade-legend" aria-hidden="true">
+      <span className="dim">Score bands</span>
+      {BANDS.map((b, i) => <span key={b} className={`grade g${i}`}>{b}</span>)}
+    </div>
+  );
 }
 
 export function Bar({ value, max, width, bad }: { value: number; max: number; width: number; bad?: boolean }) {

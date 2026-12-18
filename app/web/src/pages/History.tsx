@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLanguage } from "../App";
 import { api, AppError, notFound, type History, type HistoryPoint, type HistoryScanner } from "../api";
-import { Loaded, PageHeader, Pill } from "../components";
+import { Loaded, PageHeader, Pill, Score } from "../components";
 import { enc, num, pct, useLoad } from "../lib";
 import { DataTable, type Column } from "../table";
 
@@ -94,7 +94,7 @@ function HistoryView({ lang, label, h, q }: { lang: string; label: string; h: Hi
 
   const columns: Column<HistoryScanner>[] = [
     { key: "name", header: "Scanner", rowHeader: true, sort: (s) => s.name, cell: (s) => <>{s === sel ? <b>{s.name}</b> : s.name}{s.source === "gate" && <> <Pill kind="label">your gate runs</Pill></>}</> },
-    { key: "f1", header: "F1 now", numeric: true, sort: (s) => last(s).overall.f1, csv: (s) => num(last(s).overall.f1), cell: (s) => <b>{pct(last(s).overall.f1)}</b> },
+    { key: "f1", header: "F1 now", numeric: true, sort: (s) => last(s).overall.f1, csv: (s) => num(last(s).overall.f1), cell: (s) => <Score value={last(s).overall.f1} /> },
     { key: "trend", header: "F1 over time", cell: (s) => <Trend points={s.points} width={128} height={28} label={s.name} /> },
     { key: "change", header: "Last change", numeric: true, sort: (s) => last(s).change, csv: (s) => last(s).change,
       cell: (s) => { const c = last(s).change; return c != null && c < -DROP ? <Pill kind="bad">{pts(c)}</Pill> : <span className="dim">{pts(c)}</span>; } },
@@ -110,7 +110,7 @@ function HistoryView({ lang, label, h, q }: { lang: string; label: string; h: Hi
         <small className="under">{p.time ? p.time.replace("T", " ").replace("Z", " UTC") : p.date}</small></> },
     { key: "subject", header: sel?.source === "gate" ? "Run" : "Benchmark change", rowHeader: true, sort: (p) => p.subject,
       cell: (p) => <span className="wrap">{p.subject}<small className="under">{p.version}</small></span> },
-    { key: "f1", header: "F1", numeric: true, sort: (p) => p.overall.f1, csv: (p) => num(p.overall.f1), cell: (p) => <b>{pct(p.overall.f1)}</b> },
+    { key: "f1", header: "F1", numeric: true, sort: (p) => p.overall.f1, csv: (p) => num(p.overall.f1), cell: (p) => <Score value={p.overall.f1} /> },
     { key: "change", header: "Change", numeric: true, sort: (p) => p.change, csv: (p) => p.change,
       cell: (p) => p.change != null && p.change < -DROP ? <Pill kind="bad">{pts(p.change)}</Pill>
         : p.change != null && p.change > DROP ? <Pill kind="good">{pts(p.change)}</Pill> : <span className="dim">{pts(p.change)}</span> },

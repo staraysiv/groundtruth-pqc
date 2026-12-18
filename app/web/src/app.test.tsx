@@ -62,7 +62,7 @@ test("the overview shows each scanner and language", async () => {
   await open("#/");
   const table = within(await screen.findByRole("table"));
   expect(table.getByText("Scanner A")).toBeTruthy();
-  expect(table.getByText("50%").className).toContain("best");
+  expect(table.getByText("50%").className).toContain("top");
   expect(screen.getByRole("img", { name: /Python: Scanner A leads with 50% F1/ })).toBeTruthy();
   expect(document.title).toBe("Overview · groundtruth-pqc");
   expect(screen.getByRole("navigation", { name: "Breadcrumb" }).textContent).toBe("Overview");

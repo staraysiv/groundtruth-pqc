@@ -13,6 +13,10 @@
   --brand-hover: #1c47b4;
   --brand-wash: #eaf0fd;
   --chart: #2557d6;            /* validated: L 0.43–0.78, ≥3:1 on white */
+  /* Score bands 0–20% … 80–100%: one blue ramp, light to dark (dataviz ordinal check passes on white);
+     ink picked per step by APCA */
+  --g0: #84b9f3; --g1: #519ced; --g2: #257de0; --g3: #1b64be; --g4: #0f4a96;
+  --g0-ink: #1a2332; --g1-ink: #ffffff; --g2-ink: #ffffff; --g3-ink: #ffffff; --g4-ink: #ffffff;
   --success: #17773f; --success-wash: #e3f3e9;
   --danger: #b8312a;  --danger-wash: #fbe8e6;
   --warning: #8a5600; --warning-wash: #fbefd3;
@@ -30,6 +34,9 @@
     --text: #e3e8f0; --text-2: #9ba6b7; --text-3: #6f7a8d;
     --brand: #7aa2ff; --brand-hover: #9bbaff; --brand-wash: #1a2742;
     --chart: #5a8cf5;            /* validated: L 0.48–0.70, ≥3:1 on #131b27 */
+    /* same bands, anchor flipped: low scores recede into the dark surface, high ones come forward */
+    --g0: #1757ac; --g1: #2370cd; --g2: #338ced; --g3: #6aabf1; --g4: #b6d5f8;
+    --g0-ink: #ffffff; --g1-ink: #ffffff; --g2-ink: #ffffff; --g3-ink: #0c121c; --g4-ink: #0c121c;
     --success: #6ccf96; --success-wash: #14321f;
     --danger: #ff8d86; --danger-wash: #3b1c1f;
     --warning: #f0c56c; --warning-wash: #372c13;
@@ -158,6 +165,14 @@ a.go { color: inherit; text-decoration: none; } a.go:hover { color: var(--brand)
 .sort-icon.asc { border-top: 0; border-bottom: 5px solid var(--brand); }
 .sort-icon.desc { border-top-color: var(--brand); }
 .best { font-weight: 700; color: var(--brand); }
+.grade { display: inline-block; min-width: 3.3em; padding: 1px 7px; border-radius: 4px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.45; }
+.g0 { background: var(--g0); color: var(--g0-ink); } .g1 { background: var(--g1); color: var(--g1-ink); }
+.g2 { background: var(--g2); color: var(--g2-ink); } .g3 { background: var(--g3); color: var(--g3-ink); }
+.g4 { background: var(--g4); color: var(--g4-ink); }
+.grade.top { outline: 2px solid var(--text); outline-offset: 1px; }
+.grade-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; font-size: 12px; }
+.grade-legend .grade { min-width: 0; font-weight: 500; }
+@media (forced-colors: active) { .grade { border: 1px solid CanvasText; } }
 .bar { display: inline-block; height: 6px; border-radius: 0 3px 3px 0; background: var(--chart); vertical-align: middle; margin-left: 8px; opacity: .75; }
 .bar.bad { background: var(--danger); min-width: 4px; }
 

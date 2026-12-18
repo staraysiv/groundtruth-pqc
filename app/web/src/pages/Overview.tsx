@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { useOverview } from "../App";
 import { F1Chart } from "../chart";
-import { PageHeader, Stat } from "../components";
-import { enc, num, pct } from "../lib";
+import { GradeLegend, PageHeader, Score, Stat } from "../components";
+import { enc, num } from "../lib";
 import { DataTable, type Column } from "../table";
 
 interface Row { scanner: string; name: string; f1: Record<string, number | null | undefined>; cc: number | undefined; sum: number }
@@ -24,7 +24,7 @@ export function OverviewPage() {
     ...langs.map((l): Column<Row> => ({
       key: l.lang, header: `${l.label} F1`, numeric: true, sort: (r) => r.f1[l.lang], csv: (r) => r.f1[l.lang] == null ? "" : Math.round(num(r.f1[l.lang]) * 1000) / 10,
       cell: (r) => r.f1[l.lang] == null ? <span className="dim" title="doesn't read this language">—</span>
-        : <span className={num(r.f1[l.lang]) > 0 && r.f1[l.lang] === best[l.lang] ? "best" : undefined}>{pct(r.f1[l.lang])}</span>,
+        : <Score value={r.f1[l.lang]} best={num(r.f1[l.lang]) > 0 && r.f1[l.lang] === best[l.lang]} />,
     })),
     ...(cc.total > 0 ? [{ key: "cc", header: `CryptoAPI-Bench (of ${num(cc.total)})`, numeric: true, sort: (r: Row) => r.cc,
       cell: (r: Row) => r.cc == null ? "—" : <span className={r.cc === ccBest && ccBest > 0 ? "best" : undefined}>{r.cc}</span> }] : []),
@@ -44,7 +44,8 @@ export function OverviewPage() {
       <section className="panel" aria-labelledby="table-title">
         <div className="panel-head">
           <h3 id="table-title">All scores</h3>
-          <p>F1 balances precision (reports that are right) and recall (assets found). A dash means the scanner doesn't read that language; the best in each column is highlighted.</p>
+          <p>F1 balances precision (reports that are right) and recall (assets found). A dash means the scanner doesn't read that language; the best in each column is outlined.</p>
+          <GradeLegend />
         </div>
         <DataTable rows={rows} columns={columns} rowKey={(r) => r.scanner} caption="F1 score of each scanner by language" exportName="groundtruth-pqc-overview"
           initialSort={{ key: "sum", dir: "desc" }} maxHeight={false} empty="No results yet. Run python3 -m harness.run --lang all, then restart the app." />
