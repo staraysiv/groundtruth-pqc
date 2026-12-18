@@ -21,10 +21,13 @@ SCENES = [
     ("#/cases/c?q=mlkem", "3  Cases: filter the 296 test programs, here ML-KEM in C"),
     ("#/case/java/d21_bc_ed25519?s=cbomkit", "4  Open a case: highlighted lines are the answer key, tags are what a scanner reported"),
     ("#/case/java/d21_bc_ed25519?s=codeql", "5  Switch scanners to compare: CodeQL misses this Bouncy Castle Ed25519"),
-    ("#/score", "6  Score your own scanner: drop its CycloneDX CBOM or SARIF file"),
-    ("#/score/sample", "7  Get precision, recall, F1 and its leaderboard rank, case by case"),
-]
+    ("#/history/c?s=codeql", "6  Score history: every scanner's F1 at each release of the benchmark"),
+    ("#/history/c?s=codeql", "7  Each drop says why: a bigger answer key, a new scanner, or your own commit", 700),
+    ("#/score", "8  Score your own scanner: drop its CycloneDX CBOM or SARIF file"),
+    ("#/score/sample", "9  Get precision, recall, F1 and its leaderboard rank, case by case"),
+]  # an optional third value scrolls the page content down by that many pixels; sidebar and top bar stay put
 SIZE, OUT_W, HOLD_S, FADE_FRAMES, FPS = (1280, 800), 960, 3.2, 3, 10
+SIDEBAR, TOPBAR = 240, 52  # the app's sticky chrome at this width, kept in place for scrolled scenes
 CHROME = [shutil.which(n) for n in ("google-chrome", "chromium", "chromium-browser")] + \
          ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
 
@@ -37,16 +40,25 @@ def font(size):
     return ImageFont.load_default()
 
 
+def shot(chrome, tmp, name, frag, height):
+    out = tmp / f"{name}.png"
+    subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
+                    "--blink-settings=preferredColorScheme=1",  # light theme, whatever the machine uses
+                    f"--user-data-dir={tmp / 'profile'}", f"--window-size={SIZE[0]},{height}",
+                    "--virtual-time-budget=4000", f"--screenshot={out}", URL + frag],
+                   check=True, capture_output=True)
+    return Image.open(out).convert("RGB")
+
+
 def capture(chrome, tmp):
     shots = []
-    for i, (frag, _) in enumerate(SCENES):
-        out = tmp / f"{i}.png"
-        subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
-                        "--blink-settings=preferredColorScheme=1",  # light theme, whatever the machine uses
-                        f"--user-data-dir={tmp / 'profile'}", f"--window-size={SIZE[0]},{SIZE[1]}",
-                        "--virtual-time-budget=4000", f"--screenshot={out}", URL + frag],
-                       check=True, capture_output=True)
-        shots.append(Image.open(out).convert("RGB"))
+    for i, (frag, _, *scroll) in enumerate(SCENES):
+        img = shot(chrome, tmp, str(i), frag, SIZE[1])
+        if scroll:  # a taller window shows the lower part of the page; paste it under the normal chrome
+            y = scroll[0]
+            tall = shot(chrome, tmp, f"{i}-tall", frag, SIZE[1] + y)
+            img.paste(tall.crop((SIDEBAR, TOPBAR + y, SIZE[0], SIZE[1] + y)), (SIDEBAR, TOPBAR))
+        shots.append(img)
     return shots
 
 
@@ -64,7 +76,7 @@ def main():
     if not chrome:
         sys.exit("needs Google Chrome or Chromium")
     with tempfile.TemporaryDirectory() as t:
-        frames = [caption(img, text) for img, (_, text) in zip(capture(chrome, Path(t)), SCENES)]
+        frames = [caption(img, scene[1]) for img, scene in zip(capture(chrome, Path(t)), SCENES)]
     seq, durations = [], []
     for i, f in enumerate(frames):
         seq.append(f)

@@ -24,7 +24,7 @@ Post-quantum migration starts with an inventory, and more than 20 open-source sc
 
 ## Try it locally
 
-<img src="docs/demo.gif" alt="The groundtruth-pqc app: overview, leaderboard, cases, a case's source with what each scanner found, and scoring an uploaded CBOM" width="100%">
+<img src="docs/demo.gif" alt="The groundtruth-pqc app: overview, leaderboard, cases, a case's source with what each scanner found, score history with why each score moved, and scoring an uploaded CBOM" width="100%">
 
 The app runs on any machine with Python 3.10 or later (macOS, Linux, Windows): nothing to install, no packages, no network. (With `pip install jsonschema` it also checks an uploaded CBOM against the CycloneDX schema.)
 
