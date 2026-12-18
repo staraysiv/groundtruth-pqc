@@ -83,8 +83,8 @@ image by digest.
 
 ## Any other CI (Jenkins, Azure DevOps, Buildkite, …)
 
-Use the image, which holds the corpus, the labels and the scorer, runs as an unprivileged user, and is built from a
-digest-pinned base:
+Use the image (about 150 MB), which holds the corpus, the labels and the scorer, runs as an unprivileged user, needs
+no network (`--network none` works) and is built from a digest-pinned base:
 
 ```bash
 docker run --rm -v "$PWD:/work" groundtruth-pqc-gate scan.cdx.json --min-f1 50% --junit gate.xml
