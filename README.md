@@ -7,7 +7,7 @@
 **The answer key for post-quantum cryptography scanners.**<br>
 An open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM.
 
-![status](https://img.shields.io/badge/status-v0.20%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%20C%20%C2%B7%2013%20scanners-orange)
+![status](https://img.shields.io/badge/status-v0.21%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%20C%20%C2%B7%2013%20scanners-orange)
 ![scope](https://img.shields.io/badge/scope-source%20code%20crypto%20discovery-0a8c99)
 ![output](https://img.shields.io/badge/scores-CycloneDX%20CBOM-2ea44f)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
@@ -376,7 +376,7 @@ CBOMkit, cryptosweep and Torvon run in Docker with `--network none`, at pinned v
 
 ## Status & roadmap
 
-groundtruth-pqc is at **v0.20**: 296 cases and 304 labelled assets across Python (pyca/cryptography, hashlib, PyCryptodome, PyNaCl, JWT libraries, liboqs), Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries), Go (standard library, `golang.org/x/crypto`) and C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS, liboqs, BoringSSL), a CryptoAPI-Bench cross-check, and thirteen scanners scored on the languages they read, with their CBOMs checked against the CycloneDX 1.6 schema, plus a local app to browse the results and score any scanner's CBOM or SARIF, and a CI gate (GitHub Action, GitLab template, Docker image) that fails a build when a scanner regresses. Every planned item is done; the git log records how each version grew the answer key.
+groundtruth-pqc is at **v0.21**: 296 cases and 304 labelled assets across Python (pyca/cryptography, hashlib, PyCryptodome, PyNaCl, JWT libraries, liboqs), Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries), Go (standard library, `golang.org/x/crypto`) and C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS, liboqs, BoringSSL), a CryptoAPI-Bench cross-check, and thirteen scanners scored on the languages they read, with their CBOMs checked against the CycloneDX 1.6 schema, plus a local app to browse the results, follow each scanner's score history and score any scanner's CBOM or SARIF, and a CI gate (GitHub Action, GitLab template, Docker image) that fails a build when a scanner regresses, takes an organisation's own private cases, and keeps a history of its runs. Every planned item is done; the git log records how each version grew the answer key.
 
 Out of scope: TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) already covers.
 
