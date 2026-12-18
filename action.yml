@@ -1,0 +1,115 @@
+name: groundtruth-pqc scanner gate
+description: >-
+  Score a crypto-discovery or CBOM scanner against the groundtruth-pqc answer key and fail the job when it
+  misses too much, raises too many false alarms, or got worse than a stored baseline.
+author: Siva Chandra AV
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  scan-command:
+    description: >-
+      Optional shell command that runs your scanner on the corpus and writes the files named in `scan`.
+      $GROUNDTRUTH_CORPUS is the corpus folder (scan it, or $GROUNDTRUTH_CORPUS/<lang>).
+    required: false
+    default: ""
+  scan:
+    description: Scanner output to score (CycloneDX CBOM, SARIF or groundtruth result JSON); several paths separated by spaces or new lines.
+    required: true
+  min-precision:
+    description: Fail if precision is below this in any language (e.g. 80%).
+    required: false
+    default: ""
+  min-recall:
+    description: Fail if recall is below this in any language.
+    required: false
+    default: ""
+  min-f1:
+    description: Fail if F1 is below this in any language.
+    required: false
+    default: ""
+  min-recall-for:
+    description: Per-category recall floors, one CATEGORY=PCT per line (direct, alias, wrapper, runtime-config).
+    required: false
+    default: ""
+  max-false-alarms:
+    description: Fail if any language has more false alarms than this.
+    required: false
+    default: ""
+  require-valid-cbom:
+    description: Fail if a CBOM breaks the CycloneDX 1.6 schema (installs jsonschema, pinned).
+    required: false
+    default: "false"
+  baseline:
+    description: An earlier result (from --write-baseline) to check for regressions against.
+    required: false
+    default: ""
+  max-drop:
+    description: With a baseline, allowed fall in precision, recall or F1 (default 0%).
+    required: false
+    default: ""
+  allow-new-misses:
+    description: With a baseline, don't fail when an asset found before is now missed.
+    required: false
+    default: "false"
+  allow-new-false-alarms:
+    description: With a baseline, don't fail on false alarms not in the baseline.
+    required: false
+    default: "false"
+  write-baseline:
+    description: Save this run's result here, to commit or upload as the next baseline.
+    required: false
+    default: ""
+  junit:
+    description: Where to write the JUnit report (one test per check).
+    required: false
+    default: groundtruth-gate.xml
+  report:
+    description: Where to write the full JSON report.
+    required: false
+    default: groundtruth-gate.json
+
+outputs:
+  result:
+    description: pass or fail
+    value: ${{ steps.gate.outputs.result }}
+  report:
+    description: Path of the JSON report.
+    value: ${{ steps.gate.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - name: Run the scanner
+      if: inputs.scan-command != ''
+      shell: bash
+      env:
+        GROUNDTRUTH_CORPUS: ${{ github.action_path }}/corpus
+        SCAN_COMMAND: ${{ inputs.scan-command }}
+      run: bash -euo pipefail -c "$SCAN_COMMAND"
+
+    - name: Install the CBOM schema check
+      if: inputs.require-valid-cbom == 'true'
+      shell: bash
+      run: python3 -m pip install --quiet --disable-pip-version-check --require-hashes -r "$GITHUB_ACTION_PATH/ci/requirements-cbom.txt"
+
+    - name: Score against the answer key
+      id: gate
+      shell: bash
+      env:
+        IN_SCAN: ${{ inputs.scan }}
+        IN_MIN_PRECISION: ${{ inputs.min-precision }}
+        IN_MIN_RECALL: ${{ inputs.min-recall }}
+        IN_MIN_F1: ${{ inputs.min-f1 }}
+        IN_MIN_RECALL_FOR: ${{ inputs.min-recall-for }}
+        IN_MAX_FALSE_ALARMS: ${{ inputs.max-false-alarms }}
+        IN_REQUIRE_VALID_CBOM: ${{ inputs.require-valid-cbom }}
+        IN_BASELINE: ${{ inputs.baseline }}
+        IN_MAX_DROP: ${{ inputs.max-drop }}
+        IN_ALLOW_NEW_MISSES: ${{ inputs.allow-new-misses }}
+        IN_ALLOW_NEW_FALSE_ALARMS: ${{ inputs.allow-new-false-alarms }}
+        IN_WRITE_BASELINE: ${{ inputs.write-baseline }}
+        IN_JUNIT: ${{ inputs.junit }}
+        IN_REPORT: ${{ inputs.report }}
+      run: bash "$GITHUB_ACTION_PATH/ci/run-gate.sh"

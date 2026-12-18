@@ -55,6 +55,7 @@ flowchart LR
 | **Metrics** | True positives, false positives and misses give precision, recall and F1, overall and per category. | Misses are counted against the full answer key, so recall has a real denominator. |
 | **CBOM validator** | Checks each scanner's CBOM against the CycloneDX schema. | Valid output is scored separately from finding crypto correctly. |
 | **App** | `python3 -m app`: a server on 127.0.0.1 (standard library only) with a React + TypeScript front end (`app/web`, built into `app/static` and committed), to browse the stored results case by case and to score an uploaded CBOM or SARIF file with the same matcher. | Anyone can check a scanner without installing the harness, any scanner or Node. |
+| **CI gate** | `python3 -m scoring.gate` (standard library only) scores a scan with the same matcher, checks thresholds and a stored baseline, and writes JUnit, JSON and Markdown reports; `action.yml`, `ci/gitlab/groundtruth-gate.yml` and the `Dockerfile` wrap it. Reading scanner output (`scoring/ingest.py`) is shared with the app. | The answer key becomes a regression test for a scanner: a build fails on the exact asset it stopped finding. |
 | **Results** | Raw outcomes, a leaderboard, and a manifest of tool versions and the corpus hash. | Every published number traces back to a specific run. |
 
 ## Scope

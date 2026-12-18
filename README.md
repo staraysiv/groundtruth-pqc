@@ -7,7 +7,7 @@
 **The answer key for post-quantum cryptography scanners.**<br>
 An open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM.
 
-![status](https://img.shields.io/badge/status-v0.19%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%20C%20%C2%B7%2013%20scanners-orange)
+![status](https://img.shields.io/badge/status-v0.20%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%20C%20%C2%B7%2013%20scanners-orange)
 ![scope](https://img.shields.io/badge/scope-source%20code%20crypto%20discovery-0a8c99)
 ![output](https://img.shields.io/badge/scores-CycloneDX%20CBOM-2ea44f)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
@@ -52,6 +52,14 @@ cd app/web && npm ci               # pinned versions from package-lock.json
 npm run dev                        # http://127.0.0.1:5173, reloads as you edit; /api goes to the Python app
 npm test                           # component tests
 npm run build                      # type-check, then write app/static: commit it with your change
+```
+
+## Use it in CI/CD
+
+`python3 -m scoring.gate` fails a build when a crypto scanner misses too much, raises too many false alarms, or got worse than a stored baseline, and names each asset it lost. It comes as a GitHub Action (`action.yml`), a GitLab CI template and a Docker image, with JUnit, JSON and Markdown reports. See [docs/ci.md](docs/ci.md).
+
+```bash
+python3 -m scoring.gate scan.cdx.json --min-recall 40% --max-false-alarms 5 --baseline ci/groundtruth-baseline.json
 ```
 
 ## What GROUND is
@@ -338,6 +346,7 @@ git clone https://github.com/staraysiv/groundtruth-pqc.git
 cd groundtruth-pqc
 python3 tests/test_bench.py      # check the answer key and the scorer
 python3 tests/test_app.py        # check the app: API, any-shape uploads, every screen in headless Chrome
+python3 tests/test_gate.py       # check the CI gate: thresholds, baselines, reports, the action's input handling
 
 # optional: install the third-party scanners (skipped automatically if missing)
 python3 -m venv .venv && .venv/bin/pip install semgrep
@@ -365,7 +374,7 @@ CBOMkit, cryptosweep and Torvon run in Docker with `--network none`, at pinned v
 
 ## Status & roadmap
 
-groundtruth-pqc is at **v0.19**: 296 cases and 304 labelled assets across Python (pyca/cryptography, hashlib, PyCryptodome, PyNaCl, JWT libraries, liboqs), Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries), Go (standard library, `golang.org/x/crypto`) and C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS, liboqs, BoringSSL), a CryptoAPI-Bench cross-check, and thirteen scanners scored on the languages they read, with their CBOMs checked against the CycloneDX 1.6 schema, plus a local app to browse the results and score any scanner's CBOM or SARIF. Every planned item is done; the git log records how each version grew the answer key.
+groundtruth-pqc is at **v0.20**: 296 cases and 304 labelled assets across Python (pyca/cryptography, hashlib, PyCryptodome, PyNaCl, JWT libraries, liboqs), Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries), Go (standard library, `golang.org/x/crypto`) and C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS, liboqs, BoringSSL), a CryptoAPI-Bench cross-check, and thirteen scanners scored on the languages they read, with their CBOMs checked against the CycloneDX 1.6 schema, plus a local app to browse the results and score any scanner's CBOM or SARIF, and a CI gate (GitHub Action, GitLab template, Docker image) that fails a build when a scanner regresses. Every planned item is done; the git log records how each version grew the answer key.
 
 Out of scope: TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) already covers.
 

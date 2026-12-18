@@ -1,0 +1,8 @@
+# The image needs only the answer key and the scorer: send nothing else to the build.
+*
+!LICENSE
+!corpus/
+!labels/
+!scoring/
+!ci/requirements-cbom.txt
+**/__pycache__

@@ -1,0 +1,95 @@
+# Using groundtruth-pqc in CI/CD
+
+The gate scores a scanner's output against the answer key and fails the build when the scanner isn't good enough,
+or has got worse. Use it to:
+
+- **pick or accept a scanner**: it must reach a recall, precision or F1 you set, per language and per category;
+- **upgrade a scanner safely**: compare a new version, new rules or a new configuration with the last accepted run;
+- **build a scanner**: run the gate on every pull request so a change can't lose crypto it used to find.
+
+It reads CycloneDX CBOM, SARIF or groundtruth's own result JSON, needs only Python 3.9+ (no packages), and runs
+offline. Pass several files to merge them (say, one scan per language).
+
+## The command
+
+```bash
+python3 -m scoring.gate scan.cdx.json --min-recall 40% --max-false-alarms 5
+```
+
+| Option | Fails the build when |
+|---|---|
+| `--min-precision PCT`, `--min-recall PCT`, `--min-f1 PCT` | any language is below it |
+| `--min-recall-for CATEGORY=PCT` (repeatable) | recall for `direct`, `alias`, `wrapper` or `runtime-config` is below it |
+| `--max-false-alarms N` | any language has more false alarms |
+| `--require-valid-cbom` | a CBOM breaks the CycloneDX 1.6 schema (needs jsonschema: `pip install --require-hashes -r ci/requirements-cbom.txt`) |
+| `--baseline FILE` | the scanner misses an asset it found before, reports a new false alarm, or loses more than `--max-drop` (default 0%) of precision, recall or F1. `--allow-new-misses` and `--allow-new-false-alarms` turn off the first two. |
+
+`--write-baseline FILE` saves the run as the next baseline. Commit it: the diff in a pull request then shows what a
+scanner change gained or lost. A baseline records the answer key's fingerprint; if the corpus or labels changed since,
+the gate warns and compares only the assets in both.
+
+Reports: `--junit FILE` (one test per check, for the CI's test view), `--json FILE` (everything, with the lists of
+assets found, missed, lost and newly found), and `--summary FILE` (Markdown; written to `$GITHUB_STEP_SUMMARY`
+automatically on GitHub).
+
+Exit status: **0** passed, **1** a check failed, **2** the input or the options are unusable (a broken file,
+no findings inside the corpus, a bad threshold). A run with no options only scores.
+
+The scanner must scan `corpus/` (or `corpus/<lang>/`) so the paths it reports name the case folders. Absolute,
+relative, `file://` and Windows paths all work.
+
+## GitHub Actions
+
+```yaml
+jobs:
+  crypto-scanner-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@<sha>            # your repo, for the baseline file
+      - uses: staraysiv/groundtruth-pqc@<sha>   # pin by commit
+        with:
+          scan-command: my-scanner "$GROUNDTRUTH_CORPUS" --format cyclonedx -o scan.cdx.json
+          scan: scan.cdx.json
+          min-f1: 50%
+          min-recall-for: |
+            direct=60%
+            alias=30%
+          baseline: ci/groundtruth-baseline.json
+      - uses: actions/upload-artifact@<sha>
+        if: always()
+        with: { name: groundtruth-gate, path: "groundtruth-gate.*" }
+```
+
+`scan-command` runs your scanner with `$GROUNDTRUTH_CORPUS` set to the answer key's corpus; leave it out if an earlier
+step wrote the scan. Every input of `action.yml` matches a gate option. Inputs reach the gate as separate arguments and
+are never run as code. The action's outputs are `result` (`pass` or `fail`) and `report` (the JSON report's path).
+
+While this repository is private, other repositories can use the action only if they belong to the same account and
+*Settings → Actions → General → Access* allows it.
+
+## GitLab CI
+
+Build the image and push it to a registry your runners can reach:
+
+```bash
+docker build -t registry.example.com/security/groundtruth-pqc-gate:v0.20 .
+docker push registry.example.com/security/groundtruth-pqc-gate:v0.20
+```
+
+Then include [`ci/gitlab/groundtruth-gate.yml`](../ci/gitlab/groundtruth-gate.yml) and extend its two jobs:
+`.groundtruth-corpus` hands the corpus to your scanner job as an artifact, and `.groundtruth-gate` scores the scan
+and publishes the JUnit report to the merge request. The file's header has a complete example. Set `GT_IMAGE` to the
+image by digest.
+
+## Any other CI (Jenkins, Azure DevOps, Buildkite, …)
+
+Use the image, which holds the corpus, the labels and the scorer, runs as an unprivileged user, and is built from a
+digest-pinned base:
+
+```bash
+docker run --rm -v "$PWD:/work" groundtruth-pqc-gate scan.cdx.json --min-f1 50% --junit gate.xml
+docker run --rm --entrypoint cp -v "$PWD:/work" groundtruth-pqc-gate -R /groundtruth/corpus /work/groundtruth-corpus
+```
+
+The second line copies the corpus out for your scanner. Or check out this repository at a pinned commit and run
+`python3 -m scoring.gate` directly.

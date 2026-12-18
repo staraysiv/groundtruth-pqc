@@ -1,0 +1,54 @@
+# groundtruth-pqc scanner gate for GitLab CI.
+#
+# include this file, then extend the two hidden jobs around your scanner job:
+#
+#   include:
+#     - remote: "<raw URL of this file at a release tag>"   # or `project:`/`file:` from a mirror
+#   groundtruth-corpus:
+#     extends: .groundtruth-corpus
+#   scan:
+#     stage: test
+#     needs: [groundtruth-corpus]
+#     image: <your scanner image>
+#     script: [your-scanner groundtruth-corpus/ -o scan.cdx.json]
+#     artifacts: { paths: [scan.cdx.json] }
+#   groundtruth-gate:
+#     extends: .groundtruth-gate
+#     needs: [scan]
+#     variables:
+#       GT_SCAN: scan.cdx.json
+#       GT_ARGS: --min-f1 50% --max-false-alarms 5 --baseline ci/groundtruth-baseline.json
+#
+# GT_IMAGE is the image built from this repo's Dockerfile, pushed to a registry your runners can reach.
+# Pin it by digest (registry/groundtruth-pqc-gate@sha256:...) so the answer key can't change under you.
+
+variables:
+  GT_IMAGE: groundtruth-pqc-gate:latest
+
+.groundtruth-corpus:
+  stage: .pre
+  image:
+    name: $GT_IMAGE
+    entrypoint: [""]
+  script:
+    - cp -R /groundtruth/corpus groundtruth-corpus
+  artifacts:
+    paths: [groundtruth-corpus/]
+    expire_in: 1 day
+
+.groundtruth-gate:
+  stage: test
+  image:
+    name: $GT_IMAGE
+    entrypoint: [""]
+  variables:
+    GT_SCAN: scan.cdx.json
+    GT_ARGS: ""
+  script:
+    # GT_SCAN and GT_ARGS are split on spaces on purpose (several files, several options); they are never evaluated.
+    - groundtruth-gate $GT_SCAN $GT_ARGS --junit groundtruth-gate.xml --json groundtruth-gate.json --summary groundtruth-gate.md
+  artifacts:
+    when: always
+    paths: [groundtruth-gate.json, groundtruth-gate.md]
+    reports:
+      junit: groundtruth-gate.xml
