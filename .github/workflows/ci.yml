@@ -46,6 +46,25 @@ jobs:
       - name: Regex baseline scanner
         run: python3 test_cryptoscan.py
 
+  java-corpus:
+    name: Java cases compile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the pinned jars (each checked against Maven Central's SHA-1)
+        run: sh harness/fetch_java_deps.sh
+      # The runner's own JDK 21; the corpus is compiled, never run
+      - name: Compile every Java case
+        run: |
+          find corpus/java -name '*.java' | sort > "$RUNNER_TEMP/files"
+          "$JAVA_HOME_21_X64/bin/javac" -proc:none -nowarn -cp 'vendor/java/*' -d "$RUNNER_TEMP/classes" "@$RUNNER_TEMP/files"
+          echo "compiled $(wc -l < "$RUNNER_TEMP/files") files"
+
   gate-oldest-python:
     name: Gate on Python 3.9
     runs-on: ubuntu-24.04

@@ -1,6 +1,7 @@
 #!/bin/sh
 # Fetches the jars the Java corpus compiles against into vendor/java and checks each against
-# Maven Central's published SHA-1. Only the CBOMkit adapter needs them; the corpus is never run.
+# Maven Central's published SHA-1. CI compiles the corpus against them, and the CBOMkit adapter
+# scans with them; the corpus is never run.
 set -e
 cd "$(dirname "$0")/.." && mkdir -p vendor/java && cd vendor/java
 for x in org/bouncycastle/bcprov-jdk18on:1.87 \
