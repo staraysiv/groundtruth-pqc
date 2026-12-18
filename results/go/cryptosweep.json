@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "fcde4c24830c2fc1258991c1b892d8742cf9fdbd1772ca96f0dbfcb669b3798f",
   "scanner": "cryptosweep",
   "version": "0.2.0 \u00b7 57e542a",
   "score": {
@@ -597,24 +598,6 @@
   },
   "findings": [
     {
-      "file": "go/d10_triple_des/main.go",
-      "line": 9,
-      "family": "3DES",
-      "raw_rule": "source/go/weak-cipher"
-    },
-    {
-      "file": "go/d11_des/main.go",
-      "line": 9,
-      "family": "DES",
-      "raw_rule": "source/go/weak-cipher"
-    },
-    {
-      "file": "go/d12_rc4/main.go",
-      "line": 10,
-      "family": "RC4",
-      "raw_rule": "source/go/weak-cipher"
-    },
-    {
       "file": "go/d01_rsa_keygen/main.go",
       "line": 10,
       "family": "RSA-2048",
@@ -655,6 +638,24 @@
       "line": 10,
       "family": "SHA-1",
       "raw_rule": "source/go/weak-hash"
+    },
+    {
+      "file": "go/d10_triple_des/main.go",
+      "line": 9,
+      "family": "3DES",
+      "raw_rule": "source/go/weak-cipher"
+    },
+    {
+      "file": "go/d11_des/main.go",
+      "line": 9,
+      "family": "DES",
+      "raw_rule": "source/go/weak-cipher"
+    },
+    {
+      "file": "go/d12_rc4/main.go",
+      "line": 10,
+      "family": "RC4",
+      "raw_rule": "source/go/weak-cipher"
     },
     {
       "file": "go/d19_rsa_oaep/main.go",

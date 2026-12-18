@@ -1,9 +1,9 @@
-"""Self-checks for the answer key and the scorer.  Run: python3 tests/test_bench.py"""
-import os
+"""Self-checks for the answer key and the scorer.  Run: python3 tests/test_bench.py (or pytest)"""
 import py_compile
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,25 +14,47 @@ from harness.adapters.codeql import BORINGSSL_INCLUDE, C_INCLUDES, c_includes  #
 from scoring.score import CORPUS, load_cases, normalize_family, score, validate_cbom  # noqa: E402
 
 
-def test_answer_key(lang):
+LANGS = ("python", "java", "go", "c")
+PREFIX = {"d": "direct", "a": "alias", "w": "wrapper", "c": "runtime-config", "n": "negative"}
+
+
+def check_answer_key(lang):
     cases = load_cases(lang)  # raises if any anchor is missing or ambiguous
     ids = {c["id"] for c in cases}
     dirs = {p.name for p in (CORPUS / lang).iterdir() if p.is_dir()}
     assert ids == dirs, f"labels and corpus disagree: {ids ^ dirs}"
     assert {c["category"] for c in cases} == {"direct", "alias", "wrapper", "runtime-config", "negative"}
     assert all(not c["assets"] for c in cases if c["category"] == "negative")
+    for c in cases:
+        assert PREFIX[c["id"][0]] == c["category"], f'{c["id"]}: id prefix must match category {c["category"]}'
+        required = [a for a in c["assets"] if not a.get("optional")]
+        assert c["category"] == "negative" or required, f'{c["id"]}: no required asset'
+        keys = [(a["file"], tuple(a["lines"]), a["family"]) for a in c["assets"]]
+        assert len(keys) == len(set(keys)), f'{c["id"]}: duplicate asset'
+        for a in c["assets"]:
+            assert normalize_family(a["family"]) == a["family"], f'{c["id"]}: family {a["family"]} is not canonical'
     assert not any("label" in p.name for p in CORPUS.rglob("*")), "answer key must not live inside the scanned corpus"
     for p in (CORPUS / lang).rglob("*.py"):
         py_compile.compile(str(p), doraise=True)
     if lang == "go" and shutil.which("go"):  # the cheap check: vet type-checks every case
         subprocess.run(["go", "vet", "./..."], cwd=CORPUS / "go", check=True)
     if lang == "c" and shutil.which("clang") and all(i.exists() for i in (*C_INCLUDES, BORINGSSL_INCLUDE)):  # syntax-check every case
-        for p in (CORPUS / "c").rglob("*.c"):
-            subprocess.run(["clang", "-fsyntax-only", "-Wno-deprecated-declarations", *(f"-I{i}" for i in c_includes(p.parent)),
-                            f"-I{p.parent}", str(p)], check=True)
+        def syntax(p):
+            r = subprocess.run(["clang", "-fsyntax-only", "-Wno-deprecated-declarations",
+                                *(f"-I{i}" for i in c_includes(p.parent)), f"-I{p.parent}", str(p)],
+                               capture_output=True, text=True)
+            return p, r.returncode, r.stderr
+        with ThreadPoolExecutor() as pool:
+            for p, rc, err in pool.map(syntax, sorted((CORPUS / "c").rglob("*.c"))):
+                assert rc == 0, f"{p}: {err}"
     for p in (CORPUS / lang).rglob("*.java"):  # javac runs in the CBOMkit adapter; here, the cheap check
         assert p.read_text().startswith(f"package {p.parent.name};"), f"{p}: package must match its case dir"
     return cases
+
+
+def test_answer_keys():
+    for lang in LANGS:
+        check_answer_key(lang)
 
 
 def test_normalize():
@@ -85,7 +107,8 @@ def test_optional_and_cbom():
                               "components": [{"type": "nope", "name": "x"}]})["valid"]
 
 
-def test_baseline_regression(cases):
+def test_baseline_regression():
+    cases = load_cases("python")
     findings = [{**f, "file": f"python/{f['file']}"} for f in baseline.scan(CORPUS / "python", "python")]
     by_case = {d["case"]: d for d in score(findings, cases)["cases"]}
     assert by_case["d05_md5"]["tp"] == 1            # finds a plain md5 call
@@ -93,14 +116,10 @@ def test_baseline_regression(cases):
 
 
 if __name__ == "__main__":
-    cases = test_answer_key("python")
-    java = test_answer_key("java")
-    golang = test_answer_key("go")
-    clang = test_answer_key("c")
-    test_normalize()
-    test_matcher()
-    test_optional_and_cbom()
-    test_also()
-    test_baseline_regression(cases)
-    for lang, cs in (("python", cases), ("java", java), ("go", golang), ("c", clang)):
+    for lang in LANGS:
+        cs = check_answer_key(lang)
         print(f"ok {lang}: {len(cs)} cases, {sum(1 for c in cs for x in c['assets'] if not x.get('optional'))} assets")
+    for name, fn in list(globals().items()):
+        if name.startswith("test_") and name != "test_answer_keys":
+            fn()
+    print("ok scorer")

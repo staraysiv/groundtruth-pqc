@@ -81,28 +81,31 @@ def _xcrun(*args):
 def _c_build(src):
     # CodeQL's tracer runs under Rosetta on Apple silicon: it can't load the arm64-only xcrun shim
     # or follow SIP-protected /bin/sh, so each compile is its own --command naming the real clang
-    # and the SDK. One object per file: every case is its own program.
+    # and the SDK. Compiles are slow to start under the tracer, so cases share one clang call per
+    # header set; a case with its own headers gets its own call, so same-named headers can't clash.
+    # Objects are thrown away: only the extraction counts.
     cc = _xcrun("--find", "clang") or "clang"
     sdk = _xcrun("--show-sdk-path")
-    cmds = []
-    for f in sorted(src.glob("*/*.c")):
+    groups = {}
+    for d in sorted(p for p in src.iterdir() if p.is_dir()):
+        own = [d] if any(d.glob("*.h")) else []
+        groups.setdefault((tuple(c_includes(d)), tuple(own)), []).extend(sorted(d.glob("*.c")))
+    cmds = [f"--working-dir={src.parent}"]  # where clang drops the objects
+    for (incs, own), files in groups.items():
         argv = [cc, "-c", *(["-isysroot", sdk] if sdk else []), "-Wno-deprecated-declarations",
-                *(f"-I{i}" for i in c_includes(f.parent)), f"-I{f.parent}", str(f), "-o", f"{f}.o"]
+                *(f"-I{i}" for i in (*incs, *own)), *map(str, files)]
         cmds.append("--command=" + " ".join(shlex.quote(a) for a in argv))
     return cmds
 
 
 def _java_build(src, classes):
     # Buildless Java needs a JDK on PATH and has no classpath, so library types would go unresolved:
-    # compile each case with the bundle's javac against the pinned jars, as the CBOMkit adapter does.
+    # compile the cases with the bundle's javac against the pinned jars, as the CBOMkit adapter does.
     javac = JAVAC if JAVAC.exists() else Path(shutil.which("javac") or "javac")
-    cmds = []
-    for d in sorted(p for p in src.iterdir() if p.is_dir()):
-        args = src.parent / f"{d.name}.javac"  # an @argfile: CodeQL passes shell quotes through literally
-        args.write_text("\n".join(f'"{a}"' for a in
-                                   ["-nowarn", "-cp", f"{JAVA_DEPS}/*", "-d", classes / d.name, *sorted(d.glob("*.java"))]))
-        cmds.append(f"--command={shlex.quote(str(javac))} @{shlex.quote(str(args))}")
-    return cmds
+    # One javac for every case: each case is its own package, so their classes can't clash.
+    args = src.parent / "all.javac"  # an @argfile: CodeQL passes shell quotes through literally
+    args.write_text("\n".join(f'"{a}"' for a in ["-nowarn", "-cp", f"{JAVA_DEPS}/*", "-d", classes, *sorted(src.rglob("*.java"))]))
+    return [f"--command={shlex.quote(str(javac))} @{shlex.quote(str(args))}"]
 
 
 def scan(corpus_root, lang):

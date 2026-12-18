@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "8f18996133508095d217411befb910cc8c84f00af129cc72b1fdc65dc07fb6d1",
   "scanner": "torvon",
   "version": "0.1.2",
   "score": {
@@ -761,16 +762,52 @@
   },
   "findings": [
     {
+      "file": "java/a01_constant/Main.java",
+      "line": 9,
+      "family": "SHA-1",
+      "raw_rule": "digest-weak-java"
+    },
+    {
       "file": "java/a03_fully_qualified/Main.java",
       "line": 5,
       "family": "DSA",
       "raw_rule": "key-pair-generator-java"
     },
     {
+      "file": "java/a04_key_algorithm/Main.java",
+      "line": 9,
+      "family": "AES",
+      "raw_rule": "secret-key-spec-recognized-java"
+    },
+    {
+      "file": "java/a05_bc_fully_qualified/Main.java",
+      "line": 7,
+      "family": "RC4Engine",
+      "raw_rule": "bc-engine-legacy-java"
+    },
+    {
+      "file": "java/a05_bc_fully_qualified/Main.java",
+      "line": 8,
+      "family": "KeyParameter",
+      "raw_rule": "key-spec-recognized-java"
+    },
+    {
+      "file": "java/a07_instance_field_literal/Main.java",
+      "line": 9,
+      "family": "MD5",
+      "raw_rule": "digest-weak-java"
+    },
+    {
       "file": "java/d01_rsa_keygen/Main.java",
       "line": 7,
       "family": "RSA",
       "raw_rule": "key-pair-generator-java"
+    },
+    {
+      "file": "java/d01_rsa_keygen/Main.java",
+      "line": 8,
+      "family": "unspecified",
+      "raw_rule": "hardcoded-key-length-java"
     },
     {
       "file": "java/d02_ec_keygen/Main.java",
@@ -803,16 +840,124 @@
       "raw_rule": "key-agreement-java"
     },
     {
+      "file": "java/d05_md5/Main.java",
+      "line": 7,
+      "family": "MD5",
+      "raw_rule": "digest-weak-java"
+    },
+    {
+      "file": "java/d06_sha1/Main.java",
+      "line": 7,
+      "family": "SHA-1",
+      "raw_rule": "digest-weak-java"
+    },
+    {
+      "file": "java/d07_aes_gcm/Main.java",
+      "line": 10,
+      "family": "AES",
+      "raw_rule": "key-generator-recognized-java"
+    },
+    {
+      "file": "java/d07_aes_gcm/Main.java",
+      "line": 13,
+      "family": "AES/GCM/NoPadding",
+      "raw_rule": "cipher-recognized-java"
+    },
+    {
+      "file": "java/d07_aes_gcm/Main.java",
+      "line": 14,
+      "family": "GCMParameterSpec",
+      "raw_rule": "parameter-spec-recognized-java"
+    },
+    {
       "file": "java/d08_dh_params/Main.java",
       "line": 7,
       "family": "DH",
       "raw_rule": "key-pair-generator-java"
     },
     {
+      "file": "java/d08_dh_params/Main.java",
+      "line": 8,
+      "family": "unspecified",
+      "raw_rule": "hardcoded-key-length-java"
+    },
+    {
+      "file": "java/d09_sha256/Main.java",
+      "line": 7,
+      "family": "SHA-256",
+      "raw_rule": "digest-recognized-java"
+    },
+    {
+      "file": "java/d10_hmac/Main.java",
+      "line": 8,
+      "family": "HmacSHA256",
+      "raw_rule": "mac-recognized-java"
+    },
+    {
+      "file": "java/d11_triple_des/Main.java",
+      "line": 8,
+      "family": "DESede",
+      "raw_rule": "key-generator-legacy-java"
+    },
+    {
+      "file": "java/d11_triple_des/Main.java",
+      "line": 9,
+      "family": "DESede/CBC/PKCS5Padding",
+      "raw_rule": "cipher-legacy-java"
+    },
+    {
+      "file": "java/d12_ml_kem/Main.java",
+      "line": 7,
+      "family": "ML-KEM-768",
+      "raw_rule": "key-pair-generator-post-quantum-java"
+    },
+    {
+      "file": "java/d13_ml_dsa/Main.java",
+      "line": 7,
+      "family": "ML-DSA-65",
+      "raw_rule": "key-pair-generator-post-quantum-java"
+    },
+    {
       "file": "java/d14_rsa_signature/Main.java",
       "line": 9,
       "family": "SHA256withRSA",
       "raw_rule": "signature-quantum-vulnerable-java"
+    },
+    {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 10,
+      "family": "BouncyCastleProvider",
+      "raw_rule": "bouncycastle-provider-java"
+    },
+    {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 10,
+      "family": "security-providers",
+      "raw_rule": "security-providers-edited-in-code-java"
+    },
+    {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 11,
+      "family": "AES",
+      "raw_rule": "key-generator-recognized-java"
+    },
+    {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 11,
+      "family": "BC",
+      "raw_rule": "hardcoded-provider-name-java"
+    },
+    {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 12,
+      "family": "AES/GCM/NoPadding",
+      "raw_rule": "cipher-recognized-java"
+    },
+    {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 12,
+      "family": "BC",
+      "raw_rule": "hardcoded-provider-name-java"
     },
     {
       "file": "java/d16_bc_rsa_keygen/Main.java",
@@ -825,6 +970,24 @@
       "line": 11,
       "family": "RSA",
       "raw_rule": "bc-rsa-key-size-java"
+    },
+    {
+      "file": "java/d17_bc_sha256/Main.java",
+      "line": 7,
+      "family": "SHA256Digest",
+      "raw_rule": "bc-digest-recognized-java"
+    },
+    {
+      "file": "java/d18_bc_md5/Main.java",
+      "line": 7,
+      "family": "MD5Digest",
+      "raw_rule": "bc-digest-weak-java"
+    },
+    {
+      "file": "java/d19_bc_aes_gcm/Main.java",
+      "line": 12,
+      "family": "KeyParameter",
+      "raw_rule": "key-spec-recognized-java"
     },
     {
       "file": "java/d20_bc_ecdsa/Main.java",
@@ -863,196 +1026,16 @@
       "raw_rule": "bc-agreement-quantum-vulnerable-java"
     },
     {
-      "file": "java/d40_nimbus_rs256/Main.java",
-      "line": 13,
-      "family": "RS256",
-      "raw_rule": "jwt-asymmetric-algorithm-java"
-    },
-    {
-      "file": "java/a05_bc_fully_qualified/Main.java",
-      "line": 7,
-      "family": "RC4Engine",
-      "raw_rule": "bc-engine-legacy-java"
-    },
-    {
-      "file": "java/d01_rsa_keygen/Main.java",
-      "line": 8,
-      "family": "unspecified",
-      "raw_rule": "hardcoded-key-length-java"
-    },
-    {
-      "file": "java/d08_dh_params/Main.java",
-      "line": 8,
-      "family": "unspecified",
-      "raw_rule": "hardcoded-key-length-java"
-    },
-    {
-      "file": "java/d11_triple_des/Main.java",
-      "line": 8,
-      "family": "DESede",
-      "raw_rule": "key-generator-legacy-java"
-    },
-    {
-      "file": "java/d11_triple_des/Main.java",
-      "line": 9,
-      "family": "DESede/CBC/PKCS5Padding",
-      "raw_rule": "cipher-legacy-java"
-    },
-    {
-      "file": "java/d27_bc_desede/Main.java",
-      "line": 9,
-      "family": "DESedeEngine",
-      "raw_rule": "bc-engine-legacy-java"
-    },
-    {
-      "file": "java/a01_constant/Main.java",
-      "line": 9,
-      "family": "SHA-1",
-      "raw_rule": "digest-weak-java"
-    },
-    {
-      "file": "java/a07_instance_field_literal/Main.java",
-      "line": 9,
-      "family": "MD5",
-      "raw_rule": "digest-weak-java"
-    },
-    {
-      "file": "java/d05_md5/Main.java",
-      "line": 7,
-      "family": "MD5",
-      "raw_rule": "digest-weak-java"
-    },
-    {
-      "file": "java/d06_sha1/Main.java",
-      "line": 7,
-      "family": "SHA-1",
-      "raw_rule": "digest-weak-java"
-    },
-    {
-      "file": "java/d15_bc_provider_aes/Main.java",
-      "line": 10,
-      "family": "security-providers",
-      "raw_rule": "security-providers-edited-in-code-java"
-    },
-    {
-      "file": "java/d15_bc_provider_aes/Main.java",
-      "line": 11,
-      "family": "BC",
-      "raw_rule": "hardcoded-provider-name-java"
-    },
-    {
-      "file": "java/d15_bc_provider_aes/Main.java",
-      "line": 12,
-      "family": "BC",
-      "raw_rule": "hardcoded-provider-name-java"
-    },
-    {
-      "file": "java/d18_bc_md5/Main.java",
-      "line": 7,
-      "family": "MD5Digest",
-      "raw_rule": "bc-digest-weak-java"
-    },
-    {
-      "file": "java/d23_bc_hmac_sha1/Main.java",
-      "line": 9,
-      "family": "SHA1Digest",
-      "raw_rule": "bc-digest-weak-java"
-    },
-    {
-      "file": "java/w05_bc_digest_factory/Main.java",
-      "line": 20,
-      "family": "SHA1Digest",
-      "raw_rule": "bc-digest-weak-java"
-    },
-    {
-      "file": "java/a04_key_algorithm/Main.java",
-      "line": 9,
-      "family": "AES",
-      "raw_rule": "secret-key-spec-recognized-java"
-    },
-    {
-      "file": "java/a05_bc_fully_qualified/Main.java",
-      "line": 8,
-      "family": "KeyParameter",
-      "raw_rule": "key-spec-recognized-java"
-    },
-    {
-      "file": "java/d07_aes_gcm/Main.java",
-      "line": 10,
-      "family": "AES",
-      "raw_rule": "key-generator-recognized-java"
-    },
-    {
-      "file": "java/d07_aes_gcm/Main.java",
-      "line": 13,
-      "family": "AES/GCM/NoPadding",
-      "raw_rule": "cipher-recognized-java"
-    },
-    {
-      "file": "java/d07_aes_gcm/Main.java",
-      "line": 14,
-      "family": "GCMParameterSpec",
-      "raw_rule": "parameter-spec-recognized-java"
-    },
-    {
-      "file": "java/d09_sha256/Main.java",
-      "line": 7,
-      "family": "SHA-256",
-      "raw_rule": "digest-recognized-java"
-    },
-    {
-      "file": "java/d10_hmac/Main.java",
-      "line": 8,
-      "family": "HmacSHA256",
-      "raw_rule": "mac-recognized-java"
-    },
-    {
-      "file": "java/d12_ml_kem/Main.java",
-      "line": 7,
-      "family": "ML-KEM-768",
-      "raw_rule": "key-pair-generator-post-quantum-java"
-    },
-    {
-      "file": "java/d13_ml_dsa/Main.java",
-      "line": 7,
-      "family": "ML-DSA-65",
-      "raw_rule": "key-pair-generator-post-quantum-java"
-    },
-    {
-      "file": "java/d15_bc_provider_aes/Main.java",
-      "line": 10,
-      "family": "BouncyCastleProvider",
-      "raw_rule": "bouncycastle-provider-java"
-    },
-    {
-      "file": "java/d15_bc_provider_aes/Main.java",
-      "line": 11,
-      "family": "AES",
-      "raw_rule": "key-generator-recognized-java"
-    },
-    {
-      "file": "java/d15_bc_provider_aes/Main.java",
-      "line": 12,
-      "family": "AES/GCM/NoPadding",
-      "raw_rule": "cipher-recognized-java"
-    },
-    {
-      "file": "java/d17_bc_sha256/Main.java",
-      "line": 7,
-      "family": "SHA256Digest",
-      "raw_rule": "bc-digest-recognized-java"
-    },
-    {
-      "file": "java/d19_bc_aes_gcm/Main.java",
-      "line": 12,
-      "family": "KeyParameter",
-      "raw_rule": "key-spec-recognized-java"
-    },
-    {
       "file": "java/d23_bc_hmac_sha1/Main.java",
       "line": 9,
       "family": "HMac",
       "raw_rule": "bc-mac-recognized-java"
+    },
+    {
+      "file": "java/d23_bc_hmac_sha1/Main.java",
+      "line": 9,
+      "family": "SHA1Digest",
+      "raw_rule": "bc-digest-weak-java"
     },
     {
       "file": "java/d23_bc_hmac_sha1/Main.java",
@@ -1098,9 +1081,21 @@
     },
     {
       "file": "java/d27_bc_desede/Main.java",
+      "line": 9,
+      "family": "DESedeEngine",
+      "raw_rule": "bc-engine-legacy-java"
+    },
+    {
+      "file": "java/d27_bc_desede/Main.java",
       "line": 10,
       "family": "KeyParameter",
       "raw_rule": "key-spec-recognized-java"
+    },
+    {
+      "file": "java/d40_nimbus_rs256/Main.java",
+      "line": 13,
+      "family": "RS256",
+      "raw_rule": "jwt-asymmetric-algorithm-java"
     },
     {
       "file": "java/w04_helper_class/Seal.java",
@@ -1119,6 +1114,12 @@
       "line": 13,
       "family": "IvParameterSpec",
       "raw_rule": "parameter-spec-recognized-java"
+    },
+    {
+      "file": "java/w05_bc_digest_factory/Main.java",
+      "line": 20,
+      "family": "SHA1Digest",
+      "raw_rule": "bc-digest-weak-java"
     },
     {
       "file": "java/w05_bc_digest_factory/Main.java",

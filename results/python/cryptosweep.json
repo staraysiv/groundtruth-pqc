@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
   "scanner": "cryptosweep",
   "version": "0.2.0 \u00b7 57e542a",
   "score": {
@@ -754,24 +755,6 @@
   },
   "findings": [
     {
-      "file": "python/d22_pycryptodome_des3/main.py",
-      "line": 5,
-      "family": "DES3",
-      "raw_rule": "source/pycryptodome/weak-cipher"
-    },
-    {
-      "file": "python/d32_pyjwt_rs256/main.py",
-      "line": 5,
-      "family": "jwt/pyjwt/rsa",
-      "raw_rule": "jwt/pyjwt/rsa"
-    },
-    {
-      "file": "python/d33_jose_es256/main.py",
-      "line": 5,
-      "family": "jwt/pyjwt/ecdsa",
-      "raw_rule": "jwt/pyjwt/ecdsa"
-    },
-    {
       "file": "python/d01_rsa_keygen/main.py",
       "line": 3,
       "family": "RSA-2048",
@@ -826,6 +809,12 @@
       "raw_rule": "source/pycryptodome/keygen-rsa"
     },
     {
+      "file": "python/d22_pycryptodome_des3/main.py",
+      "line": 5,
+      "family": "DES3",
+      "raw_rule": "source/pycryptodome/weak-cipher"
+    },
+    {
       "file": "python/d23_pycryptodome_md5/main.py",
       "line": 5,
       "family": "MD5",
@@ -844,16 +833,28 @@
       "raw_rule": "source/pycryptodome/keygen-ec"
     },
     {
-      "file": "python/w01_hashlib_new/main.py",
-      "line": 5,
-      "family": "MD5",
-      "raw_rule": "source/python-hashlib/weak-hash"
-    },
-    {
       "file": "python/d31_pyjwt_hs256/main.py",
       "line": 5,
       "family": "jwt/pyjwt/hmac",
       "raw_rule": "jwt/pyjwt/hmac"
+    },
+    {
+      "file": "python/d32_pyjwt_rs256/main.py",
+      "line": 5,
+      "family": "jwt/pyjwt/rsa",
+      "raw_rule": "jwt/pyjwt/rsa"
+    },
+    {
+      "file": "python/d33_jose_es256/main.py",
+      "line": 5,
+      "family": "jwt/pyjwt/ecdsa",
+      "raw_rule": "jwt/pyjwt/ecdsa"
+    },
+    {
+      "file": "python/w01_hashlib_new/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "source/python-hashlib/weak-hash"
     }
   ]
 }

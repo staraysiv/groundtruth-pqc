@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "fcde4c24830c2fc1258991c1b892d8742cf9fdbd1772ca96f0dbfcb669b3798f",
   "scanner": "pqswitch",
   "version": "1.0.10",
   "score": {
@@ -615,9 +616,9 @@
     },
     {
       "file": "go/a03_crypto_hash_const/main.go",
-      "line": 11,
+      "line": 5,
       "family": "SHA1",
-      "raw_rule": "weak-hash-sha1"
+      "raw_rule": "l0-hash-algorithms"
     },
     {
       "file": "go/a03_crypto_hash_const/main.go",
@@ -627,7 +628,7 @@
     },
     {
       "file": "go/a03_crypto_hash_const/main.go",
-      "line": 5,
+      "line": 11,
       "family": "SHA1",
       "raw_rule": "l0-hash-algorithms"
     },
@@ -635,7 +636,7 @@
       "file": "go/a03_crypto_hash_const/main.go",
       "line": 11,
       "family": "SHA1",
-      "raw_rule": "l0-hash-algorithms"
+      "raw_rule": "weak-hash-sha1"
     },
     {
       "file": "go/a04_func_value/main.go",
@@ -699,9 +700,9 @@
     },
     {
       "file": "go/d06_sha1/main.go",
-      "line": 10,
+      "line": 4,
       "family": "SHA1",
-      "raw_rule": "weak-hash-sha1"
+      "raw_rule": "l0-hash-algorithms"
     },
     {
       "file": "go/d06_sha1/main.go",
@@ -711,7 +712,7 @@
     },
     {
       "file": "go/d06_sha1/main.go",
-      "line": 4,
+      "line": 10,
       "family": "SHA1",
       "raw_rule": "l0-hash-algorithms"
     },
@@ -719,7 +720,7 @@
       "file": "go/d06_sha1/main.go",
       "line": 10,
       "family": "SHA1",
-      "raw_rule": "l0-hash-algorithms"
+      "raw_rule": "weak-hash-sha1"
     },
     {
       "file": "go/d19_rsa_oaep/main.go",

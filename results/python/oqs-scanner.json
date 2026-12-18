@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
   "scanner": "oqs-scanner",
   "version": "v2.2.1 \u00b7 ast-grep 0.51.4",
   "score": {
@@ -744,138 +745,6 @@
   },
   "findings": [
     {
-      "file": "python/d01_rsa_keygen/main.py",
-      "line": 3,
-      "family": "RSA-2048",
-      "raw_rule": "crypto-python-cryptography-hazmat-rsa"
-    },
-    {
-      "file": "python/d04_x25519/main.py",
-      "line": 3,
-      "family": "X25519",
-      "raw_rule": "crypto-python-cryptography-hazmat-curve25519-generate"
-    },
-    {
-      "file": "python/d08_dh_params/main.py",
-      "line": 3,
-      "family": "DH",
-      "raw_rule": "crypto-python-cryptography-hazmat-dh"
-    },
-    {
-      "file": "python/d11_triple_des/main.py",
-      "line": 5,
-      "family": "3DES",
-      "raw_rule": "crypto-python-cryptography-hazmat-legacy-cipher"
-    },
-    {
-      "file": "python/d15_rsa_oaep/main.py",
-      "line": 6,
-      "family": "RSA",
-      "raw_rule": "crypto-python-cryptography-hazmat-rsa-encrypt"
-    },
-    {
-      "file": "python/d21_pycryptodome_rsa/main.py",
-      "line": 3,
-      "family": "RSA-2048",
-      "raw_rule": "crypto-python-pycryptodome-rsa-generate"
-    },
-    {
-      "file": "python/d22_pycryptodome_des3/main.py",
-      "line": 5,
-      "family": "3DES",
-      "raw_rule": "crypto-python-pycryptodome-legacy-cipher"
-    },
-    {
-      "file": "python/d27_pycryptodome_blowfish/main.py",
-      "line": 4,
-      "family": "Blowfish",
-      "raw_rule": "crypto-python-pycryptodome-legacy-cipher"
-    },
-    {
-      "file": "python/d05_md5/main.py",
-      "line": 5,
-      "family": "MD5",
-      "raw_rule": "crypto-python-hashlib-md5"
-    },
-    {
-      "file": "python/d06_sha1/main.py",
-      "line": 5,
-      "family": "SHA-1",
-      "raw_rule": "crypto-python-hashlib-sha1"
-    },
-    {
-      "file": "python/w01_hashlib_new/main.py",
-      "line": 5,
-      "family": "MD5",
-      "raw_rule": "crypto-python-hashlib-new"
-    },
-    {
-      "file": "python/d02_ec_keygen/main.py",
-      "line": 3,
-      "family": "ECDSA",
-      "raw_rule": "crypto-python-cryptography-hazmat-ec"
-    },
-    {
-      "file": "python/d03_ed25519/main.py",
-      "line": 3,
-      "family": "Ed25519",
-      "raw_rule": "crypto-python-cryptography-hazmat-curve25519-generate"
-    },
-    {
-      "file": "python/d24_pycryptodome_pkcs1_15/main.py",
-      "line": 7,
-      "family": "RSA",
-      "raw_rule": "crypto-python-pycryptodome-rsa-signature"
-    },
-    {
-      "file": "python/d32_pyjwt_rs256/main.py",
-      "line": 5,
-      "family": "RSA",
-      "raw_rule": "crypto-python-pyjwt-encode"
-    },
-    {
-      "file": "python/d33_jose_es256/main.py",
-      "line": 5,
-      "family": "ECDSA",
-      "raw_rule": "crypto-python-pyjwt-encode"
-    },
-    {
-      "file": "python/d20_pycryptodome_aes/main.py",
-      "line": 4,
-      "family": "AES-GCM",
-      "raw_rule": "crypto-python-pycryptodome-aes"
-    },
-    {
-      "file": "python/d09_sha256/main.py",
-      "line": 5,
-      "family": "SHA-256",
-      "raw_rule": "crypto-python-hashlib-sha256"
-    },
-    {
-      "file": "python/d18_sha3/main.py",
-      "line": 5,
-      "family": "SHA3-256",
-      "raw_rule": "crypto-python-hashlib-other"
-    },
-    {
-      "file": "python/d31_pyjwt_hs256/main.py",
-      "line": 5,
-      "family": "HMAC-SHA256",
-      "raw_rule": "crypto-python-pyjwt-encode"
-    },
-    {
-      "file": "python/d34_liboqs_ml_kem/main.py",
-      "line": 3,
-      "family": "ML-KEM-768",
-      "raw_rule": "crypto-python-oqs-key-encapsulation"
-    },
-    {
-      "file": "python/d35_liboqs_ml_dsa/main.py",
-      "line": 3,
-      "family": "ML-DSA-65",
-      "raw_rule": "crypto-python-oqs-signature"
-    },
-    {
       "file": "python/a06_jwt_alg_constant/main.py",
       "line": 7,
       "family": "crypto-python-pyjwt-encode",
@@ -904,6 +773,138 @@
       "line": 9,
       "family": "crypto-python-pyjwt-encode",
       "raw_rule": "crypto-python-pyjwt-encode"
+    },
+    {
+      "file": "python/d01_rsa_keygen/main.py",
+      "line": 3,
+      "family": "RSA-2048",
+      "raw_rule": "crypto-python-cryptography-hazmat-rsa"
+    },
+    {
+      "file": "python/d02_ec_keygen/main.py",
+      "line": 3,
+      "family": "ECDSA",
+      "raw_rule": "crypto-python-cryptography-hazmat-ec"
+    },
+    {
+      "file": "python/d03_ed25519/main.py",
+      "line": 3,
+      "family": "Ed25519",
+      "raw_rule": "crypto-python-cryptography-hazmat-curve25519-generate"
+    },
+    {
+      "file": "python/d04_x25519/main.py",
+      "line": 3,
+      "family": "X25519",
+      "raw_rule": "crypto-python-cryptography-hazmat-curve25519-generate"
+    },
+    {
+      "file": "python/d05_md5/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "crypto-python-hashlib-md5"
+    },
+    {
+      "file": "python/d06_sha1/main.py",
+      "line": 5,
+      "family": "SHA-1",
+      "raw_rule": "crypto-python-hashlib-sha1"
+    },
+    {
+      "file": "python/d08_dh_params/main.py",
+      "line": 3,
+      "family": "DH",
+      "raw_rule": "crypto-python-cryptography-hazmat-dh"
+    },
+    {
+      "file": "python/d09_sha256/main.py",
+      "line": 5,
+      "family": "SHA-256",
+      "raw_rule": "crypto-python-hashlib-sha256"
+    },
+    {
+      "file": "python/d11_triple_des/main.py",
+      "line": 5,
+      "family": "3DES",
+      "raw_rule": "crypto-python-cryptography-hazmat-legacy-cipher"
+    },
+    {
+      "file": "python/d15_rsa_oaep/main.py",
+      "line": 6,
+      "family": "RSA",
+      "raw_rule": "crypto-python-cryptography-hazmat-rsa-encrypt"
+    },
+    {
+      "file": "python/d18_sha3/main.py",
+      "line": 5,
+      "family": "SHA3-256",
+      "raw_rule": "crypto-python-hashlib-other"
+    },
+    {
+      "file": "python/d20_pycryptodome_aes/main.py",
+      "line": 4,
+      "family": "AES-GCM",
+      "raw_rule": "crypto-python-pycryptodome-aes"
+    },
+    {
+      "file": "python/d21_pycryptodome_rsa/main.py",
+      "line": 3,
+      "family": "RSA-2048",
+      "raw_rule": "crypto-python-pycryptodome-rsa-generate"
+    },
+    {
+      "file": "python/d22_pycryptodome_des3/main.py",
+      "line": 5,
+      "family": "3DES",
+      "raw_rule": "crypto-python-pycryptodome-legacy-cipher"
+    },
+    {
+      "file": "python/d24_pycryptodome_pkcs1_15/main.py",
+      "line": 7,
+      "family": "RSA",
+      "raw_rule": "crypto-python-pycryptodome-rsa-signature"
+    },
+    {
+      "file": "python/d27_pycryptodome_blowfish/main.py",
+      "line": 4,
+      "family": "Blowfish",
+      "raw_rule": "crypto-python-pycryptodome-legacy-cipher"
+    },
+    {
+      "file": "python/d31_pyjwt_hs256/main.py",
+      "line": 5,
+      "family": "HMAC-SHA256",
+      "raw_rule": "crypto-python-pyjwt-encode"
+    },
+    {
+      "file": "python/d32_pyjwt_rs256/main.py",
+      "line": 5,
+      "family": "RSA",
+      "raw_rule": "crypto-python-pyjwt-encode"
+    },
+    {
+      "file": "python/d33_jose_es256/main.py",
+      "line": 5,
+      "family": "ECDSA",
+      "raw_rule": "crypto-python-pyjwt-encode"
+    },
+    {
+      "file": "python/d34_liboqs_ml_kem/main.py",
+      "line": 3,
+      "family": "ML-KEM-768",
+      "raw_rule": "crypto-python-oqs-key-encapsulation"
+    },
+    {
+      "file": "python/d35_liboqs_ml_dsa/main.py",
+      "line": 3,
+      "family": "ML-DSA-65",
+      "raw_rule": "crypto-python-oqs-signature"
+    },
+    {
+      "file": "python/w01_hashlib_new/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "crypto-python-hashlib-new"
     },
     {
       "file": "python/w04_helper_module/helpers.py",

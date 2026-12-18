@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "8f18996133508095d217411befb910cc8c84f00af129cc72b1fdc65dc07fb6d1",
   "scanner": "cryptoscan",
   "version": "1.5.0",
   "score": {
@@ -734,8 +735,8 @@
         "fp": 2,
         "misses": [],
         "false_positives": [
-          "MD5@java/n02_log_string/Main.java:10",
-          "RSA@java/n02_log_string/Main.java:9"
+          "RSA@java/n02_log_string/Main.java:9",
+          "MD5@java/n02_log_string/Main.java:10"
         ]
       },
       {
@@ -795,6 +796,18 @@
   },
   "findings": [
     {
+      "file": "java/a01_constant/Main.java",
+      "line": 6,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-6-51"
+    },
+    {
+      "file": "java/a03_fully_qualified/Main.java",
+      "line": 5,
+      "family": "DSA",
+      "raw_rule": "DSA-001-5-32"
+    },
+    {
       "file": "java/a07_instance_field_literal/Main.java",
       "line": 6,
       "family": "MD5",
@@ -807,64 +820,16 @@
       "raw_rule": "CERT-SIGALG-WEAK-001-9-79"
     },
     {
-      "file": "java/d05_md5/Main.java",
-      "line": 7,
-      "family": "MD5",
-      "raw_rule": "MD5-001-7-19"
+      "file": "java/c03_jwt_alg_properties/Main.java",
+      "line": 4,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-4-32"
     },
     {
-      "file": "java/d11_triple_des/Main.java",
-      "line": 8,
-      "family": "DES",
-      "raw_rule": "DES-001-8-44"
-    },
-    {
-      "file": "java/n02_log_string/Main.java",
-      "line": 10,
-      "family": "MD5",
-      "raw_rule": "MD5-001-10-44"
-    },
-    {
-      "file": "java/w01_helper_method/Main.java",
-      "line": 11,
-      "family": "MD5",
-      "raw_rule": "MD5-001-11-35"
-    },
-    {
-      "file": "java/w02_reflection/Main.java",
-      "line": 9,
-      "family": "Weak Cipher Suite",
-      "raw_rule": "CIPHER-001-9-15"
-    },
-    {
-      "file": "java/w02_reflection/Main.java",
-      "line": 9,
-      "family": "RC4",
-      "raw_rule": "RC4-001-9-46"
-    },
-    {
-      "file": "java/w03_dispatch_enum/Main.java",
-      "line": 7,
-      "family": "MD5",
-      "raw_rule": "MD5-001-7-16"
-    },
-    {
-      "file": "java/w09_static_field_init/Main.java",
-      "line": 10,
-      "family": "Weak Certificate Signature (SHA-1)",
-      "raw_rule": "CERT-SIGALG-WEAK-001-10-30"
-    },
-    {
-      "file": "java/a01_constant/Main.java",
-      "line": 6,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-6-51"
-    },
-    {
-      "file": "java/a03_fully_qualified/Main.java",
-      "line": 5,
-      "family": "DSA",
-      "raw_rule": "DSA-001-5-32"
+      "file": "java/c03_jwt_alg_properties/Main.java",
+      "line": 13,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-13-8"
     },
     {
       "file": "java/d01_rsa_keygen/Main.java",
@@ -885,82 +850,46 @@
       "raw_rule": "ECC-001-7-61"
     },
     {
+      "file": "java/d04_x25519/Main.java",
+      "line": 4,
+      "family": "Certificate Key Usage",
+      "raw_rule": "CERT-KEYUSAGE-001-4-20"
+    },
+    {
+      "file": "java/d04_x25519/Main.java",
+      "line": 11,
+      "family": "Certificate Key Usage",
+      "raw_rule": "CERT-KEYUSAGE-001-11-8"
+    },
+    {
+      "file": "java/d05_md5/Main.java",
+      "line": 7,
+      "family": "MD5",
+      "raw_rule": "MD5-001-7-19"
+    },
+    {
       "file": "java/d06_sha1/Main.java",
       "line": 7,
       "family": "SHA-1",
       "raw_rule": "SHA1-001-7-19"
     },
     {
-      "file": "java/d20_bc_ecdsa/Main.java",
+      "file": "java/d07_aes_gcm/Main.java",
       "line": 13,
-      "family": "secp256r1",
-      "raw_rule": "ECC-001-13-60"
+      "family": "AES-GCM",
+      "raw_rule": "SYM-AESGCM-001-13-39"
     },
     {
-      "file": "java/n02_log_string/Main.java",
-      "line": 9,
-      "family": "RSA",
-      "raw_rule": "RSA-001-9-37"
+      "file": "java/d10_hmac/Main.java",
+      "line": 8,
+      "family": "HMAC-SHA2",
+      "raw_rule": "MAC-HMAC-SHA2-001-8-35"
     },
     {
-      "file": "java/w07_field_constructor/Main.java",
-      "line": 7,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-7-36"
-    },
-    {
-      "file": "java/c03_jwt_alg_properties/Main.java",
-      "line": 4,
-      "family": "Certificate Signature Algorithm",
-      "raw_rule": "CERT-SIGALG-001-4-32"
-    },
-    {
-      "file": "java/d34_jjwt_rs256/Main.java",
-      "line": 4,
-      "family": "Certificate Signature Algorithm",
-      "raw_rule": "CERT-SIGALG-001-4-32"
-    },
-    {
-      "file": "java/d35_jjwt_eddsa/Main.java",
-      "line": 4,
-      "family": "Certificate Signature Algorithm",
-      "raw_rule": "CERT-SIGALG-001-4-32"
-    },
-    {
-      "file": "java/c03_jwt_alg_properties/Main.java",
-      "line": 13,
-      "family": "Certificate Signature Algorithm",
-      "raw_rule": "CERT-SIGALG-001-13-8"
-    },
-    {
-      "file": "java/d14_rsa_signature/Main.java",
-      "line": 9,
-      "family": "Certificate Signature Algorithm",
-      "raw_rule": "CERT-SIGALG-001-9-45"
-    },
-    {
-      "file": "java/d34_jjwt_rs256/Main.java",
-      "line": 9,
-      "family": "Certificate Signature Algorithm",
-      "raw_rule": "CERT-SIGALG-001-9-8"
-    },
-    {
-      "file": "java/d35_jjwt_eddsa/Main.java",
-      "line": 9,
-      "family": "Certificate Signature Algorithm",
-      "raw_rule": "CERT-SIGALG-001-9-8"
-    },
-    {
-      "file": "java/w09_static_field_init/Main.java",
-      "line": 7,
-      "family": "Certificate Signature Algorithm",
-      "raw_rule": "CERT-SIGALG-001-7-26"
-    },
-    {
-      "file": "java/w09_static_field_init/Main.java",
-      "line": 15,
-      "family": "Certificate Signature Algorithm",
-      "raw_rule": "CERT-SIGALG-001-15-46"
+      "file": "java/d11_triple_des/Main.java",
+      "line": 8,
+      "family": "DES",
+      "raw_rule": "DES-001-8-44"
     },
     {
       "file": "java/d11_triple_des/Main.java",
@@ -969,16 +898,58 @@
       "raw_rule": "DES-001-9-39"
     },
     {
-      "file": "java/w10_field_builder/Main.java",
-      "line": 8,
-      "family": "AES-ECB",
-      "raw_rule": "AES-ECB-8-62"
+      "file": "java/d12_ml_kem/Main.java",
+      "line": 7,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-7-61"
+    },
+    {
+      "file": "java/d13_ml_dsa/Main.java",
+      "line": 7,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-7-61"
+    },
+    {
+      "file": "java/d14_rsa_signature/Main.java",
+      "line": 9,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-9-45"
+    },
+    {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 12,
+      "family": "AES-GCM",
+      "raw_rule": "SYM-AESGCM-001-12-39"
+    },
+    {
+      "file": "java/d20_bc_ecdsa/Main.java",
+      "line": 13,
+      "family": "secp256r1",
+      "raw_rule": "ECC-001-13-60"
     },
     {
       "file": "java/d24_bc_chacha20poly1305/Main.java",
       "line": 3,
       "family": "ChaCha20-Poly1305",
       "raw_rule": "SYM-CHACHA-001-3-37"
+    },
+    {
+      "file": "java/d24_bc_chacha20poly1305/Main.java",
+      "line": 9,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-9-8"
+    },
+    {
+      "file": "java/d25_bc_ml_kem/Main.java",
+      "line": 12,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-12-86"
+    },
+    {
+      "file": "java/d26_bc_ml_dsa/Main.java",
+      "line": 12,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-12-86"
     },
     {
       "file": "java/d28_spring_bcrypt/Main.java",
@@ -999,16 +970,70 @@
       "raw_rule": "KDF-ARGON2-001-3-43"
     },
     {
-      "file": "java/d10_hmac/Main.java",
-      "line": 8,
-      "family": "HMAC-SHA2",
-      "raw_rule": "MAC-HMAC-SHA2-001-8-35"
+      "file": "java/d34_jjwt_rs256/Main.java",
+      "line": 4,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-4-32"
     },
     {
-      "file": "java/d24_bc_chacha20poly1305/Main.java",
+      "file": "java/d34_jjwt_rs256/Main.java",
       "line": 9,
-      "family": "ChaCha20-Poly1305",
-      "raw_rule": "SYM-CHACHA-001-9-8"
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-9-8"
+    },
+    {
+      "file": "java/d35_jjwt_eddsa/Main.java",
+      "line": 4,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-4-32"
+    },
+    {
+      "file": "java/d35_jjwt_eddsa/Main.java",
+      "line": 9,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-9-8"
+    },
+    {
+      "file": "java/n02_log_string/Main.java",
+      "line": 9,
+      "family": "RSA",
+      "raw_rule": "RSA-001-9-37"
+    },
+    {
+      "file": "java/n02_log_string/Main.java",
+      "line": 10,
+      "family": "MD5",
+      "raw_rule": "MD5-001-10-44"
+    },
+    {
+      "file": "java/n07_jwt_decode_only/Main.java",
+      "line": 9,
+      "family": "Certificate Subject/Issuer",
+      "raw_rule": "CERT-SUBJECT-001-9-77"
+    },
+    {
+      "file": "java/w01_helper_method/Main.java",
+      "line": 11,
+      "family": "MD5",
+      "raw_rule": "MD5-001-11-35"
+    },
+    {
+      "file": "java/w02_reflection/Main.java",
+      "line": 9,
+      "family": "RC4",
+      "raw_rule": "RC4-001-9-46"
+    },
+    {
+      "file": "java/w02_reflection/Main.java",
+      "line": 9,
+      "family": "Weak Cipher Suite",
+      "raw_rule": "CIPHER-001-9-15"
+    },
+    {
+      "file": "java/w03_dispatch_enum/Main.java",
+      "line": 7,
+      "family": "MD5",
+      "raw_rule": "MD5-001-7-16"
     },
     {
       "file": "java/w04_helper_class/Seal.java",
@@ -1029,58 +1054,34 @@
       "raw_rule": "SYM-CHACHA20-001-11-44"
     },
     {
-      "file": "java/d04_x25519/Main.java",
-      "line": 4,
-      "family": "Certificate Key Usage",
-      "raw_rule": "CERT-KEYUSAGE-001-4-20"
-    },
-    {
-      "file": "java/d07_aes_gcm/Main.java",
-      "line": 13,
-      "family": "AES-GCM",
-      "raw_rule": "SYM-AESGCM-001-13-39"
-    },
-    {
-      "file": "java/d15_bc_provider_aes/Main.java",
-      "line": 12,
-      "family": "AES-GCM",
-      "raw_rule": "SYM-AESGCM-001-12-39"
-    },
-    {
-      "file": "java/d04_x25519/Main.java",
-      "line": 11,
-      "family": "Certificate Key Usage",
-      "raw_rule": "CERT-KEYUSAGE-001-11-8"
-    },
-    {
-      "file": "java/d12_ml_kem/Main.java",
+      "file": "java/w07_field_constructor/Main.java",
       "line": 7,
-      "family": "ML-KEM",
-      "raw_rule": "PQC-MLKEM-001-7-61"
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-7-36"
     },
     {
-      "file": "java/d13_ml_dsa/Main.java",
+      "file": "java/w09_static_field_init/Main.java",
       "line": 7,
-      "family": "ML-DSA",
-      "raw_rule": "PQC-MLDSA-001-7-61"
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-7-26"
     },
     {
-      "file": "java/d25_bc_ml_kem/Main.java",
-      "line": 12,
-      "family": "ML-KEM",
-      "raw_rule": "PQC-MLKEM-001-12-86"
+      "file": "java/w09_static_field_init/Main.java",
+      "line": 10,
+      "family": "Weak Certificate Signature (SHA-1)",
+      "raw_rule": "CERT-SIGALG-WEAK-001-10-30"
     },
     {
-      "file": "java/d26_bc_ml_dsa/Main.java",
-      "line": 12,
-      "family": "ML-DSA",
-      "raw_rule": "PQC-MLDSA-001-12-86"
+      "file": "java/w09_static_field_init/Main.java",
+      "line": 15,
+      "family": "Certificate Signature Algorithm",
+      "raw_rule": "CERT-SIGALG-001-15-46"
     },
     {
-      "file": "java/n07_jwt_decode_only/Main.java",
-      "line": 9,
-      "family": "Certificate Subject/Issuer",
-      "raw_rule": "CERT-SUBJECT-001-9-77"
+      "file": "java/w10_field_builder/Main.java",
+      "line": 8,
+      "family": "AES-ECB",
+      "raw_rule": "AES-ECB-8-62"
     }
   ]
 }

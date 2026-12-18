@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
   "scanner": "cbomkit",
   "version": "action v2.4.0 \u00b7 sha256:e8a8cfbfbfe4",
   "score": {
@@ -779,15 +780,15 @@
       "raw_rule": "pke"
     },
     {
-      "file": "python/d14_pyca_pbkdf2/main.py",
-      "line": 8,
-      "family": "PBKDF2-SHA-256",
-      "raw_rule": "kdf"
-    },
-    {
       "file": "python/d01_rsa_keygen/main.py",
       "line": 3,
       "family": "RSA-2048",
+      "raw_rule": "pke"
+    },
+    {
+      "file": "python/d02_ec_keygen/main.py",
+      "line": 3,
+      "family": "EC-secp256r1",
       "raw_rule": "pke"
     },
     {
@@ -797,9 +798,9 @@
       "raw_rule": "signature"
     },
     {
-      "file": "python/d14_pyca_pbkdf2/main.py",
-      "line": 8,
-      "family": "SHA-256",
+      "file": "python/d03_ed25519/main.py",
+      "line": 3,
+      "family": "SHA-512",
       "raw_rule": "hash"
     },
     {
@@ -815,16 +816,16 @@
       "raw_rule": "kdf"
     },
     {
-      "file": "python/d03_ed25519/main.py",
-      "line": 3,
-      "family": "SHA-512",
-      "raw_rule": "hash"
+      "file": "python/d14_pyca_pbkdf2/main.py",
+      "line": 8,
+      "family": "PBKDF2-SHA-256",
+      "raw_rule": "kdf"
     },
     {
-      "file": "python/d02_ec_keygen/main.py",
-      "line": 3,
-      "family": "EC-secp256r1",
-      "raw_rule": "pke"
+      "file": "python/d14_pyca_pbkdf2/main.py",
+      "line": 8,
+      "family": "SHA-256",
+      "raw_rule": "hash"
     }
   ]
 }

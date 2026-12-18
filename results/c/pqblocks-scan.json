@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "760947ec9c0589e27432dbec69fbd4eb609d93a2524fee82fe14603ce59d5da2",
   "scanner": "pqblocks-scan",
   "version": "0.1.0",
   "score": {
@@ -1624,14 +1625,14 @@
     {
       "file": "c/d67_boring_hpke_mlkem/main.c",
       "line": 14,
-      "family": "SHA-256",
-      "raw_rule": "SHA-256"
+      "family": "AES-256",
+      "raw_rule": "AES-256"
     },
     {
       "file": "c/d67_boring_hpke_mlkem/main.c",
       "line": 14,
-      "family": "AES-256",
-      "raw_rule": "AES-256"
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
     },
     {
       "file": "c/d68_boring_tls_group_ids/main.c",

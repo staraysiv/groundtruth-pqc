@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "fcde4c24830c2fc1258991c1b892d8742cf9fdbd1772ca96f0dbfcb669b3798f",
   "scanner": "pqblocks-scan",
   "version": "0.1.0",
   "score": {
@@ -758,14 +759,14 @@
     {
       "file": "go/d18_hpke_hybrid/main.go",
       "line": 15,
-      "family": "SHA-256",
-      "raw_rule": "SHA-256"
+      "family": "AES-256",
+      "raw_rule": "AES-256"
     },
     {
       "file": "go/d18_hpke_hybrid/main.go",
       "line": 15,
-      "family": "AES-256",
-      "raw_rule": "AES-256"
+      "family": "SHA-256",
+      "raw_rule": "SHA-256"
     },
     {
       "file": "go/d19_rsa_oaep/main.go",
@@ -788,14 +789,14 @@
     {
       "file": "go/d31_x_ssh_kex/main.go",
       "line": 11,
-      "family": "SHA-1",
-      "raw_rule": "SHA-1"
+      "family": "ML-KEM-768",
+      "raw_rule": "ML-KEM-768"
     },
     {
       "file": "go/d31_x_ssh_kex/main.go",
       "line": 11,
-      "family": "ML-KEM-768",
-      "raw_rule": "ML-KEM-768"
+      "family": "SHA-1",
+      "raw_rule": "SHA-1"
     },
     {
       "file": "go/d31_x_ssh_kex/main.go",

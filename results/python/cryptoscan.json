@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
   "scanner": "cryptoscan",
   "version": "1.5.0",
   "score": {
@@ -640,9 +641,9 @@
         "fp": 3,
         "misses": [],
         "false_positives": [
+          "3DES@python/n02_log_string/main.py:7",
           "EC@python/n02_log_string/main.py:7",
-          "SHA1@python/n02_log_string/main.py:7",
-          "3DES@python/n02_log_string/main.py:7"
+          "SHA1@python/n02_log_string/main.py:7"
         ]
       },
       {
@@ -720,58 +721,22 @@
   },
   "findings": [
     {
-      "file": "python/d23_pycryptodome_md5/main.py",
+      "file": "python/a01_rsa_alias/main.py",
       "line": 1,
-      "family": "MD5",
-      "raw_rule": "MD5-001"
+      "family": "RSA",
+      "raw_rule": "RSA-001"
+    },
+    {
+      "file": "python/a01_rsa_alias/main.py",
+      "line": 3,
+      "family": "Hardcoded Key Size",
+      "raw_rule": "KEYSIZE-001-3-65"
     },
     {
       "file": "python/a02_hashlib_alias/main.py",
       "line": 5,
       "family": "MD5",
       "raw_rule": "MD5-001-5-12"
-    },
-    {
-      "file": "python/c04_cli_default/main.py",
-      "line": 5,
-      "family": "MD5",
-      "raw_rule": "MD5-001-5-39"
-    },
-    {
-      "file": "python/d05_md5/main.py",
-      "line": 5,
-      "family": "MD5",
-      "raw_rule": "MD5-001-5-11"
-    },
-    {
-      "file": "python/d23_pycryptodome_md5/main.py",
-      "line": 5,
-      "family": "MD5",
-      "raw_rule": "MD5-001-5-11"
-    },
-    {
-      "file": "python/w01_hashlib_new/main.py",
-      "line": 5,
-      "family": "MD5",
-      "raw_rule": "MD5-001-5-24"
-    },
-    {
-      "file": "python/w03_dispatch_table/main.py",
-      "line": 4,
-      "family": "MD5",
-      "raw_rule": "MD5-001-4-14"
-    },
-    {
-      "file": "python/w05_class_field/main.py",
-      "line": 12,
-      "family": "MD5",
-      "raw_rule": "MD5-001-12-15"
-    },
-    {
-      "file": "python/a01_rsa_alias/main.py",
-      "line": 1,
-      "family": "RSA",
-      "raw_rule": "RSA-001"
     },
     {
       "file": "python/a03_renamed_import/main.py",
@@ -783,42 +748,6 @@
       "file": "python/a04_ec_renamed/main.py",
       "line": 1,
       "family": "SECP384R1",
-      "raw_rule": "ECC-001"
-    },
-    {
-      "file": "python/d01_rsa_keygen/main.py",
-      "line": 1,
-      "family": "RSA",
-      "raw_rule": "RSA-001"
-    },
-    {
-      "file": "python/d03_ed25519/main.py",
-      "line": 1,
-      "family": "ed25519",
-      "raw_rule": "ECC-001"
-    },
-    {
-      "file": "python/d15_rsa_oaep/main.py",
-      "line": 2,
-      "family": "RSA",
-      "raw_rule": "RSA-001-2-63"
-    },
-    {
-      "file": "python/d15_rsa_oaep/main.py",
-      "line": 5,
-      "family": "RSA",
-      "raw_rule": "RSA-001-5-25"
-    },
-    {
-      "file": "python/d21_pycryptodome_rsa/main.py",
-      "line": 1,
-      "family": "RSA",
-      "raw_rule": "RSA-001"
-    },
-    {
-      "file": "python/d26_pycryptodome_ecc/main.py",
-      "line": 1,
-      "family": "ECC",
       "raw_rule": "ECC-001"
     },
     {
@@ -834,6 +763,24 @@
       "raw_rule": "SHA1-001-4-45"
     },
     {
+      "file": "python/c04_cli_default/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "MD5-001-5-39"
+    },
+    {
+      "file": "python/d01_rsa_keygen/main.py",
+      "line": 1,
+      "family": "RSA",
+      "raw_rule": "RSA-001"
+    },
+    {
+      "file": "python/d01_rsa_keygen/main.py",
+      "line": 3,
+      "family": "Hardcoded Key Size",
+      "raw_rule": "KEYSIZE-001-3-62"
+    },
+    {
       "file": "python/d01_rsa_keygen/main.py",
       "line": 3,
       "family": "RSA",
@@ -847,9 +794,21 @@
     },
     {
       "file": "python/d03_ed25519/main.py",
+      "line": 1,
+      "family": "ed25519",
+      "raw_rule": "ECC-001"
+    },
+    {
+      "file": "python/d03_ed25519/main.py",
       "line": 3,
       "family": "ed25519",
       "raw_rule": "ECC-001-3-14"
+    },
+    {
+      "file": "python/d05_md5/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "MD5-001-5-11"
     },
     {
       "file": "python/d06_sha1/main.py",
@@ -858,115 +817,19 @@
       "raw_rule": "SHA1-001-5-11"
     },
     {
+      "file": "python/d08_dh_params/main.py",
+      "line": 3,
+      "family": "Hardcoded Key Size",
+      "raw_rule": "KEYSIZE-001-3-49"
+    },
+    {
       "file": "python/d11_triple_des/main.py",
       "line": 5,
       "family": "3DES",
       "raw_rule": "3DES-001-5-27"
     },
     {
-      "file": "python/d19_ssl_ecdh_curve/main.py",
-      "line": 4,
-      "family": "prime256v1",
-      "raw_rule": "ECC-001-4-24"
-    },
-    {
-      "file": "python/d21_pycryptodome_rsa/main.py",
-      "line": 3,
-      "family": "RSA",
-      "raw_rule": "RSA-001-3-6"
-    },
-    {
-      "file": "python/d26_pycryptodome_ecc/main.py",
-      "line": 3,
-      "family": "ECC",
-      "raw_rule": "ECC-001-3-6"
-    },
-    {
-      "file": "python/n02_log_string/main.py",
-      "line": 7,
-      "family": "ECDSA",
-      "raw_rule": "ECC-001-7-29"
-    },
-    {
-      "file": "python/n02_log_string/main.py",
-      "line": 7,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-7-36"
-    },
-    {
-      "file": "python/n02_log_string/main.py",
-      "line": 7,
-      "family": "3DES",
-      "raw_rule": "3DES-001-7-45"
-    },
-    {
-      "file": "python/w02_getattr/main.py",
-      "line": 5,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-5-29"
-    },
-    {
-      "file": "python/w04_helper_module/main.py",
-      "line": 3,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-3-45"
-    },
-    {
-      "file": "python/w07_partial/main.py",
-      "line": 4,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-4-46"
-    },
-    {
-      "file": "python/d27_pycryptodome_blowfish/main.py",
-      "line": 1,
-      "family": "Blowfish",
-      "raw_rule": "BLOWFISH-001"
-    },
-    {
-      "file": "python/d27_pycryptodome_blowfish/main.py",
-      "line": 4,
-      "family": "Blowfish",
-      "raw_rule": "BLOWFISH-001-4-9"
-    },
-    {
       "file": "python/d12_chacha20poly1305/main.py",
-      "line": 3,
-      "family": "ChaCha20-Poly1305",
-      "raw_rule": "SYM-CHACHA-001-3-56"
-    },
-    {
-      "file": "python/d13_pyca_scrypt/main.py",
-      "line": 3,
-      "family": "scrypt",
-      "raw_rule": "KDF-SCRYPT-001-3-40"
-    },
-    {
-      "file": "python/d14_pyca_pbkdf2/main.py",
-      "line": 4,
-      "family": "PBKDF2",
-      "raw_rule": "KDF-PBKDF2-001-4-40"
-    },
-    {
-      "file": "python/d25_pycryptodome_chacha20/main.py",
-      "line": 1,
-      "family": "ChaCha20-Poly1305",
-      "raw_rule": "SYM-CHACHA-001"
-    },
-    {
-      "file": "python/d36_bcrypt/main.py",
-      "line": 1,
-      "family": "bcrypt",
-      "raw_rule": "KDF-BCRYPT-001"
-    },
-    {
-      "file": "python/d37_argon2_cffi/main.py",
-      "line": 1,
-      "family": "Argon2",
-      "raw_rule": "KDF-ARGON2-001"
-    },
-    {
-      "file": "python/w08_helper_class_file/vault.py",
       "line": 3,
       "family": "ChaCha20-Poly1305",
       "raw_rule": "SYM-CHACHA-001-3-56"
@@ -979,15 +842,39 @@
     },
     {
       "file": "python/d13_pyca_scrypt/main.py",
+      "line": 3,
+      "family": "scrypt",
+      "raw_rule": "KDF-SCRYPT-001-3-40"
+    },
+    {
+      "file": "python/d13_pyca_scrypt/main.py",
       "line": 7,
       "family": "scrypt",
       "raw_rule": "KDF-SCRYPT-001-7-10"
     },
     {
       "file": "python/d14_pyca_pbkdf2/main.py",
+      "line": 4,
+      "family": "PBKDF2",
+      "raw_rule": "KDF-PBKDF2-001-4-40"
+    },
+    {
+      "file": "python/d14_pyca_pbkdf2/main.py",
       "line": 8,
       "family": "PBKDF2",
       "raw_rule": "KDF-PBKDF2-001-8-10"
+    },
+    {
+      "file": "python/d15_rsa_oaep/main.py",
+      "line": 2,
+      "family": "RSA",
+      "raw_rule": "RSA-001-2-63"
+    },
+    {
+      "file": "python/d15_rsa_oaep/main.py",
+      "line": 5,
+      "family": "RSA",
+      "raw_rule": "RSA-001-5-25"
     },
     {
       "file": "python/d16_hashlib_pbkdf2/main.py",
@@ -1008,10 +895,70 @@
       "raw_rule": "HASH-SHA3-001-5-19"
     },
     {
+      "file": "python/d19_ssl_ecdh_curve/main.py",
+      "line": 4,
+      "family": "prime256v1",
+      "raw_rule": "ECC-001-4-24"
+    },
+    {
+      "file": "python/d21_pycryptodome_rsa/main.py",
+      "line": 1,
+      "family": "RSA",
+      "raw_rule": "RSA-001"
+    },
+    {
+      "file": "python/d21_pycryptodome_rsa/main.py",
+      "line": 3,
+      "family": "RSA",
+      "raw_rule": "RSA-001-3-6"
+    },
+    {
+      "file": "python/d23_pycryptodome_md5/main.py",
+      "line": 1,
+      "family": "MD5",
+      "raw_rule": "MD5-001"
+    },
+    {
+      "file": "python/d23_pycryptodome_md5/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "MD5-001-5-11"
+    },
+    {
+      "file": "python/d25_pycryptodome_chacha20/main.py",
+      "line": 1,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001"
+    },
+    {
       "file": "python/d25_pycryptodome_chacha20/main.py",
       "line": 4,
       "family": "ChaCha20-Poly1305",
       "raw_rule": "SYM-CHACHA-001-4-9"
+    },
+    {
+      "file": "python/d26_pycryptodome_ecc/main.py",
+      "line": 1,
+      "family": "ECC",
+      "raw_rule": "ECC-001"
+    },
+    {
+      "file": "python/d26_pycryptodome_ecc/main.py",
+      "line": 3,
+      "family": "ECC",
+      "raw_rule": "ECC-001-3-6"
+    },
+    {
+      "file": "python/d27_pycryptodome_blowfish/main.py",
+      "line": 1,
+      "family": "Blowfish",
+      "raw_rule": "BLOWFISH-001"
+    },
+    {
+      "file": "python/d27_pycryptodome_blowfish/main.py",
+      "line": 4,
+      "family": "Blowfish",
+      "raw_rule": "BLOWFISH-001-4-9"
     },
     {
       "file": "python/d30_nacl_argon2/main.py",
@@ -1020,49 +967,13 @@
       "raw_rule": "KDF-ARGON2-001-7-18"
     },
     {
-      "file": "python/d36_bcrypt/main.py",
-      "line": 5,
-      "family": "bcrypt",
-      "raw_rule": "KDF-BCRYPT-001-5-11"
-    },
-    {
-      "file": "python/w08_helper_class_file/vault.py",
-      "line": 8,
-      "family": "ChaCha20-Poly1305",
-      "raw_rule": "SYM-CHACHA-001-8-21"
-    },
-    {
-      "file": "python/a01_rsa_alias/main.py",
-      "line": 3,
-      "family": "Hardcoded Key Size",
-      "raw_rule": "KEYSIZE-001-3-65"
-    },
-    {
-      "file": "python/d01_rsa_keygen/main.py",
-      "line": 3,
-      "family": "Hardcoded Key Size",
-      "raw_rule": "KEYSIZE-001-3-62"
-    },
-    {
-      "file": "python/d08_dh_params/main.py",
-      "line": 3,
-      "family": "Hardcoded Key Size",
-      "raw_rule": "KEYSIZE-001-3-49"
-    },
-    {
-      "file": "python/d34_liboqs_ml_kem/main.py",
-      "line": 3,
-      "family": "Post-Quantum Crypto Library",
-      "raw_rule": "PQC-LIB-001-3-5"
-    },
-    {
       "file": "python/d34_liboqs_ml_kem/main.py",
       "line": 3,
       "family": "ML-KEM",
       "raw_rule": "PQC-MLKEM-001-3-5"
     },
     {
-      "file": "python/d35_liboqs_ml_dsa/main.py",
+      "file": "python/d34_liboqs_ml_kem/main.py",
       "line": 3,
       "family": "Post-Quantum Crypto Library",
       "raw_rule": "PQC-LIB-001-3-5"
@@ -1072,6 +983,96 @@
       "line": 3,
       "family": "ML-DSA",
       "raw_rule": "PQC-MLDSA-001-3-5"
+    },
+    {
+      "file": "python/d35_liboqs_ml_dsa/main.py",
+      "line": 3,
+      "family": "Post-Quantum Crypto Library",
+      "raw_rule": "PQC-LIB-001-3-5"
+    },
+    {
+      "file": "python/d36_bcrypt/main.py",
+      "line": 1,
+      "family": "bcrypt",
+      "raw_rule": "KDF-BCRYPT-001"
+    },
+    {
+      "file": "python/d36_bcrypt/main.py",
+      "line": 5,
+      "family": "bcrypt",
+      "raw_rule": "KDF-BCRYPT-001-5-11"
+    },
+    {
+      "file": "python/d37_argon2_cffi/main.py",
+      "line": 1,
+      "family": "Argon2",
+      "raw_rule": "KDF-ARGON2-001"
+    },
+    {
+      "file": "python/n02_log_string/main.py",
+      "line": 7,
+      "family": "3DES",
+      "raw_rule": "3DES-001-7-45"
+    },
+    {
+      "file": "python/n02_log_string/main.py",
+      "line": 7,
+      "family": "ECDSA",
+      "raw_rule": "ECC-001-7-29"
+    },
+    {
+      "file": "python/n02_log_string/main.py",
+      "line": 7,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-7-36"
+    },
+    {
+      "file": "python/w01_hashlib_new/main.py",
+      "line": 5,
+      "family": "MD5",
+      "raw_rule": "MD5-001-5-24"
+    },
+    {
+      "file": "python/w02_getattr/main.py",
+      "line": 5,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-5-29"
+    },
+    {
+      "file": "python/w03_dispatch_table/main.py",
+      "line": 4,
+      "family": "MD5",
+      "raw_rule": "MD5-001-4-14"
+    },
+    {
+      "file": "python/w04_helper_module/main.py",
+      "line": 3,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-3-45"
+    },
+    {
+      "file": "python/w05_class_field/main.py",
+      "line": 12,
+      "family": "MD5",
+      "raw_rule": "MD5-001-12-15"
+    },
+    {
+      "file": "python/w07_partial/main.py",
+      "line": 4,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-4-46"
+    },
+    {
+      "file": "python/w08_helper_class_file/vault.py",
+      "line": 3,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-3-56"
+    },
+    {
+      "file": "python/w08_helper_class_file/vault.py",
+      "line": 8,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-8-21"
     }
   ]
 }

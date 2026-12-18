@@ -92,10 +92,11 @@ def load_cases(lang="python"):
     return cases
 
 
-def corpus_hash():
-    """sha256 over corpus and labels, so a run manifest pins both."""
+def corpus_hash(lang=None):
+    """sha256 over corpus and labels (of one language, if given), so a run manifest pins both."""
     h = hashlib.sha256()
-    for p in sorted([*CORPUS.rglob("*"), *LABELS.rglob("*")]):
+    files = [*CORPUS.rglob("*"), *LABELS.rglob("*")] if lang is None else [*(CORPUS / lang).rglob("*"), LABELS / f"{lang}.json"]
+    for p in sorted(files):
         if p.is_file():
             h.update(str(p.relative_to(ROOT)).encode())
             h.update(p.read_bytes())

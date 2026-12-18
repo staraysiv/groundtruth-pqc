@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "fcde4c24830c2fc1258991c1b892d8742cf9fdbd1772ca96f0dbfcb669b3798f",
   "scanner": "semgrep",
   "version": "1.189.0 \u00b7 rules bcee624",
   "score": {

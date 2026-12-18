@@ -1,6 +1,6 @@
 # Leaderboard: C
 
-Corpus `462d1c3534cf` · 101 cases, 112 labelled assets · run 2026-12-18T00:44:20Z
+Corpus `760947ec9c05` · 101 cases, 112 labelled assets · run 2026-12-18T01:03:19Z
 
 | Scanner | Version | Precision | Recall | F1 | direct recall | alias recall | wrapper recall | runtime-config recall | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|

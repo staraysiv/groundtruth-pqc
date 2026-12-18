@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "fcde4c24830c2fc1258991c1b892d8742cf9fdbd1772ca96f0dbfcb669b3798f",
   "scanner": "oqs-scanner",
   "version": "v2.2.1 \u00b7 ast-grep 0.51.4",
   "score": {
@@ -596,39 +597,21 @@
       "raw_rule": "crypto-go-rsa-generate-key"
     },
     {
+      "file": "go/d02_ecdsa_p256/main.go",
+      "line": 11,
+      "family": "ECDSA",
+      "raw_rule": "crypto-go-ecdsa-generate-key"
+    },
+    {
+      "file": "go/d03_ed25519/main.go",
+      "line": 10,
+      "family": "Ed25519",
+      "raw_rule": "crypto-go-ed25519-generate-key"
+    },
+    {
       "file": "go/d04_x25519/main.go",
       "line": 10,
       "family": "X25519",
-      "raw_rule": "crypto-go-ecdh-generate-key"
-    },
-    {
-      "file": "go/d10_triple_des/main.go",
-      "line": 9,
-      "family": "3DES",
-      "raw_rule": "crypto-go-des-new-triple-des-cipher"
-    },
-    {
-      "file": "go/d11_des/main.go",
-      "line": 9,
-      "family": "DES",
-      "raw_rule": "crypto-go-des-new-cipher"
-    },
-    {
-      "file": "go/d12_rc4/main.go",
-      "line": 10,
-      "family": "RC4",
-      "raw_rule": "crypto-go-rc4-new-cipher"
-    },
-    {
-      "file": "go/d19_rsa_oaep/main.go",
-      "line": 10,
-      "family": "RSA",
-      "raw_rule": "crypto-go-rsa-encrypt-oaep"
-    },
-    {
-      "file": "go/d21_ecdh_p256/main.go",
-      "line": 10,
-      "family": "ECDH",
       "raw_rule": "crypto-go-ecdh-generate-key"
     },
     {
@@ -642,36 +625,6 @@
       "line": 10,
       "family": "SHA-1",
       "raw_rule": "crypto-go-sha1-new"
-    },
-    {
-      "file": "go/d02_ecdsa_p256/main.go",
-      "line": 11,
-      "family": "ECDSA",
-      "raw_rule": "crypto-go-ecdsa-generate-key"
-    },
-    {
-      "file": "go/d03_ed25519/main.go",
-      "line": 10,
-      "family": "Ed25519",
-      "raw_rule": "crypto-go-ed25519-generate-key"
-    },
-    {
-      "file": "go/d20_dsa/main.go",
-      "line": 11,
-      "family": "DSA",
-      "raw_rule": "crypto-go-dsa-generate-parameters"
-    },
-    {
-      "file": "go/d32_x_ssh_hostkey/main.go",
-      "line": 11,
-      "family": "Ed25519",
-      "raw_rule": "crypto-go-ed25519-generate-key"
-    },
-    {
-      "file": "go/w02_helper_file/signer.go",
-      "line": 10,
-      "family": "ECDSA",
-      "raw_rule": "crypto-go-ecdsa-generate-key"
     },
     {
       "file": "go/d07_aes_gcm/main.go",
@@ -692,6 +645,24 @@
       "raw_rule": "crypto-go-hmac-new"
     },
     {
+      "file": "go/d10_triple_des/main.go",
+      "line": 9,
+      "family": "3DES",
+      "raw_rule": "crypto-go-des-new-triple-des-cipher"
+    },
+    {
+      "file": "go/d11_des/main.go",
+      "line": 9,
+      "family": "DES",
+      "raw_rule": "crypto-go-des-new-cipher"
+    },
+    {
+      "file": "go/d12_rc4/main.go",
+      "line": 10,
+      "family": "RC4",
+      "raw_rule": "crypto-go-rc4-new-cipher"
+    },
+    {
       "file": "go/d13_ml_kem/main.go",
       "line": 9,
       "family": "ML-KEM-768",
@@ -700,14 +671,44 @@
     {
       "file": "go/d19_rsa_oaep/main.go",
       "line": 10,
+      "family": "RSA",
+      "raw_rule": "crypto-go-rsa-encrypt-oaep"
+    },
+    {
+      "file": "go/d19_rsa_oaep/main.go",
+      "line": 10,
       "family": "SHA-256",
       "raw_rule": "crypto-go-sha256-new"
+    },
+    {
+      "file": "go/d20_dsa/main.go",
+      "line": 11,
+      "family": "DSA",
+      "raw_rule": "crypto-go-dsa-generate-parameters"
+    },
+    {
+      "file": "go/d21_ecdh_p256/main.go",
+      "line": 10,
+      "family": "ECDH",
+      "raw_rule": "crypto-go-ecdh-generate-key"
     },
     {
       "file": "go/d22_x_chacha20poly1305/main.go",
       "line": 12,
       "family": "ChaCha20-Poly1305",
       "raw_rule": "crypto-go-chacha20poly1305-new"
+    },
+    {
+      "file": "go/d32_x_ssh_hostkey/main.go",
+      "line": 11,
+      "family": "Ed25519",
+      "raw_rule": "crypto-go-ed25519-generate-key"
+    },
+    {
+      "file": "go/w02_helper_file/signer.go",
+      "line": 10,
+      "family": "ECDSA",
+      "raw_rule": "crypto-go-ecdsa-generate-key"
     }
   ]
 }

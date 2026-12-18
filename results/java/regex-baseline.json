@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "8f18996133508095d217411befb910cc8c84f00af129cc72b1fdc65dc07fb6d1",
   "scanner": "regex-baseline",
   "version": "repo",
   "score": {
@@ -802,22 +803,28 @@
   },
   "findings": [
     {
-      "file": "java/w08_field_setter/Main.java",
-      "line": 9,
+      "file": "java/a01_constant/Main.java",
+      "line": 6,
+      "family": "\"SHA-1\"",
+      "raw_rule": "sha1"
+    },
+    {
+      "file": "java/a07_instance_field_literal/Main.java",
+      "line": 6,
+      "family": "MD5",
+      "raw_rule": "md5"
+    },
+    {
+      "file": "java/c02_properties_file/crypto.properties",
+      "line": 2,
       "family": "DES",
       "raw_rule": "des"
     },
     {
-      "file": "java/w08_field_setter/Main.java",
-      "line": 10,
-      "family": "DES",
-      "raw_rule": "des"
-    },
-    {
-      "file": "java/n04_javadoc/Main.java",
-      "line": 7,
-      "family": "ECDSA",
-      "raw_rule": "ecc"
+      "file": "java/c02_properties_file/crypto.properties",
+      "line": 2,
+      "family": "ECB",
+      "raw_rule": "ecb"
     },
     {
       "file": "java/d01_rsa_keygen/Main.java",
@@ -826,10 +833,28 @@
       "raw_rule": "rsa"
     },
     {
-      "file": "java/a01_constant/Main.java",
-      "line": 6,
-      "family": "\"SHA-1\"",
-      "raw_rule": "sha1"
+      "file": "java/d02_ec_keygen/Main.java",
+      "line": 9,
+      "family": "secp256r1",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "java/d03_ed25519/Main.java",
+      "line": 7,
+      "family": "Ed25519",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "java/d04_x25519/Main.java",
+      "line": 8,
+      "family": "X25519",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "java/d04_x25519/Main.java",
+      "line": 11,
+      "family": "X25519",
+      "raw_rule": "ecc"
     },
     {
       "file": "java/d05_md5/Main.java",
@@ -844,22 +869,22 @@
       "raw_rule": "sha1"
     },
     {
-      "file": "java/w10_field_builder/Main.java",
+      "file": "java/d11_triple_des/Main.java",
       "line": 8,
-      "family": "ECB",
-      "raw_rule": "ecb"
+      "family": "DESede",
+      "raw_rule": "des"
     },
     {
-      "file": "java/n02_log_string/Main.java",
+      "file": "java/d11_triple_des/Main.java",
       "line": 9,
-      "family": "RSA",
-      "raw_rule": "rsa"
+      "family": "DESede",
+      "raw_rule": "des"
     },
     {
-      "file": "java/n02_log_string/Main.java",
-      "line": 10,
-      "family": "MD5",
-      "raw_rule": "md5"
+      "file": "java/d20_bc_ecdsa/Main.java",
+      "line": 13,
+      "family": "secp256r1",
+      "raw_rule": "ecc"
     },
     {
       "file": "java/n01_comment/Main.java",
@@ -880,70 +905,22 @@
       "raw_rule": "sha1"
     },
     {
-      "file": "java/c02_properties_file/crypto.properties",
-      "line": 2,
-      "family": "DES",
-      "raw_rule": "des"
-    },
-    {
-      "file": "java/c02_properties_file/crypto.properties",
-      "line": 2,
-      "family": "ECB",
-      "raw_rule": "ecb"
-    },
-    {
-      "file": "java/d20_bc_ecdsa/Main.java",
-      "line": 13,
-      "family": "secp256r1",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "java/w02_reflection/Main.java",
+      "file": "java/n02_log_string/Main.java",
       "line": 9,
-      "family": "RC4",
-      "raw_rule": "rc4"
+      "family": "RSA",
+      "raw_rule": "rsa"
     },
     {
-      "file": "java/d02_ec_keygen/Main.java",
-      "line": 9,
-      "family": "secp256r1",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "java/w07_field_constructor/Main.java",
-      "line": 7,
-      "family": "\"SHA-1\"",
-      "raw_rule": "sha1"
-    },
-    {
-      "file": "java/d04_x25519/Main.java",
-      "line": 8,
-      "family": "X25519",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "java/d04_x25519/Main.java",
-      "line": 11,
-      "family": "X25519",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "java/a07_instance_field_literal/Main.java",
-      "line": 6,
+      "file": "java/n02_log_string/Main.java",
+      "line": 10,
       "family": "MD5",
       "raw_rule": "md5"
     },
     {
-      "file": "java/d11_triple_des/Main.java",
-      "line": 8,
-      "family": "DESede",
-      "raw_rule": "des"
-    },
-    {
-      "file": "java/d11_triple_des/Main.java",
-      "line": 9,
-      "family": "DESede",
-      "raw_rule": "des"
+      "file": "java/n04_javadoc/Main.java",
+      "line": 7,
+      "family": "ECDSA",
+      "raw_rule": "ecc"
     },
     {
       "file": "java/w01_helper_method/Main.java",
@@ -952,16 +929,40 @@
       "raw_rule": "md5"
     },
     {
-      "file": "java/d03_ed25519/Main.java",
-      "line": 7,
-      "family": "Ed25519",
-      "raw_rule": "ecc"
+      "file": "java/w02_reflection/Main.java",
+      "line": 9,
+      "family": "RC4",
+      "raw_rule": "rc4"
     },
     {
       "file": "java/w03_dispatch_enum/Main.java",
       "line": 7,
       "family": "MD5",
       "raw_rule": "md5"
+    },
+    {
+      "file": "java/w07_field_constructor/Main.java",
+      "line": 7,
+      "family": "\"SHA-1\"",
+      "raw_rule": "sha1"
+    },
+    {
+      "file": "java/w08_field_setter/Main.java",
+      "line": 9,
+      "family": "DES",
+      "raw_rule": "des"
+    },
+    {
+      "file": "java/w08_field_setter/Main.java",
+      "line": 10,
+      "family": "DES",
+      "raw_rule": "des"
+    },
+    {
+      "file": "java/w10_field_builder/Main.java",
+      "line": 8,
+      "family": "ECB",
+      "raw_rule": "ecb"
     }
   ]
 }

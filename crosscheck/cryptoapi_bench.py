@@ -17,6 +17,7 @@ import re
 import shutil
 import tempfile
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -74,16 +75,16 @@ def main():
             (corpus / c["id"]).mkdir(parents=True)
             for f in c["files"]:
                 shutil.copy(f, corpus / c["id"] / f.name)
-        for name, ad in ADAPTERS.items():
-            if ad.VERSION == "not installed":
-                print(f"{name}: skipped, not installed")
-                continue
+        def run(name):
             found = {}
-            for f in ad.scan(corpus, "java"):
+            for f in ADAPTERS[name].scan(corpus, "java"):
                 found.setdefault(f["file"].split("/")[0], set()).add(normalize_family(f["family"]))
-            results[name] = {"version": ad.VERSION,
-                             "hits": sorted(c["id"] for c in cases if c["family"] in found.get(c["id"], ()))}
-            print(f"{name}: {len(results[name]['hits'])}/{len(cases)}")
+            return name, sorted(c["id"] for c in cases if c["family"] in found.get(c["id"], ()))
+        names = [n for n, ad in ADAPTERS.items() if ad.VERSION != "not installed"]
+        with ThreadPoolExecutor(max_workers=len(names)) as pool:  # each scanner runs once, so no LAST_CBOM clash
+            for name, hits in pool.map(run, names):
+                results[name] = {"version": ADAPTERS[name].VERSION, "hits": hits}
+                print(f"{name}: {len(hits)}/{len(cases)}")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "cryptoapi-bench.json").write_text(json.dumps(
         {"source": "CryptoAPI-Bench e6b6b50", "cases": [{k: v for k, v in c.items() if k != "files"} for c in cases],

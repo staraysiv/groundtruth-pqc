@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "fcde4c24830c2fc1258991c1b892d8742cf9fdbd1772ca96f0dbfcb669b3798f",
   "scanner": "cryptoscan",
   "version": "1.5.0",
   "score": {
@@ -90,8 +91,8 @@
           "X25519@go/d04_x25519/main.go:10"
         ],
         "false_positives": [
-          "EC@go/d04_x25519/main.go:10",
-          "EC@go/d04_x25519/main.go:4"
+          "EC@go/d04_x25519/main.go:4",
+          "EC@go/d04_x25519/main.go:10"
         ]
       },
       {
@@ -327,9 +328,9 @@
           "X25519@go/d28_x_curve25519/main.go:12"
         ],
         "false_positives": [
+          "EC@go/d28_x_curve25519/main.go:6",
           "EC@go/d28_x_curve25519/main.go:10",
-          "EC@go/d28_x_curve25519/main.go:12",
-          "EC@go/d28_x_curve25519/main.go:6"
+          "EC@go/d28_x_curve25519/main.go:12"
         ]
       },
       {
@@ -573,10 +574,34 @@
   },
   "findings": [
     {
-      "file": "go/w01_dispatch_map/main.go",
-      "line": 12,
+      "file": "go/a01_import_alias/main.go",
+      "line": 4,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-4-12"
+    },
+    {
+      "file": "go/a02_dot_import/main.go",
+      "line": 4,
       "family": "MD5",
-      "raw_rule": "MD5-001-12-11"
+      "raw_rule": "MD5-001-4-11"
+    },
+    {
+      "file": "go/a03_crypto_hash_const/main.go",
+      "line": 5,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-5-11"
+    },
+    {
+      "file": "go/a03_crypto_hash_const/main.go",
+      "line": 11,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-11-13"
+    },
+    {
+      "file": "go/a04_func_value/main.go",
+      "line": 4,
+      "family": "MD5",
+      "raw_rule": "MD5-001-4-9"
     },
     {
       "file": "go/a04_func_value/main.go",
@@ -585,52 +610,10 @@
       "raw_rule": "MD5-001-9-18"
     },
     {
-      "file": "go/d05_md5/main.go",
-      "line": 10,
-      "family": "MD5",
-      "raw_rule": "MD5-001-10-8"
-    },
-    {
-      "file": "go/d11_des/main.go",
-      "line": 9,
-      "family": "DES",
-      "raw_rule": "DES-001-9-15"
-    },
-    {
-      "file": "go/d12_rc4/main.go",
-      "line": 10,
-      "family": "RC4",
-      "raw_rule": "RC4-001-10-11"
-    },
-    {
-      "file": "go/d19_rsa_oaep/main.go",
-      "line": 9,
-      "family": "RSA",
-      "raw_rule": "RSA-001-9-18"
-    },
-    {
-      "file": "go/d20_dsa/main.go",
+      "file": "go/a05_x_import_alias/main.go",
       "line": 4,
-      "family": "DSA",
-      "raw_rule": "DSA-001-4-1"
-    },
-    {
-      "file": "go/w02_helper_file/signer.go",
-      "line": 9,
-      "family": "ecdsa",
-      "raw_rule": "ECC-001-9-23"
-    },
-    {
-      "file": "go/w03_hash_param/main.go",
-      "line": 17,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-17-39"
-    },
-    {
-      "file": "go/a03_crypto_hash_const/main.go",
-      "line": 11,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-11-13"
+      "family": "scrypt",
+      "raw_rule": "KDF-SCRYPT-001-4-26"
     },
     {
       "file": "go/c03_env_ssh_kex/main.go",
@@ -646,15 +629,33 @@
     },
     {
       "file": "go/d01_rsa_keygen/main.go",
+      "line": 5,
+      "family": "RSA",
+      "raw_rule": "RSA-001-5-9"
+    },
+    {
+      "file": "go/d01_rsa_keygen/main.go",
       "line": 10,
       "family": "RSA",
       "raw_rule": "RSA-001-10-13"
     },
     {
       "file": "go/d02_ecdsa_p256/main.go",
+      "line": 4,
+      "family": "ecdsa",
+      "raw_rule": "ECC-001-4-9"
+    },
+    {
+      "file": "go/d02_ecdsa_p256/main.go",
       "line": 11,
       "family": "ecdsa",
       "raw_rule": "ECC-001-11-13"
+    },
+    {
+      "file": "go/d03_ed25519/main.go",
+      "line": 4,
+      "family": "ed25519",
+      "raw_rule": "ECC-001-4-9"
     },
     {
       "file": "go/d03_ed25519/main.go",
@@ -670,9 +671,33 @@
     },
     {
       "file": "go/d04_x25519/main.go",
+      "line": 4,
+      "family": "ecdh",
+      "raw_rule": "ECC-001-4-9"
+    },
+    {
+      "file": "go/d04_x25519/main.go",
       "line": 10,
       "family": "ecdh",
       "raw_rule": "ECC-001-10-14"
+    },
+    {
+      "file": "go/d05_md5/main.go",
+      "line": 4,
+      "family": "MD5",
+      "raw_rule": "MD5-001-4-9"
+    },
+    {
+      "file": "go/d05_md5/main.go",
+      "line": 10,
+      "family": "MD5",
+      "raw_rule": "MD5-001-10-8"
+    },
+    {
+      "file": "go/d06_sha1/main.go",
+      "line": 4,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-4-9"
     },
     {
       "file": "go/d06_sha1/main.go",
@@ -687,58 +712,10 @@
       "raw_rule": "3DES-001-9-15"
     },
     {
-      "file": "go/d19_rsa_oaep/main.go",
-      "line": 10,
-      "family": "RSA",
-      "raw_rule": "RSA-001-10-8"
-    },
-    {
-      "file": "go/d21_ecdh_p256/main.go",
-      "line": 10,
-      "family": "ecdh",
-      "raw_rule": "ECC-001-10-14"
-    },
-    {
-      "file": "go/d28_x_curve25519/main.go",
-      "line": 10,
-      "family": "ECC",
-      "raw_rule": "ECC-001-10-24"
-    },
-    {
-      "file": "go/d28_x_curve25519/main.go",
-      "line": 12,
-      "family": "ECC",
-      "raw_rule": "ECC-001-12-13"
-    },
-    {
-      "file": "go/d32_x_ssh_hostkey/main.go",
-      "line": 11,
-      "family": "ed25519",
-      "raw_rule": "ECC-001-11-17"
-    },
-    {
-      "file": "go/w02_helper_file/signer.go",
-      "line": 10,
-      "family": "ecdsa",
-      "raw_rule": "ECC-001-10-8"
-    },
-    {
-      "file": "go/a02_dot_import/main.go",
-      "line": 4,
-      "family": "MD5",
-      "raw_rule": "MD5-001-4-11"
-    },
-    {
-      "file": "go/a04_func_value/main.go",
-      "line": 4,
-      "family": "MD5",
-      "raw_rule": "MD5-001-4-9"
-    },
-    {
-      "file": "go/d05_md5/main.go",
-      "line": 4,
-      "family": "MD5",
-      "raw_rule": "MD5-001-4-9"
+      "file": "go/d11_des/main.go",
+      "line": 9,
+      "family": "DES",
+      "raw_rule": "DES-001-9-15"
     },
     {
       "file": "go/d12_rc4/main.go",
@@ -747,136 +724,40 @@
       "raw_rule": "RC4-001-4-9"
     },
     {
-      "file": "go/w01_dispatch_map/main.go",
-      "line": 4,
-      "family": "MD5",
-      "raw_rule": "MD5-001-4-9"
-    },
-    {
-      "file": "go/d29_x_blowfish/main.go",
-      "line": 9,
-      "family": "Blowfish",
-      "raw_rule": "BLOWFISH-001-9-11"
-    },
-    {
-      "file": "go/a01_import_alias/main.go",
-      "line": 4,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-4-12"
-    },
-    {
-      "file": "go/a03_crypto_hash_const/main.go",
-      "line": 5,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-5-11"
-    },
-    {
-      "file": "go/d01_rsa_keygen/main.go",
-      "line": 5,
-      "family": "RSA",
-      "raw_rule": "RSA-001-5-9"
-    },
-    {
-      "file": "go/d02_ecdsa_p256/main.go",
-      "line": 4,
-      "family": "ecdsa",
-      "raw_rule": "ECC-001-4-9"
-    },
-    {
-      "file": "go/d03_ed25519/main.go",
-      "line": 4,
-      "family": "ed25519",
-      "raw_rule": "ECC-001-4-9"
-    },
-    {
-      "file": "go/d04_x25519/main.go",
-      "line": 4,
-      "family": "ecdh",
-      "raw_rule": "ECC-001-4-9"
-    },
-    {
-      "file": "go/d06_sha1/main.go",
-      "line": 4,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-4-9"
-    },
-    {
-      "file": "go/d19_rsa_oaep/main.go",
-      "line": 5,
-      "family": "RSA",
-      "raw_rule": "RSA-001-5-9"
-    },
-    {
-      "file": "go/d21_ecdh_p256/main.go",
-      "line": 4,
-      "family": "ecdh",
-      "raw_rule": "ECC-001-4-9"
-    },
-    {
-      "file": "go/d28_x_curve25519/main.go",
-      "line": 6,
-      "family": "ECC",
-      "raw_rule": "ECC-001-6-22"
-    },
-    {
-      "file": "go/d32_x_ssh_hostkey/main.go",
-      "line": 4,
-      "family": "ed25519",
-      "raw_rule": "ECC-001-4-9"
-    },
-    {
-      "file": "go/w02_helper_file/signer.go",
-      "line": 4,
-      "family": "ecdsa",
-      "raw_rule": "ECC-001-4-9"
-    },
-    {
-      "file": "go/w03_hash_param/main.go",
-      "line": 5,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-5-11"
-    },
-    {
-      "file": "go/d18_hpke_hybrid/main.go",
-      "line": 15,
-      "family": "AES-GCM",
-      "raw_rule": "SYM-AESGCM-001-15-64"
-    },
-    {
-      "file": "go/d22_x_chacha20poly1305/main.go",
+      "file": "go/d12_rc4/main.go",
       "line": 10,
-      "family": "ChaCha20-Poly1305",
-      "raw_rule": "SYM-CHACHA-001-10-21"
+      "family": "RC4",
+      "raw_rule": "RC4-001-10-11"
     },
     {
-      "file": "go/d22_x_chacha20poly1305/main.go",
-      "line": 12,
-      "family": "ChaCha20-Poly1305",
-      "raw_rule": "SYM-CHACHA-001-12-14"
-    },
-    {
-      "file": "go/d23_x_argon2id/main.go",
-      "line": 12,
-      "family": "Argon2",
-      "raw_rule": "KDF-ARGON2-001-12-8"
-    },
-    {
-      "file": "go/d24_x_bcrypt/main.go",
-      "line": 9,
-      "family": "bcrypt",
-      "raw_rule": "KDF-BCRYPT-001-9-14"
-    },
-    {
-      "file": "go/w05_x_hasher_func/main.go",
-      "line": 18,
-      "family": "BLAKE2",
-      "raw_rule": "HASH-BLAKE2-001-18-9"
-    },
-    {
-      "file": "go/a05_x_import_alias/main.go",
+      "file": "go/d13_ml_kem/main.go",
       "line": 4,
-      "family": "scrypt",
-      "raw_rule": "KDF-SCRYPT-001-4-26"
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-4-9"
+    },
+    {
+      "file": "go/d13_ml_kem/main.go",
+      "line": 9,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-9-12"
+    },
+    {
+      "file": "go/d14_ml_dsa/main.go",
+      "line": 4,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-4-9"
+    },
+    {
+      "file": "go/d14_ml_dsa/main.go",
+      "line": 10,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-10-13"
+    },
+    {
+      "file": "go/d14_ml_dsa/main.go",
+      "line": 14,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-14-48"
     },
     {
       "file": "go/d16_pbkdf2/main.go",
@@ -903,10 +784,64 @@
       "raw_rule": "KDF-HKDF-001-11-13"
     },
     {
+      "file": "go/d18_hpke_hybrid/main.go",
+      "line": 15,
+      "family": "AES-GCM",
+      "raw_rule": "SYM-AESGCM-001-15-64"
+    },
+    {
+      "file": "go/d19_rsa_oaep/main.go",
+      "line": 5,
+      "family": "RSA",
+      "raw_rule": "RSA-001-5-9"
+    },
+    {
+      "file": "go/d19_rsa_oaep/main.go",
+      "line": 9,
+      "family": "RSA",
+      "raw_rule": "RSA-001-9-18"
+    },
+    {
+      "file": "go/d19_rsa_oaep/main.go",
+      "line": 10,
+      "family": "RSA",
+      "raw_rule": "RSA-001-10-8"
+    },
+    {
+      "file": "go/d20_dsa/main.go",
+      "line": 4,
+      "family": "DSA",
+      "raw_rule": "DSA-001-4-1"
+    },
+    {
+      "file": "go/d21_ecdh_p256/main.go",
+      "line": 4,
+      "family": "ecdh",
+      "raw_rule": "ECC-001-4-9"
+    },
+    {
+      "file": "go/d21_ecdh_p256/main.go",
+      "line": 10,
+      "family": "ecdh",
+      "raw_rule": "ECC-001-10-14"
+    },
+    {
       "file": "go/d22_x_chacha20poly1305/main.go",
       "line": 6,
       "family": "ChaCha20-Poly1305",
       "raw_rule": "SYM-CHACHA-001-6-22"
+    },
+    {
+      "file": "go/d22_x_chacha20poly1305/main.go",
+      "line": 10,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-10-21"
+    },
+    {
+      "file": "go/d22_x_chacha20poly1305/main.go",
+      "line": 12,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-12-14"
     },
     {
       "file": "go/d23_x_argon2id/main.go",
@@ -915,10 +850,22 @@
       "raw_rule": "KDF-ARGON2-001-6-22"
     },
     {
+      "file": "go/d23_x_argon2id/main.go",
+      "line": 12,
+      "family": "Argon2",
+      "raw_rule": "KDF-ARGON2-001-12-8"
+    },
+    {
       "file": "go/d24_x_bcrypt/main.go",
       "line": 5,
       "family": "bcrypt",
       "raw_rule": "KDF-BCRYPT-001-5-22"
+    },
+    {
+      "file": "go/d24_x_bcrypt/main.go",
+      "line": 9,
+      "family": "bcrypt",
+      "raw_rule": "KDF-BCRYPT-001-9-14"
     },
     {
       "file": "go/d25_x_scrypt/main.go",
@@ -933,10 +880,88 @@
       "raw_rule": "KDF-SCRYPT-001-12-13"
     },
     {
+      "file": "go/d28_x_curve25519/main.go",
+      "line": 6,
+      "family": "ECC",
+      "raw_rule": "ECC-001-6-22"
+    },
+    {
+      "file": "go/d28_x_curve25519/main.go",
+      "line": 10,
+      "family": "ECC",
+      "raw_rule": "ECC-001-10-24"
+    },
+    {
+      "file": "go/d28_x_curve25519/main.go",
+      "line": 12,
+      "family": "ECC",
+      "raw_rule": "ECC-001-12-13"
+    },
+    {
       "file": "go/d29_x_blowfish/main.go",
       "line": 5,
       "family": "Blowfish",
       "raw_rule": "BLOWFISH-001-5-22"
+    },
+    {
+      "file": "go/d29_x_blowfish/main.go",
+      "line": 9,
+      "family": "Blowfish",
+      "raw_rule": "BLOWFISH-001-9-11"
+    },
+    {
+      "file": "go/d32_x_ssh_hostkey/main.go",
+      "line": 4,
+      "family": "ed25519",
+      "raw_rule": "ECC-001-4-9"
+    },
+    {
+      "file": "go/d32_x_ssh_hostkey/main.go",
+      "line": 11,
+      "family": "ed25519",
+      "raw_rule": "ECC-001-11-17"
+    },
+    {
+      "file": "go/w01_dispatch_map/main.go",
+      "line": 4,
+      "family": "MD5",
+      "raw_rule": "MD5-001-4-9"
+    },
+    {
+      "file": "go/w01_dispatch_map/main.go",
+      "line": 12,
+      "family": "MD5",
+      "raw_rule": "MD5-001-12-11"
+    },
+    {
+      "file": "go/w02_helper_file/signer.go",
+      "line": 4,
+      "family": "ecdsa",
+      "raw_rule": "ECC-001-4-9"
+    },
+    {
+      "file": "go/w02_helper_file/signer.go",
+      "line": 9,
+      "family": "ecdsa",
+      "raw_rule": "ECC-001-9-23"
+    },
+    {
+      "file": "go/w02_helper_file/signer.go",
+      "line": 10,
+      "family": "ecdsa",
+      "raw_rule": "ECC-001-10-8"
+    },
+    {
+      "file": "go/w03_hash_param/main.go",
+      "line": 5,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-5-11"
+    },
+    {
+      "file": "go/w03_hash_param/main.go",
+      "line": 17,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-17-39"
     },
     {
       "file": "go/w05_x_hasher_func/main.go",
@@ -945,34 +970,10 @@
       "raw_rule": "HASH-BLAKE2-001-7-22"
     },
     {
-      "file": "go/d13_ml_kem/main.go",
-      "line": 9,
-      "family": "ML-KEM",
-      "raw_rule": "PQC-MLKEM-001-9-12"
-    },
-    {
-      "file": "go/d14_ml_dsa/main.go",
-      "line": 10,
-      "family": "ML-DSA",
-      "raw_rule": "PQC-MLDSA-001-10-13"
-    },
-    {
-      "file": "go/d14_ml_dsa/main.go",
-      "line": 14,
-      "family": "ML-DSA",
-      "raw_rule": "PQC-MLDSA-001-14-48"
-    },
-    {
-      "file": "go/d13_ml_kem/main.go",
-      "line": 4,
-      "family": "ML-KEM",
-      "raw_rule": "PQC-MLKEM-001-4-9"
-    },
-    {
-      "file": "go/d14_ml_dsa/main.go",
-      "line": 4,
-      "family": "ML-DSA",
-      "raw_rule": "PQC-MLDSA-001-4-9"
+      "file": "go/w05_x_hasher_func/main.go",
+      "line": 18,
+      "family": "BLAKE2",
+      "raw_rule": "HASH-BLAKE2-001-18-9"
     }
   ]
 }

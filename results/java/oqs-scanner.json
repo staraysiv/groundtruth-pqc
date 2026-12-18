@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "8f18996133508095d217411befb910cc8c84f00af129cc72b1fdc65dc07fb6d1",
   "scanner": "oqs-scanner",
   "version": "v2.2.1 \u00b7 ast-grep 0.51.4",
   "score": {
@@ -787,156 +788,6 @@
   },
   "findings": [
     {
-      "file": "java/d01_rsa_keygen/Main.java",
-      "line": 7,
-      "family": "RSA-2048",
-      "raw_rule": "crypto-java-key-pair-generator"
-    },
-    {
-      "file": "java/d04_x25519/Main.java",
-      "line": 8,
-      "family": "X25519",
-      "raw_rule": "crypto-java-key-pair-generator"
-    },
-    {
-      "file": "java/d04_x25519/Main.java",
-      "line": 11,
-      "family": "X25519",
-      "raw_rule": "crypto-java-key-agreement"
-    },
-    {
-      "file": "java/d08_dh_params/Main.java",
-      "line": 7,
-      "family": "DH",
-      "raw_rule": "crypto-java-key-pair-generator"
-    },
-    {
-      "file": "java/c02_properties_file/crypto.properties",
-      "line": 2,
-      "family": "DES",
-      "raw_rule": "cipher.transformation=DES/ECB/PKCS5Padding"
-    },
-    {
-      "file": "java/d05_md5/Main.java",
-      "line": 7,
-      "family": "MD5",
-      "raw_rule": "crypto-java-message-digest"
-    },
-    {
-      "file": "java/d06_sha1/Main.java",
-      "line": 7,
-      "family": "SHA-1",
-      "raw_rule": "crypto-java-message-digest"
-    },
-    {
-      "file": "java/d11_triple_des/Main.java",
-      "line": 8,
-      "family": "3DES",
-      "raw_rule": "crypto-java-key-generator"
-    },
-    {
-      "file": "java/d11_triple_des/Main.java",
-      "line": 9,
-      "family": "3DES",
-      "raw_rule": "crypto-java-cipher"
-    },
-    {
-      "file": "java/d02_ec_keygen/Main.java",
-      "line": 8,
-      "family": "ECDSA",
-      "raw_rule": "crypto-java-key-pair-generator"
-    },
-    {
-      "file": "java/d03_ed25519/Main.java",
-      "line": 7,
-      "family": "Ed25519",
-      "raw_rule": "crypto-java-key-pair-generator"
-    },
-    {
-      "file": "java/d14_rsa_signature/Main.java",
-      "line": 9,
-      "family": "RSA",
-      "raw_rule": "crypto-java-signature"
-    },
-    {
-      "file": "java/d34_jjwt_rs256/Main.java",
-      "line": 9,
-      "family": "RSA",
-      "raw_rule": "crypto-java-jwt-signature-algorithm"
-    },
-    {
-      "file": "java/d35_jjwt_eddsa/Main.java",
-      "line": 9,
-      "family": "Ed25519",
-      "raw_rule": "crypto-java-jwt-signature-algorithm"
-    },
-    {
-      "file": "java/d40_nimbus_rs256/Main.java",
-      "line": 13,
-      "family": "RSA",
-      "raw_rule": "crypto-java-jwt-signature-algorithm"
-    },
-    {
-      "file": "java/d07_aes_gcm/Main.java",
-      "line": 10,
-      "family": "AES",
-      "raw_rule": "crypto-java-key-generator"
-    },
-    {
-      "file": "java/d07_aes_gcm/Main.java",
-      "line": 13,
-      "family": "AES",
-      "raw_rule": "crypto-java-cipher"
-    },
-    {
-      "file": "java/d15_bc_provider_aes/Main.java",
-      "line": 12,
-      "family": "AES",
-      "raw_rule": "crypto-java-cipher-provider"
-    },
-    {
-      "file": "java/d09_sha256/Main.java",
-      "line": 7,
-      "family": "SHA-256",
-      "raw_rule": "crypto-java-message-digest"
-    },
-    {
-      "file": "java/d10_hmac/Main.java",
-      "line": 8,
-      "family": "HMAC-SHA256",
-      "raw_rule": "crypto-java-mac"
-    },
-    {
-      "file": "java/d12_ml_kem/Main.java",
-      "line": 7,
-      "family": "ML-KEM-768",
-      "raw_rule": "crypto-java-key-pair-generator"
-    },
-    {
-      "file": "java/d13_ml_dsa/Main.java",
-      "line": 7,
-      "family": "ML-DSA-65",
-      "raw_rule": "crypto-java-key-pair-generator"
-    },
-    {
-      "file": "java/d33_jjwt_hs256/Main.java",
-      "line": 9,
-      "family": "HMAC-SHA256",
-      "raw_rule": "crypto-java-jwt-signature-algorithm"
-    },
-    {
-      "file": "java/d39_nimbus_hs256/Main.java",
-      "line": 13,
-      "family": "HMAC-SHA256",
-      "raw_rule": "crypto-java-jwt-signature-algorithm"
-    },
-    {
-      "file": "java/w04_helper_class/Seal.java",
-      "line": 11,
-      "family": "ChaCha20",
-      "raw_rule": "crypto-java-key-generator"
-    },
-    {
       "file": "java/a01_constant/Main.java",
       "line": 9,
       "family": "crypto-java-message-digest",
@@ -985,6 +836,150 @@
       "raw_rule": "crypto-java-cipher"
     },
     {
+      "file": "java/c02_properties_file/crypto.properties",
+      "line": 2,
+      "family": "DES",
+      "raw_rule": "cipher.transformation=DES/ECB/PKCS5Padding"
+    },
+    {
+      "file": "java/d01_rsa_keygen/Main.java",
+      "line": 7,
+      "family": "RSA-2048",
+      "raw_rule": "crypto-java-key-pair-generator"
+    },
+    {
+      "file": "java/d02_ec_keygen/Main.java",
+      "line": 8,
+      "family": "ECDSA",
+      "raw_rule": "crypto-java-key-pair-generator"
+    },
+    {
+      "file": "java/d03_ed25519/Main.java",
+      "line": 7,
+      "family": "Ed25519",
+      "raw_rule": "crypto-java-key-pair-generator"
+    },
+    {
+      "file": "java/d04_x25519/Main.java",
+      "line": 8,
+      "family": "X25519",
+      "raw_rule": "crypto-java-key-pair-generator"
+    },
+    {
+      "file": "java/d04_x25519/Main.java",
+      "line": 11,
+      "family": "X25519",
+      "raw_rule": "crypto-java-key-agreement"
+    },
+    {
+      "file": "java/d05_md5/Main.java",
+      "line": 7,
+      "family": "MD5",
+      "raw_rule": "crypto-java-message-digest"
+    },
+    {
+      "file": "java/d06_sha1/Main.java",
+      "line": 7,
+      "family": "SHA-1",
+      "raw_rule": "crypto-java-message-digest"
+    },
+    {
+      "file": "java/d07_aes_gcm/Main.java",
+      "line": 10,
+      "family": "AES",
+      "raw_rule": "crypto-java-key-generator"
+    },
+    {
+      "file": "java/d07_aes_gcm/Main.java",
+      "line": 13,
+      "family": "AES",
+      "raw_rule": "crypto-java-cipher"
+    },
+    {
+      "file": "java/d08_dh_params/Main.java",
+      "line": 7,
+      "family": "DH",
+      "raw_rule": "crypto-java-key-pair-generator"
+    },
+    {
+      "file": "java/d09_sha256/Main.java",
+      "line": 7,
+      "family": "SHA-256",
+      "raw_rule": "crypto-java-message-digest"
+    },
+    {
+      "file": "java/d10_hmac/Main.java",
+      "line": 8,
+      "family": "HMAC-SHA256",
+      "raw_rule": "crypto-java-mac"
+    },
+    {
+      "file": "java/d11_triple_des/Main.java",
+      "line": 8,
+      "family": "3DES",
+      "raw_rule": "crypto-java-key-generator"
+    },
+    {
+      "file": "java/d11_triple_des/Main.java",
+      "line": 9,
+      "family": "3DES",
+      "raw_rule": "crypto-java-cipher"
+    },
+    {
+      "file": "java/d12_ml_kem/Main.java",
+      "line": 7,
+      "family": "ML-KEM-768",
+      "raw_rule": "crypto-java-key-pair-generator"
+    },
+    {
+      "file": "java/d13_ml_dsa/Main.java",
+      "line": 7,
+      "family": "ML-DSA-65",
+      "raw_rule": "crypto-java-key-pair-generator"
+    },
+    {
+      "file": "java/d14_rsa_signature/Main.java",
+      "line": 9,
+      "family": "RSA",
+      "raw_rule": "crypto-java-signature"
+    },
+    {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 12,
+      "family": "AES",
+      "raw_rule": "crypto-java-cipher-provider"
+    },
+    {
+      "file": "java/d33_jjwt_hs256/Main.java",
+      "line": 9,
+      "family": "HMAC-SHA256",
+      "raw_rule": "crypto-java-jwt-signature-algorithm"
+    },
+    {
+      "file": "java/d34_jjwt_rs256/Main.java",
+      "line": 9,
+      "family": "RSA",
+      "raw_rule": "crypto-java-jwt-signature-algorithm"
+    },
+    {
+      "file": "java/d35_jjwt_eddsa/Main.java",
+      "line": 9,
+      "family": "Ed25519",
+      "raw_rule": "crypto-java-jwt-signature-algorithm"
+    },
+    {
+      "file": "java/d39_nimbus_hs256/Main.java",
+      "line": 13,
+      "family": "HMAC-SHA256",
+      "raw_rule": "crypto-java-jwt-signature-algorithm"
+    },
+    {
+      "file": "java/d40_nimbus_rs256/Main.java",
+      "line": 13,
+      "family": "RSA",
+      "raw_rule": "crypto-java-jwt-signature-algorithm"
+    },
+    {
       "file": "java/w01_helper_method/Main.java",
       "line": 7,
       "family": "crypto-java-message-digest",
@@ -995,6 +990,12 @@
       "line": 19,
       "family": "crypto-java-message-digest",
       "raw_rule": "crypto-java-message-digest"
+    },
+    {
+      "file": "java/w04_helper_class/Seal.java",
+      "line": 11,
+      "family": "ChaCha20",
+      "raw_rule": "crypto-java-key-generator"
     },
     {
       "file": "java/w04_helper_class/Seal.java",

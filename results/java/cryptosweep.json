@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "8f18996133508095d217411befb910cc8c84f00af129cc72b1fdc65dc07fb6d1",
   "scanner": "cryptosweep",
   "version": "0.2.0 \u00b7 57e542a",
   "score": {
@@ -810,12 +811,6 @@
   },
   "findings": [
     {
-      "file": "java/d11_triple_des/Main.java",
-      "line": 9,
-      "family": "DESEDE",
-      "raw_rule": "source/java/weak-cipher"
-    },
-    {
       "file": "java/a03_fully_qualified/Main.java",
       "line": 5,
       "family": "DSA-2048",
@@ -868,6 +863,12 @@
       "line": 7,
       "family": "DH-2048",
       "raw_rule": "source/java/keygen-dh"
+    },
+    {
+      "file": "java/d11_triple_des/Main.java",
+      "line": 9,
+      "family": "DESEDE",
+      "raw_rule": "source/java/weak-cipher"
     },
     {
       "file": "java/d14_rsa_signature/Main.java",

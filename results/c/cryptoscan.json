@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "760947ec9c0589e27432dbec69fbd4eb609d93a2524fee82fe14603ce59d5da2",
   "scanner": "cryptoscan",
   "version": "1.5.0",
   "score": {
@@ -1138,16 +1139,16 @@
   },
   "findings": [
     {
-      "file": "c/d05_md5_legacy/main.c",
-      "line": 9,
-      "family": "MD5",
-      "raw_rule": "MD5-001-9-4"
+      "file": "c/a02_string_constant/main.c",
+      "line": 5,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-5-36"
     },
     {
-      "file": "c/d21_cipher_fetch/main.c",
-      "line": 6,
-      "family": "Weak Cipher Suite",
-      "raw_rule": "CIPHER-001-6-16"
+      "file": "c/a07_oqs_name_string/main.c",
+      "line": 4,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-4-24"
     },
     {
       "file": "c/c01_env_default/main.c",
@@ -1160,6 +1161,18 @@
       "line": 9,
       "family": "secp256r1",
       "raw_rule": "ECC-001-9-34"
+    },
+    {
+      "file": "c/c04_env_oqs_kem/main.c",
+      "line": 8,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-8-30"
+    },
+    {
+      "file": "c/c05_env_boring_groups/main.c",
+      "line": 8,
+      "family": "Hybrid-KEM",
+      "raw_rule": "HYBRID-001-8-27"
     },
     {
       "file": "c/d01_rsa_keygen/main.c",
@@ -1180,46 +1193,28 @@
       "raw_rule": "ECC-001-6-51"
     },
     {
-      "file": "c/d20_rsa_legacy/main.c",
-      "line": 7,
-      "family": "RSA",
-      "raw_rule": "RSA-001-7-4"
-    },
-    {
-      "file": "c/d20_rsa_legacy/main.c",
-      "line": 10,
-      "family": "RSA",
-      "raw_rule": "RSA-001-10-29"
-    },
-    {
-      "file": "c/d20_rsa_legacy/main.c",
-      "line": 14,
-      "family": "RSA",
-      "raw_rule": "RSA-001-14-13"
-    },
-    {
-      "file": "c/n02_log_string/main.c",
-      "line": 4,
-      "family": "RSA",
-      "raw_rule": "RSA-001-4-30"
-    },
-    {
-      "file": "c/n02_log_string/main.c",
-      "line": 4,
-      "family": "SHA-1",
-      "raw_rule": "SHA1-001-4-52"
-    },
-    {
-      "file": "c/w02_helper_file/keys.c",
-      "line": 4,
-      "family": "P-384",
-      "raw_rule": "ECC-001-4-48"
-    },
-    {
       "file": "c/d05_md5_legacy/main.c",
       "line": 3,
       "family": "MD5",
       "raw_rule": "MD5-001-3-18"
+    },
+    {
+      "file": "c/d05_md5_legacy/main.c",
+      "line": 9,
+      "family": "MD5",
+      "raw_rule": "MD5-001-9-4"
+    },
+    {
+      "file": "c/d13_ml_kem/main.c",
+      "line": 6,
+      "family": "ML-KEM",
+      "raw_rule": "PQC-MLKEM-001-6-51"
+    },
+    {
+      "file": "c/d14_ml_dsa/main.c",
+      "line": 6,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-6-51"
     },
     {
       "file": "c/d19_ecdsa_legacy/main.c",
@@ -1235,9 +1230,39 @@
     },
     {
       "file": "c/d20_rsa_legacy/main.c",
+      "line": 7,
+      "family": "RSA",
+      "raw_rule": "RSA-001-7-4"
+    },
+    {
+      "file": "c/d20_rsa_legacy/main.c",
+      "line": 10,
+      "family": "RSA",
+      "raw_rule": "RSA-001-10-29"
+    },
+    {
+      "file": "c/d20_rsa_legacy/main.c",
       "line": 12,
       "family": "RSA",
       "raw_rule": "RSA-001-12-28"
+    },
+    {
+      "file": "c/d20_rsa_legacy/main.c",
+      "line": 14,
+      "family": "RSA",
+      "raw_rule": "RSA-001-14-13"
+    },
+    {
+      "file": "c/d21_cipher_fetch/main.c",
+      "line": 6,
+      "family": "Weak Cipher Suite",
+      "raw_rule": "CIPHER-001-6-16"
+    },
+    {
+      "file": "c/d22_tls_hybrid_groups/main.c",
+      "line": 10,
+      "family": "Hybrid-KEM",
+      "raw_rule": "HYBRID-001-10-40"
     },
     {
       "file": "c/d31_wolf_rsa_keygen/main.c",
@@ -1258,16 +1283,10 @@
       "raw_rule": "ECC-001-2-28"
     },
     {
-      "file": "c/d65_boring_x25519/main.c",
-      "line": 3,
-      "family": "ECC",
-      "raw_rule": "ECC-001-3-18"
-    },
-    {
-      "file": "c/d66_boring_ed25519/main.c",
-      "line": 3,
-      "family": "ECC",
-      "raw_rule": "ECC-001-3-18"
+      "file": "c/d40_wolf_chacha20_poly1305/main.c",
+      "line": 2,
+      "family": "ChaCha20-Poly1305",
+      "raw_rule": "SYM-CHACHA-001-2-28"
     },
     {
       "file": "c/d42_wolf_tls_hybrid/main.c",
@@ -1276,52 +1295,10 @@
       "raw_rule": "SYM-AESGCM-001-10-44"
     },
     {
-      "file": "c/d40_wolf_chacha20_poly1305/main.c",
-      "line": 2,
-      "family": "ChaCha20-Poly1305",
-      "raw_rule": "SYM-CHACHA-001-2-28"
-    },
-    {
-      "file": "c/a02_string_constant/main.c",
-      "line": 5,
-      "family": "ML-KEM",
-      "raw_rule": "PQC-MLKEM-001-5-36"
-    },
-    {
-      "file": "c/a07_oqs_name_string/main.c",
-      "line": 4,
-      "family": "ML-DSA",
-      "raw_rule": "PQC-MLDSA-001-4-24"
-    },
-    {
-      "file": "c/c04_env_oqs_kem/main.c",
-      "line": 8,
-      "family": "ML-KEM",
-      "raw_rule": "PQC-MLKEM-001-8-30"
-    },
-    {
-      "file": "c/c05_env_boring_groups/main.c",
-      "line": 8,
-      "family": "Hybrid-KEM",
-      "raw_rule": "HYBRID-001-8-27"
-    },
-    {
-      "file": "c/d13_ml_kem/main.c",
-      "line": 6,
-      "family": "ML-KEM",
-      "raw_rule": "PQC-MLKEM-001-6-51"
-    },
-    {
-      "file": "c/d14_ml_dsa/main.c",
-      "line": 6,
-      "family": "ML-DSA",
-      "raw_rule": "PQC-MLDSA-001-6-51"
-    },
-    {
-      "file": "c/d22_tls_hybrid_groups/main.c",
+      "file": "c/d42_wolf_tls_hybrid/main.c",
       "line": 10,
-      "family": "Hybrid-KEM",
-      "raw_rule": "HYBRID-001-10-40"
+      "family": "TLS",
+      "raw_rule": "TLS-002-10-38"
     },
     {
       "file": "c/d43_mbed_aes_gcm/main.c",
@@ -1360,24 +1337,6 @@
       "raw_rule": "CERT-KEYUSAGE-001-10-12"
     },
     {
-      "file": "c/w05_name_param/main.c",
-      "line": 10,
-      "family": "ML-DSA",
-      "raw_rule": "PQC-MLDSA-001-10-28"
-    },
-    {
-      "file": "c/w09_mbed_helper_file/tagger.c",
-      "line": 10,
-      "family": "Certificate Key Usage",
-      "raw_rule": "CERT-KEYUSAGE-001-10-12"
-    },
-    {
-      "file": "c/d42_wolf_tls_hybrid/main.c",
-      "line": 10,
-      "family": "TLS",
-      "raw_rule": "TLS-002-10-38"
-    },
-    {
       "file": "c/d61_boring_mlkem768/main.c",
       "line": 3,
       "family": "ML-KEM",
@@ -1394,6 +1353,48 @@
       "line": 3,
       "family": "SLH-DSA",
       "raw_rule": "PQC-SLHDSA-001-3-18"
+    },
+    {
+      "file": "c/d65_boring_x25519/main.c",
+      "line": 3,
+      "family": "ECC",
+      "raw_rule": "ECC-001-3-18"
+    },
+    {
+      "file": "c/d66_boring_ed25519/main.c",
+      "line": 3,
+      "family": "ECC",
+      "raw_rule": "ECC-001-3-18"
+    },
+    {
+      "file": "c/n02_log_string/main.c",
+      "line": 4,
+      "family": "RSA",
+      "raw_rule": "RSA-001-4-30"
+    },
+    {
+      "file": "c/n02_log_string/main.c",
+      "line": 4,
+      "family": "SHA-1",
+      "raw_rule": "SHA1-001-4-52"
+    },
+    {
+      "file": "c/w02_helper_file/keys.c",
+      "line": 4,
+      "family": "P-384",
+      "raw_rule": "ECC-001-4-48"
+    },
+    {
+      "file": "c/w05_name_param/main.c",
+      "line": 10,
+      "family": "ML-DSA",
+      "raw_rule": "PQC-MLDSA-001-10-28"
+    },
+    {
+      "file": "c/w09_mbed_helper_file/tagger.c",
+      "line": 10,
+      "family": "Certificate Key Usage",
+      "raw_rule": "CERT-KEYUSAGE-001-10-12"
     },
     {
       "file": "c/w10_boring_kem_helper_file/kem.c",

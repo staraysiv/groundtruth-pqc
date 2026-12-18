@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "760947ec9c0589e27432dbec69fbd4eb609d93a2524fee82fe14603ce59d5da2",
   "scanner": "codeql",
   "version": "2.27.7 \u00b7 experimental crypto inventory",
   "score": {
@@ -1165,13 +1166,13 @@
     {
       "file": "c/d07_aes_gcm/main.c",
       "line": 11,
-      "family": "GCM",
+      "family": "AES256",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
       "file": "c/d07_aes_gcm/main.c",
       "line": 11,
-      "family": "AES256",
+      "family": "GCM",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
@@ -1237,13 +1238,13 @@
     {
       "file": "c/d12_rc4/main.c",
       "line": 11,
-      "family": "UNKNOWN",
+      "family": "RC4",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
       "file": "c/d12_rc4/main.c",
       "line": 11,
-      "family": "RC4",
+      "family": "UNKNOWN",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
@@ -1261,7 +1262,7 @@
     {
       "file": "c/d17_chacha20_poly1305/main.c",
       "line": 11,
-      "family": "UNKNOWN",
+      "family": "CHACHA20POLY1305",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
@@ -1273,7 +1274,7 @@
     {
       "file": "c/d17_chacha20_poly1305/main.c",
       "line": 11,
-      "family": "CHACHA20POLY1305",
+      "family": "UNKNOWN",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
@@ -1321,19 +1322,19 @@
     {
       "file": "c/d59_boring_aead_aes_gcm/main.c",
       "line": 12,
-      "family": "GCM",
+      "family": "AES256",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
       "file": "c/d59_boring_aead_aes_gcm/main.c",
       "line": 12,
-      "family": "AES256",
+      "family": "GCM",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
       "file": "c/d60_boring_aead_chacha/main.c",
       "line": 12,
-      "family": "UNKNOWN",
+      "family": "CHACHA20POLY1305",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
@@ -1345,7 +1346,7 @@
     {
       "file": "c/d60_boring_aead_chacha/main.c",
       "line": 12,
-      "family": "CHACHA20POLY1305",
+      "family": "UNKNOWN",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
@@ -1435,7 +1436,7 @@
     {
       "file": "c/d67_boring_hpke_mlkem/main.c",
       "line": 14,
-      "family": "SHA256",
+      "family": "AES256",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {
@@ -1447,7 +1448,7 @@
     {
       "file": "c/d67_boring_hpke_mlkem/main.c",
       "line": 14,
-      "family": "AES256",
+      "family": "SHA256",
       "raw_rule": "cpp/AllCryptoAlgorithms"
     },
     {

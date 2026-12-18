@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "8f18996133508095d217411befb910cc8c84f00af129cc72b1fdc65dc07fb6d1",
   "scanner": "codeql",
   "version": "2.27.7 \u00b7 experimental crypto inventory",
   "score": {
@@ -783,112 +784,22 @@
   },
   "findings": [
     {
+      "file": "java/a01_constant/Main.java",
+      "line": 6,
+      "family": "SHA1",
+      "raw_rule": "java/KnownHashingAlgorithm"
+    },
+    {
       "file": "java/a02_nested_constants/Main.java",
       "line": 8,
       "family": "AES",
       "raw_rule": "java/KnownCipherAlgorithm"
     },
     {
-      "file": "java/c01_env_default/Main.java",
-      "line": 9,
-      "family": "RSA",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/c02_properties_file/Main.java",
-      "line": 14,
-      "family": "DES",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/d01_rsa_keygen/Main.java",
-      "line": 7,
-      "family": "RSA",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/d07_aes_gcm/Main.java",
-      "line": 10,
-      "family": "AES",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/d07_aes_gcm/Main.java",
-      "line": 13,
-      "family": "AES",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/d11_triple_des/Main.java",
-      "line": 8,
-      "family": "DES",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/d11_triple_des/Main.java",
-      "line": 9,
-      "family": "DES",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/d14_rsa_signature/Main.java",
-      "line": 9,
-      "family": "RSA",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/d15_bc_provider_aes/Main.java",
-      "line": 11,
-      "family": "AES",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/d15_bc_provider_aes/Main.java",
-      "line": 12,
-      "family": "AES",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/w04_helper_class/Seal.java",
-      "line": 11,
-      "family": "ChaCha20",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/w08_field_setter/Main.java",
-      "line": 9,
-      "family": "DES",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/w08_field_setter/Main.java",
-      "line": 10,
-      "family": "DES",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/w09_static_field_init/Main.java",
-      "line": 10,
-      "family": "RSA",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/w10_field_builder/Main.java",
+      "file": "java/a02_nested_constants/Main.java",
       "line": 8,
       "family": "AES",
-      "raw_rule": "java/KnownCipherAlgorithm"
-    },
-    {
-      "file": "java/d02_ec_keygen/Main.java",
-      "line": 9,
-      "family": "secp256r1",
-      "raw_rule": "java/KnownEllipticCurveAlgorithm"
-    },
-    {
-      "file": "java/a01_constant/Main.java",
-      "line": 6,
-      "family": "SHA1",
-      "raw_rule": "java/KnownHashingAlgorithm"
+      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
     },
     {
       "file": "java/a07_instance_field_literal/Main.java",
@@ -899,8 +810,38 @@
     {
       "file": "java/c01_env_default/Main.java",
       "line": 9,
+      "family": "RSA",
+      "raw_rule": "java/KnownCipherAlgorithm"
+    },
+    {
+      "file": "java/c01_env_default/Main.java",
+      "line": 9,
       "family": "SHA1",
       "raw_rule": "java/KnownHashingAlgorithm"
+    },
+    {
+      "file": "java/c02_properties_file/Main.java",
+      "line": 14,
+      "family": "DES",
+      "raw_rule": "java/KnownCipherAlgorithm"
+    },
+    {
+      "file": "java/c02_properties_file/Main.java",
+      "line": 14,
+      "family": "DES",
+      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+    },
+    {
+      "file": "java/d01_rsa_keygen/Main.java",
+      "line": 7,
+      "family": "RSA",
+      "raw_rule": "java/KnownCipherAlgorithm"
+    },
+    {
+      "file": "java/d02_ec_keygen/Main.java",
+      "line": 9,
+      "family": "secp256r1",
+      "raw_rule": "java/KnownEllipticCurveAlgorithm"
     },
     {
       "file": "java/d05_md5/Main.java",
@@ -915,6 +856,30 @@
       "raw_rule": "java/KnownHashingAlgorithm"
     },
     {
+      "file": "java/d07_aes_gcm/Main.java",
+      "line": 10,
+      "family": "AES",
+      "raw_rule": "java/KnownCipherAlgorithm"
+    },
+    {
+      "file": "java/d07_aes_gcm/Main.java",
+      "line": 10,
+      "family": "AES",
+      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+    },
+    {
+      "file": "java/d07_aes_gcm/Main.java",
+      "line": 13,
+      "family": "AES",
+      "raw_rule": "java/KnownCipherAlgorithm"
+    },
+    {
+      "file": "java/d07_aes_gcm/Main.java",
+      "line": 13,
+      "family": "AES",
+      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+    },
+    {
       "file": "java/d09_sha256/Main.java",
       "line": 7,
       "family": "SHA2",
@@ -927,76 +892,46 @@
       "raw_rule": "java/KnownHashingAlgorithm"
     },
     {
+      "file": "java/d11_triple_des/Main.java",
+      "line": 8,
+      "family": "DES",
+      "raw_rule": "java/KnownCipherAlgorithm"
+    },
+    {
+      "file": "java/d11_triple_des/Main.java",
+      "line": 8,
+      "family": "DES",
+      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+    },
+    {
+      "file": "java/d11_triple_des/Main.java",
+      "line": 9,
+      "family": "DES",
+      "raw_rule": "java/KnownCipherAlgorithm"
+    },
+    {
+      "file": "java/d11_triple_des/Main.java",
+      "line": 9,
+      "family": "DES",
+      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+    },
+    {
+      "file": "java/d14_rsa_signature/Main.java",
+      "line": 9,
+      "family": "RSA",
+      "raw_rule": "java/KnownCipherAlgorithm"
+    },
+    {
       "file": "java/d14_rsa_signature/Main.java",
       "line": 9,
       "family": "SHA2",
       "raw_rule": "java/KnownHashingAlgorithm"
     },
     {
-      "file": "java/w01_helper_method/Main.java",
+      "file": "java/d15_bc_provider_aes/Main.java",
       "line": 11,
-      "family": "MD5",
-      "raw_rule": "java/KnownHashingAlgorithm"
-    },
-    {
-      "file": "java/w07_field_constructor/Main.java",
-      "line": 7,
-      "family": "SHA1",
-      "raw_rule": "java/KnownHashingAlgorithm"
-    },
-    {
-      "file": "java/w09_static_field_init/Main.java",
-      "line": 10,
-      "family": "SHA1",
-      "raw_rule": "java/KnownHashingAlgorithm"
-    },
-    {
-      "file": "java/w12_field_other_class/Settings.java",
-      "line": 4,
-      "family": "SHA1",
-      "raw_rule": "java/KnownHashingAlgorithm"
-    },
-    {
-      "file": "java/w12_field_other_class/Settings.java",
-      "line": 4,
-      "family": "PBKDF2WithHmacSHA1",
-      "raw_rule": "java/KnownKeyDerivationAlgorithm"
-    },
-    {
-      "file": "java/a02_nested_constants/Main.java",
-      "line": 8,
       "family": "AES",
-      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
-    },
-    {
-      "file": "java/c02_properties_file/Main.java",
-      "line": 14,
-      "family": "DES",
-      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
-    },
-    {
-      "file": "java/d07_aes_gcm/Main.java",
-      "line": 10,
-      "family": "AES",
-      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
-    },
-    {
-      "file": "java/d07_aes_gcm/Main.java",
-      "line": 13,
-      "family": "AES",
-      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
-    },
-    {
-      "file": "java/d11_triple_des/Main.java",
-      "line": 8,
-      "family": "DES",
-      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
-    },
-    {
-      "file": "java/d11_triple_des/Main.java",
-      "line": 9,
-      "family": "DES",
-      "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+      "raw_rule": "java/KnownCipherAlgorithm"
     },
     {
       "file": "java/d15_bc_provider_aes/Main.java",
@@ -1008,13 +943,43 @@
       "file": "java/d15_bc_provider_aes/Main.java",
       "line": 12,
       "family": "AES",
+      "raw_rule": "java/KnownCipherAlgorithm"
+    },
+    {
+      "file": "java/d15_bc_provider_aes/Main.java",
+      "line": 12,
+      "family": "AES",
       "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+    },
+    {
+      "file": "java/w01_helper_method/Main.java",
+      "line": 11,
+      "family": "MD5",
+      "raw_rule": "java/KnownHashingAlgorithm"
+    },
+    {
+      "file": "java/w04_helper_class/Seal.java",
+      "line": 11,
+      "family": "ChaCha20",
+      "raw_rule": "java/KnownCipherAlgorithm"
     },
     {
       "file": "java/w04_helper_class/Seal.java",
       "line": 11,
       "family": "ChaCha20",
       "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+    },
+    {
+      "file": "java/w07_field_constructor/Main.java",
+      "line": 7,
+      "family": "SHA1",
+      "raw_rule": "java/KnownHashingAlgorithm"
+    },
+    {
+      "file": "java/w08_field_setter/Main.java",
+      "line": 9,
+      "family": "DES",
+      "raw_rule": "java/KnownCipherAlgorithm"
     },
     {
       "file": "java/w08_field_setter/Main.java",
@@ -1026,13 +991,49 @@
       "file": "java/w08_field_setter/Main.java",
       "line": 10,
       "family": "DES",
+      "raw_rule": "java/KnownCipherAlgorithm"
+    },
+    {
+      "file": "java/w08_field_setter/Main.java",
+      "line": 10,
+      "family": "DES",
       "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+    },
+    {
+      "file": "java/w09_static_field_init/Main.java",
+      "line": 10,
+      "family": "RSA",
+      "raw_rule": "java/KnownCipherAlgorithm"
+    },
+    {
+      "file": "java/w09_static_field_init/Main.java",
+      "line": 10,
+      "family": "SHA1",
+      "raw_rule": "java/KnownHashingAlgorithm"
+    },
+    {
+      "file": "java/w10_field_builder/Main.java",
+      "line": 8,
+      "family": "AES",
+      "raw_rule": "java/KnownCipherAlgorithm"
     },
     {
       "file": "java/w10_field_builder/Main.java",
       "line": 8,
       "family": "AES",
       "raw_rule": "java/KnownSymmetricCipherAlgorithm"
+    },
+    {
+      "file": "java/w12_field_other_class/Settings.java",
+      "line": 4,
+      "family": "PBKDF2WithHmacSHA1",
+      "raw_rule": "java/KnownKeyDerivationAlgorithm"
+    },
+    {
+      "file": "java/w12_field_other_class/Settings.java",
+      "line": 4,
+      "family": "SHA1",
+      "raw_rule": "java/KnownHashingAlgorithm"
     }
   ]
 }

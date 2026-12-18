@@ -1,6 +1,6 @@
 # Leaderboard: Java
 
-Corpus `0425f4ff1541` · 70 cases, 71 labelled assets · run 2026-12-18T00:20:48Z
+Corpus `8f1899613350` · 70 cases, 71 labelled assets · run 2026-12-18T01:03:18Z
 
 | Scanner | Version | Precision | Recall | F1 | direct recall | alias recall | wrapper recall | runtime-config recall | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|

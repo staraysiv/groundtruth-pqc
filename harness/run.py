@@ -1,12 +1,18 @@
 """Run scanners over the corpus, score them and write the leaderboard.
 
-    python3 -m harness.run                       # every registered scanner
-    python3 -m harness.run --scanners regex-baseline
-    python3 -m harness.run --lang java
+    python3 -m harness.run                       # every registered scanner on Python
+    python3 -m harness.run --lang java           # or go, c, or all
+    python3 -m harness.run --lang all --scanners torvon   # rerun one scanner; keeps the others' stored results
+
+Scanners run in parallel. Stored results are reused only if they were scored on the same corpus and labels.
 """
 import argparse
+import contextlib
 import json
 import platform
+import time
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -49,44 +55,77 @@ def leaderboard(runs, manifest):
             "Valid CBOM checks the scanner's CBOM against the CycloneDX 1.6 schema (— means it emits none).\n")
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--scanners", nargs="+", default=list(ADAPTERS), choices=list(ADAPTERS))
-    ap.add_argument("--lang", default="python", choices=[p.stem for p in LABELS.glob("*.json")])
-    a = ap.parse_args(argv)
-    out_dir = RESULTS / a.lang
+# Adapters that keep LAST_CBOM in a module global run one language at a time; the rest run fully in parallel.
+LOCKS = {name: threading.Lock() if hasattr(ad, "LAST_CBOM") else contextlib.nullcontext() for name, ad in ADAPTERS.items()}
 
-    cases = load_cases(a.lang)
+
+def run_scanner(name, lang, cases):
+    ad = ADAPTERS[name]
+    if lang not in getattr(ad, "LANGS", (lang,)):
+        return name, f"no {lang} support", None
+    if ad.VERSION == "not installed":
+        return name, "not installed", None
+    with LOCKS[name]:
+        t = time.monotonic()
+        raw = ad.scan(CORPUS / lang, lang)
+        cbom = getattr(ad, "LAST_CBOM", None)
+    findings = sorted(({**f, "file": f"{lang}/{f['file']}"} for f in raw),
+                      key=lambda f: (f["file"], f["line"], str(f["family"]), str(f.get("raw_rule"))))
+    s = score(findings, cases)
+    if cbom is not None:
+        s["cbom"] = validate_cbom(cbom)
+    print(f"{lang} {name}: {time.monotonic() - t:.0f}s")
+    return name, ad.VERSION, {"scanner": name, "version": ad.VERSION, "score": s, "findings": findings}
+
+
+def run_lang(lang, scanners):
+    out_dir = RESULTS / lang
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cases = load_cases(lang)
+    digest = corpus_hash(lang)
     manifest = {"timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "corpus_sha256": corpus_hash(), "language": a.lang, "cases": len(cases),
+                "corpus_sha256": digest, "language": lang, "cases": len(cases),
                 "assets": sum(1 for c in cases for x in c["assets"] if not x.get("optional")), "python": platform.python_version(),
                 "scanners": {}}
-    out_dir.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(max_workers=len(scanners)) as pool:  # scanners are subprocesses or containers
+        fresh = {n: (v, r) for n, v, r in pool.map(lambda n: run_scanner(n, lang, cases), scanners)}
     runs = []
-    for name in a.scanners:
-        ad = ADAPTERS[name]
-        if a.lang not in getattr(ad, "LANGS", (a.lang,)):
-            print(f"{name}: skipped, no {a.lang} support")
-            manifest["scanners"][name] = f"no {a.lang} support"
-            continue
-        if ad.VERSION == "not installed":
-            print(f"{name}: skipped, not installed (see harness/adapters/{ad.__name__.rsplit('.', 1)[-1]}.py)")
-            continue
-        findings = ad.scan(CORPUS / a.lang, a.lang)
-        findings = [{**f, "file": f"{a.lang}/{f['file']}"} for f in findings]
-        s = score(findings, cases)
-        if getattr(ad, "LAST_CBOM", None) is not None:
-            s["cbom"] = validate_cbom(ad.LAST_CBOM)
-        manifest["scanners"][name] = ad.VERSION
-        (out_dir / f"{name}.json").write_text(json.dumps({"scanner": name, "version": ad.VERSION,
-                                                           "score": s, "findings": findings}, indent=2) + "\n")
-        runs.append((name, ad.VERSION, s))
-        o = s["overall"]
-        print(f"{name}: precision {pct(o['precision'])}, recall {pct(o['recall'])}, F1 {pct(o['f1'])}")
-
+    for name in ADAPTERS:
+        if name in fresh:
+            version, res = fresh[name]
+            if res is None:
+                print(f"{lang} {name}: skipped, {version}")
+                if version.startswith("no "):
+                    manifest["scanners"][name] = version
+                continue
+            (out_dir / f"{name}.json").write_text(json.dumps({"corpus_sha256": digest, **res}, indent=2) + "\n")
+            o = res["score"]["overall"]
+            print(f"{lang} {name}: precision {pct(o['precision'])}, recall {pct(o['recall'])}, F1 {pct(o['f1'])}")
+        else:  # not rerun: keep its stored result if it was scored on this corpus
+            f = out_dir / f"{name}.json"
+            res = json.loads(f.read_text()) if f.exists() else None
+            if not res or res.get("corpus_sha256") != digest:
+                if lang in getattr(ADAPTERS[name], "LANGS", (lang,)):
+                    print(f"{lang} {name}: no stored result for this corpus; rerun it")
+                else:
+                    manifest["scanners"][name] = f"no {lang} support"
+                continue
+        manifest["scanners"][name] = res["version"]
+        runs.append((name, res["version"], res["score"]))
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     (out_dir / "leaderboard.md").write_text(leaderboard(runs, manifest))
     print(f"wrote {out_dir / 'leaderboard.md'}")
+
+
+def main(argv=None):
+    langs = [p.stem for p in LABELS.glob("*.json")]
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--scanners", nargs="+", default=list(ADAPTERS), choices=list(ADAPTERS))
+    ap.add_argument("--lang", default="python", choices=[*langs, "all"])
+    a = ap.parse_args(argv)
+    todo = sorted(langs) if a.lang == "all" else [a.lang]
+    with ThreadPoolExecutor() as pool:
+        list(pool.map(lambda lang: run_lang(lang, a.scanners), todo))
 
 
 if __name__ == "__main__":

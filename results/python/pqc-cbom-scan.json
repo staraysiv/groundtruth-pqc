@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
   "scanner": "pqc-cbom-scan",
   "version": "0.3.0 \u00b7 `29c5aa6`",
   "score": {
@@ -649,9 +650,9 @@
         "fp": 3,
         "misses": [],
         "false_positives": [
-          "SHA1@python/n02_log_string/main.py:7",
           "3DES@python/n02_log_string/main.py:7",
-          "EC@python/n02_log_string/main.py:7"
+          "EC@python/n02_log_string/main.py:7",
+          "SHA1@python/n02_log_string/main.py:7"
         ]
       },
       {
@@ -943,12 +944,6 @@
     {
       "file": "python/n02_log_string/main.py",
       "line": 7,
-      "family": "SHA-1",
-      "raw_rule": "SHA-1"
-    },
-    {
-      "file": "python/n02_log_string/main.py",
-      "line": 7,
       "family": "3DES",
       "raw_rule": "DES/3DES"
     },
@@ -957,6 +952,12 @@
       "line": 7,
       "family": "ECDSA",
       "raw_rule": "ECDSA/ECDH"
+    },
+    {
+      "file": "python/n02_log_string/main.py",
+      "line": 7,
+      "family": "SHA-1",
+      "raw_rule": "SHA-1"
     },
     {
       "file": "python/n04_docstring/main.py",

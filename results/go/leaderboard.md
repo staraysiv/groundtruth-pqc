@@ -1,6 +1,6 @@
 # Leaderboard: Go
 
-Corpus `0425f4ff1541` · 51 cases, 56 labelled assets · run 2026-12-18T00:23:54Z
+Corpus `fcde4c24830c` · 51 cases, 56 labelled assets · run 2026-12-18T01:03:19Z
 
 | Scanner | Version | Precision | Recall | F1 | direct recall | alias recall | wrapper recall | runtime-config recall | Negative FPs | Valid CBOM |
 |---|---|---|---|---|---|---|---|---|---|---|

@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "fcde4c24830c2fc1258991c1b892d8742cf9fdbd1772ca96f0dbfcb669b3798f",
   "scanner": "regex-baseline",
   "version": "repo",
   "score": {
@@ -548,8 +549,8 @@
         "fp": 2,
         "misses": [],
         "false_positives": [
-          "MD5@go/n01_comment/main.go:9",
-          "RSA@go/n01_comment/main.go:9"
+          "RSA@go/n01_comment/main.go:9",
+          "MD5@go/n01_comment/main.go:9"
         ]
       },
       {
@@ -560,8 +561,8 @@
         "fp": 2,
         "misses": [],
         "false_positives": [
-          "SHA1@go/n02_log_string/main.go:9",
-          "RSA@go/n02_log_string/main.go:9"
+          "RSA@go/n02_log_string/main.go:9",
+          "SHA1@go/n02_log_string/main.go:9"
         ]
       },
       {
@@ -598,171 +599,9 @@
   },
   "findings": [
     {
-      "file": "go/d11_des/main.go",
-      "line": 4,
-      "family": "des",
-      "raw_rule": "des"
-    },
-    {
-      "file": "go/d11_des/main.go",
-      "line": 9,
-      "family": "des",
-      "raw_rule": "des"
-    },
-    {
-      "file": "go/w01_dispatch_map/main.go",
-      "line": 4,
-      "family": "md5",
-      "raw_rule": "md5"
-    },
-    {
-      "file": "go/w01_dispatch_map/main.go",
-      "line": 12,
-      "family": "md5",
-      "raw_rule": "md5"
-    },
-    {
-      "file": "go/d12_rc4/main.go",
-      "line": 4,
-      "family": "rc4",
-      "raw_rule": "rc4"
-    },
-    {
-      "file": "go/d12_rc4/main.go",
-      "line": 10,
-      "family": "rc4",
-      "raw_rule": "rc4"
-    },
-    {
-      "file": "go/d05_md5/main.go",
-      "line": 4,
-      "family": "md5",
-      "raw_rule": "md5"
-    },
-    {
-      "file": "go/d05_md5/main.go",
-      "line": 10,
-      "family": "md5",
-      "raw_rule": "md5"
-    },
-    {
-      "file": "go/d06_sha1/main.go",
-      "line": 4,
-      "family": "sha1",
-      "raw_rule": "sha1"
-    },
-    {
-      "file": "go/d06_sha1/main.go",
-      "line": 10,
-      "family": "sha1",
-      "raw_rule": "sha1"
-    },
-    {
-      "file": "go/c03_env_ssh_kex/main.go",
-      "line": 12,
-      "family": "sha1",
-      "raw_rule": "sha1"
-    },
-    {
-      "file": "go/w02_helper_file/signer.go",
-      "line": 4,
-      "family": "ecdsa",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "go/w02_helper_file/signer.go",
-      "line": 9,
-      "family": "ecdsa",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "go/w02_helper_file/signer.go",
-      "line": 10,
-      "family": "ecdsa",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "go/n02_log_string/main.go",
-      "line": 9,
-      "family": "SHA1",
-      "raw_rule": "sha1"
-    },
-    {
-      "file": "go/n02_log_string/main.go",
-      "line": 9,
-      "family": "RSA",
-      "raw_rule": "rsa"
-    },
-    {
-      "file": "go/d28_x_curve25519/main.go",
-      "line": 12,
-      "family": "X25519",
-      "raw_rule": "ecc"
-    },
-    {
       "file": "go/a01_import_alias/main.go",
       "line": 4,
       "family": "sha1",
-      "raw_rule": "sha1"
-    },
-    {
-      "file": "go/w04_struct_field/main.go",
-      "line": 5,
-      "family": "des",
-      "raw_rule": "des"
-    },
-    {
-      "file": "go/w04_struct_field/main.go",
-      "line": 14,
-      "family": "des",
-      "raw_rule": "des"
-    },
-    {
-      "file": "go/d10_triple_des/main.go",
-      "line": 4,
-      "family": "des",
-      "raw_rule": "des"
-    },
-    {
-      "file": "go/d10_triple_des/main.go",
-      "line": 9,
-      "family": "des",
-      "raw_rule": "des"
-    },
-    {
-      "file": "go/n01_comment/main.go",
-      "line": 9,
-      "family": "md5",
-      "raw_rule": "md5"
-    },
-    {
-      "file": "go/n01_comment/main.go",
-      "line": 9,
-      "family": "RSA",
-      "raw_rule": "rsa"
-    },
-    {
-      "file": "go/d04_x25519/main.go",
-      "line": 4,
-      "family": "ecdh",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "go/d04_x25519/main.go",
-      "line": 10,
-      "family": "ecdh",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "go/w03_hash_param/main.go",
-      "line": 5,
-      "family": "sha1",
-      "raw_rule": "sha1"
-    },
-    {
-      "file": "go/w03_hash_param/main.go",
-      "line": 17,
-      "family": "SHA1",
       "raw_rule": "sha1"
     },
     {
@@ -784,18 +623,6 @@
       "raw_rule": "sha1"
     },
     {
-      "file": "go/d21_ecdh_p256/main.go",
-      "line": 4,
-      "family": "ecdh",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "go/d21_ecdh_p256/main.go",
-      "line": 10,
-      "family": "ecdh",
-      "raw_rule": "ecc"
-    },
-    {
       "file": "go/a04_func_value/main.go",
       "line": 4,
       "family": "md5",
@@ -808,6 +635,12 @@
       "raw_rule": "md5"
     },
     {
+      "file": "go/c03_env_ssh_kex/main.go",
+      "line": 12,
+      "family": "sha1",
+      "raw_rule": "sha1"
+    },
+    {
       "file": "go/d02_ecdsa_p256/main.go",
       "line": 4,
       "family": "ecdsa",
@@ -817,6 +650,114 @@
       "file": "go/d02_ecdsa_p256/main.go",
       "line": 11,
       "family": "ecdsa",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "go/d03_ed25519/main.go",
+      "line": 4,
+      "family": "ed25519",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "go/d03_ed25519/main.go",
+      "line": 10,
+      "family": "ed25519",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "go/d03_ed25519/main.go",
+      "line": 14,
+      "family": "ed25519",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "go/d04_x25519/main.go",
+      "line": 4,
+      "family": "ecdh",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "go/d04_x25519/main.go",
+      "line": 10,
+      "family": "ecdh",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "go/d05_md5/main.go",
+      "line": 4,
+      "family": "md5",
+      "raw_rule": "md5"
+    },
+    {
+      "file": "go/d05_md5/main.go",
+      "line": 10,
+      "family": "md5",
+      "raw_rule": "md5"
+    },
+    {
+      "file": "go/d06_sha1/main.go",
+      "line": 4,
+      "family": "sha1",
+      "raw_rule": "sha1"
+    },
+    {
+      "file": "go/d06_sha1/main.go",
+      "line": 10,
+      "family": "sha1",
+      "raw_rule": "sha1"
+    },
+    {
+      "file": "go/d10_triple_des/main.go",
+      "line": 4,
+      "family": "des",
+      "raw_rule": "des"
+    },
+    {
+      "file": "go/d10_triple_des/main.go",
+      "line": 9,
+      "family": "des",
+      "raw_rule": "des"
+    },
+    {
+      "file": "go/d11_des/main.go",
+      "line": 4,
+      "family": "des",
+      "raw_rule": "des"
+    },
+    {
+      "file": "go/d11_des/main.go",
+      "line": 9,
+      "family": "des",
+      "raw_rule": "des"
+    },
+    {
+      "file": "go/d12_rc4/main.go",
+      "line": 4,
+      "family": "rc4",
+      "raw_rule": "rc4"
+    },
+    {
+      "file": "go/d12_rc4/main.go",
+      "line": 10,
+      "family": "rc4",
+      "raw_rule": "rc4"
+    },
+    {
+      "file": "go/d21_ecdh_p256/main.go",
+      "line": 4,
+      "family": "ecdh",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "go/d21_ecdh_p256/main.go",
+      "line": 10,
+      "family": "ecdh",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "go/d28_x_curve25519/main.go",
+      "line": 12,
+      "family": "X25519",
       "raw_rule": "ecc"
     },
     {
@@ -838,22 +779,82 @@
       "raw_rule": "md5"
     },
     {
-      "file": "go/d03_ed25519/main.go",
+      "file": "go/n01_comment/main.go",
+      "line": 9,
+      "family": "RSA",
+      "raw_rule": "rsa"
+    },
+    {
+      "file": "go/n01_comment/main.go",
+      "line": 9,
+      "family": "md5",
+      "raw_rule": "md5"
+    },
+    {
+      "file": "go/n02_log_string/main.go",
+      "line": 9,
+      "family": "RSA",
+      "raw_rule": "rsa"
+    },
+    {
+      "file": "go/n02_log_string/main.go",
+      "line": 9,
+      "family": "SHA1",
+      "raw_rule": "sha1"
+    },
+    {
+      "file": "go/w01_dispatch_map/main.go",
       "line": 4,
-      "family": "ed25519",
+      "family": "md5",
+      "raw_rule": "md5"
+    },
+    {
+      "file": "go/w01_dispatch_map/main.go",
+      "line": 12,
+      "family": "md5",
+      "raw_rule": "md5"
+    },
+    {
+      "file": "go/w02_helper_file/signer.go",
+      "line": 4,
+      "family": "ecdsa",
       "raw_rule": "ecc"
     },
     {
-      "file": "go/d03_ed25519/main.go",
+      "file": "go/w02_helper_file/signer.go",
+      "line": 9,
+      "family": "ecdsa",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "go/w02_helper_file/signer.go",
       "line": 10,
-      "family": "ed25519",
+      "family": "ecdsa",
       "raw_rule": "ecc"
     },
     {
-      "file": "go/d03_ed25519/main.go",
+      "file": "go/w03_hash_param/main.go",
+      "line": 5,
+      "family": "sha1",
+      "raw_rule": "sha1"
+    },
+    {
+      "file": "go/w03_hash_param/main.go",
+      "line": 17,
+      "family": "SHA1",
+      "raw_rule": "sha1"
+    },
+    {
+      "file": "go/w04_struct_field/main.go",
+      "line": 5,
+      "family": "des",
+      "raw_rule": "des"
+    },
+    {
+      "file": "go/w04_struct_field/main.go",
       "line": 14,
-      "family": "ed25519",
-      "raw_rule": "ecc"
+      "family": "des",
+      "raw_rule": "des"
     }
   ]
 }

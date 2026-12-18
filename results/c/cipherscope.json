@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "760947ec9c0589e27432dbec69fbd4eb609d93a2524fee82fe14603ce59d5da2",
   "scanner": "cipherscope",
   "version": "0.3.0",
   "score": {
@@ -1117,56 +1118,38 @@
   },
   "findings": [
     {
-      "file": "c/d34_wolf_aes_gcm/main.c",
-      "line": 9,
-      "family": "AES",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/d25_sodium_xchacha20/main.c",
-      "line": 10,
-      "family": "XChaCha20-Poly1305",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/d25_sodium_xchacha20/main.c",
-      "line": 12,
-      "family": "XChaCha20-Poly1305",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/d23_sodium_box/main.c",
-      "line": 7,
-      "family": "X25519",
-      "raw_rule": "keyexchange"
-    },
-    {
-      "file": "c/d32_wolf_ecc_keygen/main.c",
-      "line": 10,
-      "family": "ECDSA",
-      "raw_rule": "signature"
-    },
-    {
-      "file": "c/d32_wolf_ecc_keygen/main.c",
-      "line": 11,
-      "family": "ECDSA",
-      "raw_rule": "signature"
-    },
-    {
-      "file": "c/d32_wolf_ecc_keygen/main.c",
-      "line": 12,
-      "family": "ECDSA",
-      "raw_rule": "signature"
-    },
-    {
-      "file": "c/w01_helper_func/main.c",
-      "line": 15,
-      "family": "MD5",
+      "file": "c/a01_macro/main.c",
+      "line": 13,
+      "family": "SHA-1",
       "raw_rule": "hash"
     },
     {
-      "file": "c/d09_hmac_sha256/main.c",
+      "file": "c/a06_sodium_macro/main.c",
+      "line": 10,
+      "family": "AES-256-GCM",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "c/a07_oqs_name_string/main.c",
+      "line": 7,
+      "family": "ML-DSA-87",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "c/d06_sha1_evp/main.c",
       "line": 11,
+      "family": "SHA-1",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "c/d07_aes_gcm/main.c",
+      "line": 11,
+      "family": "AES-GCM",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "c/d08_sha256_oneshot/main.c",
+      "line": 9,
       "family": "SHA-256",
       "raw_rule": "hash"
     },
@@ -1177,10 +1160,16 @@
       "raw_rule": "mac"
     },
     {
-      "file": "c/d20_rsa_legacy/main.c",
-      "line": 10,
-      "family": "RSA",
-      "raw_rule": "signature"
+      "file": "c/d09_hmac_sha256/main.c",
+      "line": 11,
+      "family": "SHA-256",
+      "raw_rule": "hash"
+    },
+    {
+      "file": "c/d10_triple_des/main.c",
+      "line": 11,
+      "family": "3DES",
+      "raw_rule": "symmetric"
     },
     {
       "file": "c/d11_des_legacy/main.c",
@@ -1189,34 +1178,16 @@
       "raw_rule": "symmetric"
     },
     {
-      "file": "c/d30_sodium_kx/main.c",
-      "line": 7,
-      "family": "X25519",
-      "raw_rule": "keyexchange"
+      "file": "c/d12_rc4/main.c",
+      "line": 11,
+      "family": "RC4",
+      "raw_rule": "symmetric"
     },
     {
-      "file": "c/d18_dh_params/main.c",
+      "file": "c/d15_sha3/main.c",
       "line": 11,
-      "family": "DH",
-      "raw_rule": "keyexchange"
-    },
-    {
-      "file": "c/d06_sha1_evp/main.c",
-      "line": 11,
-      "family": "SHA-1",
+      "family": "SHA3-256",
       "raw_rule": "hash"
-    },
-    {
-      "file": "c/a07_oqs_name_string/main.c",
-      "line": 7,
-      "family": "ML-DSA-87",
-      "raw_rule": "signature"
-    },
-    {
-      "file": "c/d31_wolf_rsa_keygen/main.c",
-      "line": 11,
-      "family": "RSA",
-      "raw_rule": "signature"
     },
     {
       "file": "c/d16_pbkdf2/main.c",
@@ -1237,34 +1208,10 @@
       "raw_rule": "symmetric"
     },
     {
-      "file": "c/d08_sha256_oneshot/main.c",
-      "line": 9,
-      "family": "SHA-256",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "c/d10_triple_des/main.c",
+      "file": "c/d18_dh_params/main.c",
       "line": 11,
-      "family": "3DES",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/a01_macro/main.c",
-      "line": 13,
-      "family": "SHA-1",
-      "raw_rule": "hash"
-    },
-    {
-      "file": "c/d12_rc4/main.c",
-      "line": 11,
-      "family": "RC4",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/d24_sodium_sign/main.c",
-      "line": 7,
-      "family": "Ed25519",
-      "raw_rule": "signature"
+      "family": "DH",
+      "raw_rule": "keyexchange"
     },
     {
       "file": "c/d19_ecdsa_legacy/main.c",
@@ -1273,18 +1220,36 @@
       "raw_rule": "signature"
     },
     {
-      "file": "c/a06_sodium_macro/main.c",
+      "file": "c/d20_rsa_legacy/main.c",
       "line": 10,
-      "family": "AES-256-GCM",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/d56_oqs_ml_dsa/main.c",
-      "line": 5,
-      "family": "ML-DSA-65",
+      "family": "RSA",
       "raw_rule": "signature"
     },
     {
+      "file": "c/d23_sodium_box/main.c",
+      "line": 7,
+      "family": "X25519",
+      "raw_rule": "keyexchange"
+    },
+    {
+      "file": "c/d24_sodium_sign/main.c",
+      "line": 7,
+      "family": "Ed25519",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "c/d25_sodium_xchacha20/main.c",
+      "line": 10,
+      "family": "XChaCha20-Poly1305",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "c/d25_sodium_xchacha20/main.c",
+      "line": 12,
+      "family": "XChaCha20-Poly1305",
+      "raw_rule": "symmetric"
+    },
+    {
       "file": "c/d26_sodium_aes256gcm/main.c",
       "line": 10,
       "family": "AES-256-GCM",
@@ -1294,12 +1259,6 @@
       "file": "c/d26_sodium_aes256gcm/main.c",
       "line": 11,
       "family": "AES-256-GCM",
-      "raw_rule": "symmetric"
-    },
-    {
-      "file": "c/d07_aes_gcm/main.c",
-      "line": 11,
-      "family": "AES-GCM",
       "raw_rule": "symmetric"
     },
     {
@@ -1315,15 +1274,57 @@
       "raw_rule": "mac"
     },
     {
+      "file": "c/d30_sodium_kx/main.c",
+      "line": 7,
+      "family": "X25519",
+      "raw_rule": "keyexchange"
+    },
+    {
+      "file": "c/d31_wolf_rsa_keygen/main.c",
+      "line": 11,
+      "family": "RSA",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "c/d32_wolf_ecc_keygen/main.c",
+      "line": 10,
+      "family": "ECDSA",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "c/d32_wolf_ecc_keygen/main.c",
+      "line": 11,
+      "family": "ECDSA",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "c/d32_wolf_ecc_keygen/main.c",
+      "line": 12,
+      "family": "ECDSA",
+      "raw_rule": "signature"
+    },
+    {
+      "file": "c/d34_wolf_aes_gcm/main.c",
+      "line": 9,
+      "family": "AES",
+      "raw_rule": "symmetric"
+    },
+    {
+      "file": "c/d56_oqs_ml_dsa/main.c",
+      "line": 5,
+      "family": "ML-DSA-65",
+      "raw_rule": "signature"
+    },
+    {
       "file": "c/d58_oqs_falcon/main.c",
       "line": 5,
       "family": "Falcon-512",
       "raw_rule": "signature"
     },
     {
-      "file": "c/d15_sha3/main.c",
-      "line": 11,
-      "family": "SHA3-256",
+      "file": "c/w01_helper_func/main.c",
+      "line": 15,
+      "family": "MD5",
       "raw_rule": "hash"
     }
   ]

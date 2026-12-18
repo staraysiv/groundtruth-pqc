@@ -1,4 +1,5 @@
 {
+  "corpus_sha256": "ca9219218a8eb61897131778ffb823b9cdd4e6b0632b9fc4fdd242944d7d4b68",
   "scanner": "regex-baseline",
   "version": "repo",
   "score": {
@@ -670,9 +671,9 @@
         "fp": 3,
         "misses": [],
         "false_positives": [
-          "SHA1@python/n02_log_string/main.py:7",
           "3DES@python/n02_log_string/main.py:7",
-          "EC@python/n02_log_string/main.py:7"
+          "EC@python/n02_log_string/main.py:7",
+          "SHA1@python/n02_log_string/main.py:7"
         ]
       },
       {
@@ -747,22 +748,34 @@
   },
   "findings": [
     {
-      "file": "python/w03_dispatch_table/main.py",
-      "line": 4,
+      "file": "python/a02_hashlib_alias/main.py",
+      "line": 5,
       "family": "md5",
       "raw_rule": "md5"
     },
     {
-      "file": "python/n04_docstring/main.py",
-      "line": 2,
-      "family": "3DES",
-      "raw_rule": "des"
+      "file": "python/a03_renamed_import/main.py",
+      "line": 1,
+      "family": "sha1",
+      "raw_rule": "sha1"
     },
     {
-      "file": "python/d19_ssl_ecdh_curve/main.py",
+      "file": "python/a07_function_alias/main.py",
+      "line": 3,
+      "family": "sha1",
+      "raw_rule": "sha1"
+    },
+    {
+      "file": "python/c01_env_default/main.py",
       "line": 4,
-      "family": "prime256v1",
-      "raw_rule": "ecc"
+      "family": "sha1",
+      "raw_rule": "sha1"
+    },
+    {
+      "file": "python/c04_cli_default/main.py",
+      "line": 5,
+      "family": "md5",
+      "raw_rule": "md5"
     },
     {
       "file": "python/d01_rsa_keygen/main.py",
@@ -771,10 +784,34 @@
       "raw_rule": "rsa"
     },
     {
-      "file": "python/w01_hashlib_new/main.py",
-      "line": 5,
-      "family": "md5",
-      "raw_rule": "md5"
+      "file": "python/d02_ec_keygen/main.py",
+      "line": 3,
+      "family": "SECP256R1",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "python/d03_ed25519/main.py",
+      "line": 1,
+      "family": "ed25519",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "python/d03_ed25519/main.py",
+      "line": 3,
+      "family": "ed25519",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "python/d04_x25519/main.py",
+      "line": 1,
+      "family": "x25519",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "python/d04_x25519/main.py",
+      "line": 3,
+      "family": "x25519",
+      "raw_rule": "ecc"
     },
     {
       "file": "python/d05_md5/main.py",
@@ -789,16 +826,34 @@
       "raw_rule": "sha1"
     },
     {
-      "file": "python/a07_function_alias/main.py",
+      "file": "python/d08_dh_params/main.py",
       "line": 3,
-      "family": "sha1",
-      "raw_rule": "sha1"
+      "family": "dh.generate_parameters",
+      "raw_rule": "dh"
     },
     {
-      "file": "python/c04_cli_default/main.py",
+      "file": "python/d11_triple_des/main.py",
       "line": 5,
-      "family": "md5",
-      "raw_rule": "md5"
+      "family": "TripleDES",
+      "raw_rule": "des"
+    },
+    {
+      "file": "python/d19_ssl_ecdh_curve/main.py",
+      "line": 4,
+      "family": "prime256v1",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "python/d21_pycryptodome_rsa/main.py",
+      "line": 1,
+      "family": "RSA",
+      "raw_rule": "rsa"
+    },
+    {
+      "file": "python/d21_pycryptodome_rsa/main.py",
+      "line": 3,
+      "family": "RSA",
+      "raw_rule": "rsa"
     },
     {
       "file": "python/d23_pycryptodome_md5/main.py",
@@ -813,28 +868,10 @@
       "raw_rule": "md5"
     },
     {
-      "file": "python/n02_log_string/main.py",
-      "line": 7,
-      "family": "SHA1",
-      "raw_rule": "sha1"
-    },
-    {
-      "file": "python/n02_log_string/main.py",
-      "line": 7,
-      "family": "3DES",
-      "raw_rule": "des"
-    },
-    {
-      "file": "python/n02_log_string/main.py",
-      "line": 7,
-      "family": "ECDSA",
+      "file": "python/d26_pycryptodome_ecc/main.py",
+      "line": 3,
+      "family": "P-256",
       "raw_rule": "ecc"
-    },
-    {
-      "file": "python/w05_class_field/main.py",
-      "line": 12,
-      "family": "md5",
-      "raw_rule": "md5"
     },
     {
       "file": "python/n01_comment/main.py",
@@ -855,40 +892,34 @@
       "raw_rule": "ecc"
     },
     {
-      "file": "python/w04_helper_module/main.py",
-      "line": 3,
-      "family": "sha1",
+      "file": "python/n02_log_string/main.py",
+      "line": 7,
+      "family": "3DES",
+      "raw_rule": "des"
+    },
+    {
+      "file": "python/n02_log_string/main.py",
+      "line": 7,
+      "family": "ECDSA",
+      "raw_rule": "ecc"
+    },
+    {
+      "file": "python/n02_log_string/main.py",
+      "line": 7,
+      "family": "SHA1",
       "raw_rule": "sha1"
     },
     {
-      "file": "python/d21_pycryptodome_rsa/main.py",
-      "line": 1,
-      "family": "RSA",
-      "raw_rule": "rsa"
+      "file": "python/n04_docstring/main.py",
+      "line": 2,
+      "family": "3DES",
+      "raw_rule": "des"
     },
     {
-      "file": "python/d21_pycryptodome_rsa/main.py",
-      "line": 3,
-      "family": "RSA",
-      "raw_rule": "rsa"
-    },
-    {
-      "file": "python/d02_ec_keygen/main.py",
-      "line": 3,
-      "family": "SECP256R1",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "python/d04_x25519/main.py",
-      "line": 1,
-      "family": "x25519",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "python/d04_x25519/main.py",
-      "line": 3,
-      "family": "x25519",
-      "raw_rule": "ecc"
+      "file": "python/w01_hashlib_new/main.py",
+      "line": 5,
+      "family": "md5",
+      "raw_rule": "md5"
     },
     {
       "file": "python/w02_getattr/main.py",
@@ -897,50 +928,20 @@
       "raw_rule": "sha1"
     },
     {
-      "file": "python/d11_triple_des/main.py",
-      "line": 5,
-      "family": "TripleDES",
-      "raw_rule": "des"
-    },
-    {
-      "file": "python/d26_pycryptodome_ecc/main.py",
-      "line": 3,
-      "family": "P-256",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "python/c01_env_default/main.py",
+      "file": "python/w03_dispatch_table/main.py",
       "line": 4,
+      "family": "md5",
+      "raw_rule": "md5"
+    },
+    {
+      "file": "python/w04_helper_module/main.py",
+      "line": 3,
       "family": "sha1",
       "raw_rule": "sha1"
     },
     {
-      "file": "python/d03_ed25519/main.py",
-      "line": 1,
-      "family": "ed25519",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "python/d03_ed25519/main.py",
-      "line": 3,
-      "family": "ed25519",
-      "raw_rule": "ecc"
-    },
-    {
-      "file": "python/d08_dh_params/main.py",
-      "line": 3,
-      "family": "dh.generate_parameters",
-      "raw_rule": "dh"
-    },
-    {
-      "file": "python/a03_renamed_import/main.py",
-      "line": 1,
-      "family": "sha1",
-      "raw_rule": "sha1"
-    },
-    {
-      "file": "python/a02_hashlib_alias/main.py",
-      "line": 5,
+      "file": "python/w05_class_field/main.py",
+      "line": 12,
       "family": "md5",
       "raw_rule": "md5"
     },
