@@ -1,9 +1,11 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { App } from "./App";
 import { MAX_UPLOAD } from "./api";
 import { clearCache, parseHash, pct } from "./lib";
 import { readUpload } from "./pages/Score";
+import { searchHits } from "./search";
+import { sortRows, toCsv, type Column } from "./table";
 
 const OVERVIEW = {
   languages: [{ lang: "python", label: "Python", cases: 2, assets: 2 }, { lang: "go", label: "Go", cases: 1, assets: 1 }],
@@ -58,9 +60,12 @@ test("uploads are checked before sending", async () => {
 test("the overview shows each scanner and language", async () => {
   serve({ "/api/overview": OVERVIEW });
   await open("#/");
-  expect(await screen.findByText("Scanner A")).toBeTruthy();
-  expect(screen.getByText("50%").className).toContain("best");
+  const table = within(await screen.findByRole("table"));
+  expect(table.getByText("Scanner A")).toBeTruthy();
+  expect(table.getByText("50%").className).toContain("best");
+  expect(screen.getByRole("img", { name: /Python: Scanner A leads with 50% F1/ })).toBeTruthy();
   expect(document.title).toBe("Overview · groundtruth-pqc");
+  expect(screen.getByRole("navigation", { name: "Breadcrumb" }).textContent).toBe("Overview");
 });
 
 test("a bad link says so instead of breaking", async () => {
@@ -77,7 +82,7 @@ test("a stopped server gets a way to try again", async () => {
   expect(await screen.findByText(/Can't reach the app/)).toBeTruthy();
   serve({ "/api/overview": OVERVIEW });
   fireEvent.click(screen.getByText("Try again"));
-  expect(await screen.findByText("Scanner A")).toBeTruthy();
+  expect(within(await screen.findByRole("table")).getByText("Scanner A")).toBeTruthy();
 });
 
 test("the case list filters as you type", async () => {
@@ -91,4 +96,31 @@ test("the case list filters as you type", async () => {
   expect(window.location.hash).toBe("#/cases/python?q=mlkem");
   fireEvent.change(screen.getByLabelText("Filter by case name or algorithm"), { target: { value: "zzz" } });
   expect(screen.getByText(/No cases match/)).toBeTruthy();
+});
+
+type R = { name: string; v: number | null };
+const COLS: Column<R>[] = [
+  { key: "name", header: "Name", sort: (r) => r.name, cell: (r) => r.name },
+  { key: "v", header: "Value", numeric: true, sort: (r) => r.v, cell: (r) => r.v },
+];
+
+test("sorting keeps missing values last and is stable", () => {
+  const rows: R[] = [{ name: "b", v: 2 }, { name: "a", v: null }, { name: "c", v: 2 }, { name: "d10", v: 1 }, { name: "d9", v: 3 }];
+  expect(sortRows(rows, COLS, { key: "v", dir: "desc" }).map((r) => r.name)).toEqual(["d9", "b", "c", "d10", "a"]);
+  expect(sortRows(rows, COLS, { key: "v", dir: "asc" }).map((r) => r.name)).toEqual(["d10", "b", "c", "d9", "a"]);
+  expect(sortRows(rows, COLS, { key: "name", dir: "asc" }).map((r) => r.name)).toEqual(["a", "b", "c", "d9", "d10"]);
+});
+
+test("CSV quotes what it must and defuses spreadsheet formulas", () => {
+  const csv = toCsv([{ name: '=HYPERLINK("x")', v: -1 }, { name: "a, b", v: null }, { name: "@SUM(A1)", v: 3 }], COLS);
+  expect(csv).toBe('Name,Value\r\n"\'=HYPERLINK(""x"")",-1\r\n"a, b",\r\n\'@SUM(A1),3\r\n');
+});
+
+test("global search finds scanners, algorithms by language, and cases", () => {
+  const cases = { python: CASES, go: [{ id: "d05_ml_kem_go", category: "direct", families: ["ML-KEM"], found_by: [] }] };
+  const hits = searchHits("mlkem", OVERVIEW as never, cases);
+  expect(hits.map((h) => h.label)).toEqual(["ML-KEM in Python", "ML-KEM in Go", "d02_ml_kem", "d05_ml_kem_go"]);
+  expect(hits[1]!.href).toBe("#/cases/go?q=ML-KEM");
+  expect(searchHits("scanner a", OVERVIEW as never, {})[0]).toMatchObject({ group: "Scanners", href: "#/board/python" });
+  expect(searchHits("   ", OVERVIEW as never, cases)).toEqual([]);
 });

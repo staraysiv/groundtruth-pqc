@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useOverview } from "../App";
 import { api, AppError, MAX_UPLOAD, notFound, type ScoreResult } from "../api";
-import { Heading, LinkRow, Table } from "../components";
+import { PageHeader } from "../components";
+import { DataTable, type Column } from "../table";
+import type { ScoreCase } from "../api";
 import { enc, num, pct } from "../lib";
 
 type State =
@@ -81,11 +83,10 @@ export function ScorePage({ args }: { args: string[] }) {
   const busy = state.kind === "busy";
   return (
     <>
-      <Heading title="Score your scanner" />
-      <p className="lead">
-        Run any crypto scanner on the <code>corpus/</code> folder (or one language inside it), then drop its CycloneDX CBOM or
-        SARIF file here. It's scored against the same answer key as the leaderboard, on this machine: nothing is uploaded anywhere.
-      </p>
+      <PageHeader title="Score your scanner"
+        subtitle={<>Run any crypto scanner on the <code>corpus/</code> folder (or one language inside it), then drop its CycloneDX CBOM or
+          SARIF file here. It's scored against the same answer key as the leaderboard, on this machine: nothing is uploaded anywhere.</>} />
+      <section className="panel">
       <div className="row">
         <label>Language{" "}
           <select value={lang} disabled={busy} onChange={(e) => { setLang(e.target.value); if (last.current) run(last.current.blob, last.current.label, "", e.target.value); }}>
@@ -101,6 +102,7 @@ export function ScorePage({ args }: { args: string[] }) {
           onChange={(e) => { take(e.target.files); e.target.value = ""; }} />
         <b>Drop a CBOM or SARIF file</b><br />or click to choose one (up to 64 MB)
       </label>
+      </section>
       <div ref={live} className="sr" aria-live="polite" />
       {state.kind === "busy" && <p className="dim">Scoring {state.label}…</p>}
       {state.kind === "error" && <div className="notice" role="alert"><p className="flush">{state.message}</p></div>}
@@ -108,6 +110,14 @@ export function ScorePage({ args }: { args: string[] }) {
     </>
   );
 }
+
+const CASE_COLUMNS: Column<ScoreCase>[] = [
+  { key: "case", header: "Case", rowHeader: true, sort: (c) => c.case, cell: (c) => c.case },
+  { key: "category", header: "Category", sort: (c) => c.category, cell: (c) => <span className="dim">{c.category}</span> },
+  { key: "tp", header: "Found", numeric: true, sort: (c) => c.tp, cell: (c) => c.tp || "" },
+  { key: "fn", header: "Missed", numeric: true, sort: (c) => c.fn, cell: (c) => c.fn ? <span className="miss">{c.fn}</span> : "" },
+  { key: "fp", header: "False alarms", numeric: true, sort: (c) => c.fp, cell: (c) => c.fp ? <span className="miss">{c.fp}</span> : "" },
+];
 
 function Result({ r, label, note }: { r: ScoreResult; label: string; note: string }) {
   const ov = useOverview();
@@ -130,18 +140,9 @@ function Result({ r, label, note }: { r: ScoreResult; label: string; note: strin
               <div className="card"><b>{pct(o.recall)}</b><small>recall: {num(o.tp)} of {num(o.tp) + num(o.fn)} assets</small></div>
             </div>
             {x.unclassified > 0 && <p className="legend">{num(x.unclassified)} findings name something the scorer can't map to an algorithm; they count as neither right nor wrong.</p>}
-            <Table caption={`${L.label} result by case`} empty="No findings in this language's cases."
-              head={<><th scope="col">Case</th><th scope="col">Category</th><th scope="col" className="n">Found</th><th scope="col" className="n">Missed</th><th scope="col" className="n">False alarms</th></>}>
-              {(x.cases ?? []).map((c) => {
-                const href = `#/case/${enc(lang)}/${enc(c.case)}`;
-                return (
-                  <LinkRow key={c.case} href={href}>
-                    <td><a className="go" href={href}>{c.case}</a></td><td className="dim">{c.category}</td>
-                    <td className="n">{c.tp || ""}</td><td className="n">{c.fn || ""}</td><td className="n">{c.fp || ""}</td>
-                  </LinkRow>
-                );
-              })}
-            </Table>
+            <DataTable rows={x.cases ?? []} columns={CASE_COLUMNS} rowKey={(c) => c.case} caption={`${L.label} result by case`}
+              exportName={`groundtruth-pqc-score-${lang}-${label.replace(/\.[^.]*$/, "")}`} href={(c) => `#/case/${enc(lang)}/${enc(c.case)}`}
+              initialSort={{ key: "fn", dir: "desc" }} empty="No findings in this language's cases." />
           </section>
         );
       })}

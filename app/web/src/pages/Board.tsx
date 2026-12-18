@@ -1,9 +1,11 @@
 import { useLanguage, useOverview } from "../App";
-import { notFound } from "../api";
-import { Bar, Heading, LinkRow, Pill, Table } from "../components";
+import { notFound, type BoardRow } from "../api";
+import { Bar, PageHeader, Pill } from "../components";
 import { enc, num, pct } from "../lib";
+import { DataTable, type Column } from "../table";
 
 const CATS = ["direct", "alias", "wrapper", "runtime-config"];
+const round = (x: number | null | undefined) => (x == null ? "" : Math.round(x * 1000) / 10);
 
 export function BoardPage({ args }: { args: string[] }) {
   const [lang, ...rest] = args;
@@ -11,36 +13,27 @@ export function BoardPage({ args }: { args: string[] }) {
   const ov = useOverview();
   const l = useLanguage(lang);
   const rows = ov.leaderboards[l.lang] ?? [];
+  const columns: Column<BoardRow>[] = [
+    { key: "name", header: "Scanner", rowHeader: true, sort: (r) => r.name, cell: (r) => r.name },
+    { key: "version", header: "Version", sort: (r) => r.version, cell: (r) => <span className="dim">{r.version}</span> },
+    { key: "precision", header: "Precision", numeric: true, sort: (r) => r.overall?.precision, csv: (r) => round(r.overall?.precision), cell: (r) => pct(r.overall?.precision) },
+    { key: "recall", header: "Recall", numeric: true, sort: (r) => r.overall?.recall, csv: (r) => round(r.overall?.recall), cell: (r) => pct(r.overall?.recall) },
+    { key: "f1", header: "F1", numeric: true, sort: (r) => r.overall?.f1, csv: (r) => round(r.overall?.f1),
+      cell: (r) => <><b>{pct(r.overall?.f1)}</b><Bar value={num(r.overall?.f1)} max={1} width={56} /></> },
+    ...CATS.map((c): Column<BoardRow> => ({ key: c, header: `Recall: ${c}`, numeric: true, sort: (r) => r.categories?.[c], csv: (r) => round(r.categories?.[c]), cell: (r) => pct(r.categories?.[c]) })),
+    { key: "neg", header: "False alarms on negatives", numeric: true, sort: (r) => num(r.negative_fp), cell: (r) => num(r.negative_fp) },
+    { key: "cbom", header: "CBOM", sort: (r) => (r.cbom == null ? null : r.cbom.valid ? "valid" : "invalid"), csv: (r) => (r.cbom == null ? "none" : r.cbom.valid ? "valid" : `${num(r.cbom.errors)} errors`),
+      cell: (r) => r.cbom == null ? <span className="dim">none</span> : r.cbom.valid ? <Pill kind="good">Valid</Pill> : <Pill kind="bad">{num(r.cbom.errors)} errors</Pill> },
+  ];
   return (
     <>
-      <Heading title={`${l.label} leaderboard`} />
-      <p className="lead">{num(l.cases)} cases, {num(l.assets)} labelled assets. Category columns are recall. Pick a scanner to see its cases.</p>
-      <div className="row" role="group" aria-label="Language">
-        {ov.languages.map((x) => <a key={x.lang} className="pill" href={`#/board/${enc(x.lang)}`} aria-current={x.lang === l.lang ? "page" : undefined}>{x.label}</a>)}
-      </div>
-      <Table caption={`${l.label} leaderboard`} empty="No scanner has results for this language yet."
-        head={<>
-          <th scope="col">Scanner</th><th scope="col">Version</th>
-          <th scope="col" className="n">Precision</th><th scope="col" className="n">Recall</th><th scope="col" className="n">F1</th>
-          {CATS.map((c) => <th key={c} scope="col" className="n">{c}</th>)}
-          <th scope="col" className="n">False alarms on negatives</th><th scope="col">CBOM</th>
-        </>}>
-        {rows.map((r) => {
-          const href = `#/cases/${enc(l.lang)}?s=${enc(r.scanner)}`;
-          return (
-            <LinkRow key={r.scanner} href={href}>
-              <td><a className="go" href={href}>{r.name}</a></td>
-              <td className="dim">{r.version}</td>
-              <td className="n">{pct(r.overall?.precision)}</td>
-              <td className="n">{pct(r.overall?.recall)}</td>
-              <td className="n"><b>{pct(r.overall?.f1)}</b><Bar value={num(r.overall?.f1)} max={1} width={60} /></td>
-              {CATS.map((c) => <td key={c} className="n">{pct(r.categories?.[c])}</td>)}
-              <td className="n">{num(r.negative_fp)}</td>
-              <td>{r.cbom == null ? <span className="dim">none</span> : r.cbom.valid ? <Pill kind="good">valid</Pill> : <Pill kind="bad">{num(r.cbom.errors)} errors</Pill>}</td>
-            </LinkRow>
-          );
-        })}
-      </Table>
+      <PageHeader title={`${l.label} leaderboard`}
+        subtitle={<>{num(l.cases)} cases, {num(l.assets)} labelled assets. Recall columns show how much of each kind of crypto the scanner found. Pick a scanner to see its cases.</>} />
+      <section className="panel flush">
+        <DataTable rows={rows} columns={columns} rowKey={(r) => r.scanner} caption={`${l.label} leaderboard`} exportName={`groundtruth-pqc-${l.lang}-leaderboard`}
+          href={(r) => `#/cases/${enc(l.lang)}?s=${enc(r.scanner)}`} initialSort={{ key: "f1", dir: "desc" }} maxHeight={false}
+          empty="No scanner has results for this language yet." />
+      </section>
     </>
   );
 }

@@ -4,8 +4,11 @@ import type { Load } from "./lib";
 
 let lastFocused = "";
 
-/** The page's heading: names the browser tab, and takes focus when a new page opens so screen readers announce it. */
-export function Heading({ title, children }: { title: string; children?: ReactNode }) {
+/** The page's header: title, a line of context and the page's actions. It names the browser tab, and its heading takes
+    focus when a new page opens so screen readers announce it. */
+export function PageHeader({ title, heading, subtitle, actions, tag }: {
+  title: string; heading?: ReactNode; subtitle?: ReactNode; actions?: ReactNode; tag?: ReactNode;
+}) {
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     document.title = `${title} · groundtruth-pqc`;
@@ -16,30 +19,20 @@ export function Heading({ title, children }: { title: string; children?: ReactNo
       ref.current?.focus({ preventScroll: true });
     }
   }, [title]);
-  return <h2 ref={ref} tabIndex={-1}>{children ?? title}</h2>;
-}
-
-export function Table({ caption, head, children, empty }: { caption: string; head: ReactNode; children: ReactNode[]; empty: string }) {
   return (
-    <div className="scroll">
-      <table>
-        <caption className="sr">{caption}</caption>
-        <thead><tr>{head}</tr></thead>
-        <tbody>{children.length ? children : <tr><td colSpan={20} className="dim">{empty}</td></tr>}</tbody>
-      </table>
+    <div className="page-header">
+      <div>
+        <h2 ref={ref} tabIndex={-1}>{heading ?? title}{tag && <> {tag}</>}</h2>
+        {subtitle && <p className="subtitle">{subtitle}</p>}
+      </div>
+      {actions && <div className="page-actions">{actions}</div>}
     </div>
   );
 }
 
-/** A table row that opens `href` when clicked anywhere; the link in its first cell serves keyboards and screen readers. */
-export function LinkRow({ href, children, ...rest }: { href: string; children: ReactNode; hidden?: boolean }) {
-  return (
-    <tr className="click" {...rest} onClick={(e) => {
-      const t = e.target as HTMLElement;
-      if (t.closest("a, button, input, select, label") || String(window.getSelection())) return;
-      window.location.hash = href;
-    }}>{children}</tr>
-  );
+export function Stat({ value, label, href }: { value: ReactNode; label: ReactNode; href?: string }) {
+  const body = <><b>{value}</b><small>{label}</small></>;
+  return href ? <a className="stat" href={href}>{body}</a> : <div className="stat">{body}</div>;
 }
 
 export function Notice({ error, onRetry }: { error: unknown; onRetry?: () => void }) {

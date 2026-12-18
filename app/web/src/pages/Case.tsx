@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLanguage, useOverview } from "../App";
 import { api, AppError, notFound, type Asset, type CaseDetail, type Finding, type ScannerOnCase } from "../api";
-import { Heading, Loaded, Pill } from "../components";
+import { Loaded, PageHeader, Pill } from "../components";
 import { enc, num, useLoad } from "../lib";
 
 export function CasePage({ args, q }: { args: string[]; q: URLSearchParams }) {
@@ -46,13 +46,11 @@ function CaseView({ d, label, scanner }: { d: CaseDetail; label: string; scanner
 
   return (
     <>
-      <div className="row"><a href={`#/cases/${enc(d.lang)}${sel ? "?s=" + enc(sel) : ""}`}>← {label} cases</a></div>
-      <Heading title={d.id}>{d.id} <Pill>{d.category}</Pill></Heading>
-      <p className="lead">
-        {required.length ? required.map((a, i) => (
-          <span key={i}>{i > 0 && "; "}<b>{a.family}</b> ({a.primitive}){a.note && ` — ${a.note}`}</span>
+      <PageHeader title={d.id} tag={<Pill>{d.category}</Pill>}
+        subtitle={required.length ? required.map((a, i) => (
+          <span key={i}>{i > 0 && "; "}<b>{a.family}</b> ({a.primitive}){a.note && `: ${a.note}`}</span>
         )) : "No crypto to find: any report here is a false alarm."}
-      </p>
+        actions={<a className="btn-secondary" href={`#/cases/${enc(d.lang)}${sel ? "?s=" + enc(sel) : ""}`}>All {label} cases</a>} />
       <div className="split">
         <nav className="side" aria-label="Scanners">
           {order.length ? order.map((k) => (
@@ -61,7 +59,7 @@ function CaseView({ d, label, scanner }: { d: CaseDetail; label: string; scanner
             </a>
           )) : <p className="dim pad">No scanner has results for this language.</p>}
         </nav>
-        <div>
+        <div className="panel flush code-panel">
           <div className="tabs" role="group" aria-label="Files">
             {files.map((f) => <button key={f} aria-pressed={f === file} onClick={() => setFile(f)}>{f}</button>)}
           </div>
@@ -83,7 +81,7 @@ function CaseView({ d, label, scanner }: { d: CaseDetail; label: string; scanner
               );
             })}
           </div>
-          <p className="legend">
+          <p className="legend pad">
             Highlighted lines are where the answer key places an asset. Tags show what <b>{s.name}</b> reported: green matched
             an asset, red is a false alarm, amber is a name the scorer can't map to an algorithm.
             {misses.length > 0 && ` Missed: ${misses.join(", ")}.`}

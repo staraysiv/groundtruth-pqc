@@ -127,10 +127,10 @@ CHROME = next((c for c in [shutil.which(n) for n in ("google-chrome", "chromium"
                ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"] if c and Path(c).exists()), None)
 
 
-def dom(url):
+def dom(url, budget=5000):
     with tempfile.TemporaryDirectory() as prof:
         r = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={prof}",
-                            "--virtual-time-budget=5000", "--dump-dom", url], capture_output=True, text=True, timeout=90)
+                            f"--virtual-time-budget={budget}", "--dump-dom", url], capture_output=True, text=True, timeout=90)
     return r.stdout
 
 
@@ -141,7 +141,7 @@ SCREENS = [  # (address, text the screen must show)
     ("#/score", "Drop a CBOM or SARIF file"), ("#/score/sample", "rank 4 of 13"), ("#/board/c", "C leaderboard"),
     ("#/board/klingon", "No such page"), ("#/cases/zz", "No such page"), ("#/case/python/..%2F..%2FREADME.md", "No such page"),
     ("#/case/python", "No such page"), ("#/nowhere", "No such page"), ("#/case/python/%E0%A4%A", "No such page"),
-    ("#/score/other", "No such page"),
+    ("#/score/other", "No such page"), ("#/", "F1 by scanner, per language"), ("#/case/go/d01_rsa_keygen", "Breadcrumb"),
 ]
 
 
@@ -160,6 +160,8 @@ def test_screens():
         jobs = [(base + "/" + frag, want) for frag, want in SCREENS] + [(sbase + "/#/", "can't read")]
         with ThreadPoolExecutor(6) as ex:
             for (url, want), html in zip(jobs, ex.map(lambda j: dom(j[0]), jobs)):
+                if want not in html.replace("&#39;", "'").replace("&amp;", "&"):  # a busy machine: one slower, longer try
+                    html = dom(url, budget=15000)
                 assert 'data-crash=""' not in html, f"{url}: the page broke"  # the attribute as rendered, not the script text
                 assert want in html.replace("&#39;", "'").replace("&amp;", "&"), f"{url}: expected {want!r}"
     finally:

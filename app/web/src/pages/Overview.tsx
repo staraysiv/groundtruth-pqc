@@ -1,56 +1,54 @@
+import { useMemo } from "react";
 import { useOverview } from "../App";
-import { Heading, Table } from "../components";
+import { F1Chart } from "../chart";
+import { PageHeader, Stat } from "../components";
 import { enc, num, pct } from "../lib";
+import { DataTable, type Column } from "../table";
+
+interface Row { scanner: string; name: string; f1: Record<string, number | null | undefined>; cc: number | undefined; sum: number }
 
 export function OverviewPage() {
   const ov = useOverview();
   const langs = ov.languages, cc = ov.crosscheck;
-  const f1: Record<string, Record<string, number | null | undefined>> = {};
-  for (const l of langs) for (const r of ov.leaderboards[l.lang] ?? []) (f1[r.scanner] ??= {})[l.lang] = r.overall?.f1;
-  const best = Object.fromEntries(langs.map((l) => [l.lang, Math.max(0, ...(ov.leaderboards[l.lang] ?? []).map((r) => num(r.overall?.f1)))]));
-  const ccBest = Math.max(0, ...Object.values(cc.hits));
-  const sum = (sc: string) => langs.reduce((s, l) => s + num(f1[sc]?.[l.lang]), 0);
-  const order = Object.keys(f1).sort((a, b) => sum(b) - sum(a) || a.localeCompare(b));
-  const showCc = cc.total > 0;
-  const total = langs.reduce((s, l) => s + num(l.cases), 0);
+  const rows = useMemo<Row[]>(() => {
+    const f1: Record<string, Record<string, number | null | undefined>> = {};
+    for (const l of langs) for (const r of ov.leaderboards[l.lang] ?? []) (f1[r.scanner] ??= {})[l.lang] = r.overall?.f1;
+    return Object.entries(f1).map(([scanner, v]) => ({
+      scanner, name: ov.names[scanner] ?? scanner, f1: v, cc: cc.hits[scanner], sum: langs.reduce((s, l) => s + num(v[l.lang]), 0),
+    }));
+  }, [ov, langs, cc]);
+  const best = Object.fromEntries(langs.map((l) => [l.lang, Math.max(0, ...rows.map((r) => num(r.f1[l.lang])))]));
+  const ccBest = Math.max(0, ...rows.map((r) => num(r.cc)));
+  const columns: Column<Row>[] = [
+    { key: "name", header: "Scanner", rowHeader: true, sort: (r) => r.name, cell: (r) => r.name },
+    ...langs.map((l): Column<Row> => ({
+      key: l.lang, header: `${l.label} F1`, numeric: true, sort: (r) => r.f1[l.lang], csv: (r) => r.f1[l.lang] == null ? "" : Math.round(num(r.f1[l.lang]) * 1000) / 10,
+      cell: (r) => r.f1[l.lang] == null ? <span className="dim" title="doesn't read this language">—</span>
+        : <span className={num(r.f1[l.lang]) > 0 && r.f1[l.lang] === best[l.lang] ? "best" : undefined}>{pct(r.f1[l.lang])}</span>,
+    })),
+    ...(cc.total > 0 ? [{ key: "cc", header: `CryptoAPI-Bench (of ${num(cc.total)})`, numeric: true, sort: (r: Row) => r.cc,
+      cell: (r: Row) => r.cc == null ? "—" : <span className={r.cc === ccBest && ccBest > 0 ? "best" : undefined}>{r.cc}</span> }] : []),
+    { key: "sum", header: "Sum of F1", numeric: true, sort: (r) => r.sum, csv: (r) => Math.round(r.sum * 1000) / 10, cell: (r) => <span className="dim">{Math.round(r.sum * 100)}</span> },
+  ];
+  const cases = langs.reduce((s, l) => s + num(l.cases), 0), assets = langs.reduce((s, l) => s + num(l.assets), 0);
   return (
     <>
-      <Heading title="Overview">How well do crypto scanners find the crypto?</Heading>
-      <p className="lead">
-        {total} labelled test programs, with every crypto asset in them listed by file and line. Each scanner below was run on
-        them and scored. Pick a language for its full leaderboard, or open <a href="#/cases/python">Cases</a> to see what each
-        scanner found, line by line.
-      </p>
-      <div className="cards">
-        {langs.map((l) => (
-          <a key={l.lang} className="card" href={`#/cases/${enc(l.lang)}`}>
-            <b>{num(l.cases)}</b><small>{l.label} cases, {num(l.assets)} assets</small>
-          </a>
-        ))}
+      <PageHeader title="Overview" heading="How well do crypto scanners find the crypto?"
+        subtitle={<>Every scanner was run on {cases} labelled test programs and scored against the answer key: each crypto asset, by file and line.</>} />
+      <div className="stats">
+        <Stat value={rows.length} label="scanners scored" />
+        <Stat value={cases} label={`test programs, ${assets} assets`} href="#/cases/python" />
+        {langs.map((l) => <Stat key={l.lang} value={num(l.cases)} label={`${l.label} cases`} href={`#/cases/${enc(l.lang)}`} />)}
       </div>
-      <Table caption="F1 score of each scanner by language" empty="No results yet. Run python3 -m harness.run --lang all, then restart the app."
-        head={<>
-          <th scope="col">Scanner</th>
-          {langs.map((l) => <th key={l.lang} scope="col" className="n"><a href={`#/board/${enc(l.lang)}`}>{l.label} F1</a></th>)}
-          {showCc && <th scope="col" className="n">CryptoAPI-Bench ({num(cc.total)})</th>}
-        </>}>
-        {order.map((sc) => (
-          <tr key={sc}>
-            <th scope="row">{ov.names[sc] ?? sc}</th>
-            {langs.map((l) => {
-              const v = f1[sc]?.[l.lang];
-              return <td key={l.lang} className={`n ${v != null && v > 0 && v === best[l.lang] ? "best" : ""}`}>
-                {v == null ? <span className="dim" title="does not read this language">—</span> : pct(v)}
-              </td>;
-            })}
-            {showCc && <td className={`n ${cc.hits[sc] === ccBest && ccBest > 0 ? "best" : ""}`}>{cc.hits[sc] ?? "—"}</td>}
-          </tr>
-        ))}
-      </Table>
-      <p className="legend">
-        F1 balances precision (how many reports are right) and recall (how many assets are found). A dash means the scanner
-        doesn't read that language. The best in each column is highlighted.
-      </p>
+      <F1Chart ov={ov} />
+      <section className="panel" aria-labelledby="table-title">
+        <div className="panel-head">
+          <h3 id="table-title">All scores</h3>
+          <p>F1 balances precision (reports that are right) and recall (assets found). A dash means the scanner doesn't read that language; the best in each column is highlighted.</p>
+        </div>
+        <DataTable rows={rows} columns={columns} rowKey={(r) => r.scanner} caption="F1 score of each scanner by language" exportName="groundtruth-pqc-overview"
+          initialSort={{ key: "sum", dir: "desc" }} maxHeight={false} empty="No results yet. Run python3 -m harness.run --lang all, then restart the app." />
+      </section>
     </>
   );
 }
