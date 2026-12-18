@@ -241,7 +241,11 @@ def main(argv=None):
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args(argv)
-    srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    try:
+        srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    except OSError:  # port taken (often another copy of the app): let the OS pick a free one
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        print(f"port {a.port} is in use, so using {srv.server_address[1]} instead")
     url = f"http://127.0.0.1:{srv.server_address[1]}/"
     print(f"groundtruth-pqc app: {url}  (Ctrl+C to stop)")
     if not a.no_browser:
