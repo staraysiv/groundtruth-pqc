@@ -115,6 +115,25 @@ def test_baseline_regression():
     assert by_case["n01_comment"]["fp"] > 0         # but flags RSA in a comment
 
 
+def test_app_upload_matches_benchmark():
+    """Scoring an upload in the app gives the same counts as the stored benchmark run."""
+    import json
+    from app.__main__ import score_upload
+    stored = json.loads((ROOT / "results" / "python" / "pqblocks-scan.json").read_text())["score"]["overall"]
+    got = score_upload((ROOT / "app" / "sample-cbom.json").read_bytes())  # paths like ./d05_md5/main.py
+    assert {k: got["languages"]["python"]["overall"][k] for k in ("tp", "fp", "fn")} == \
+           {k: stored[k] for k in ("tp", "fp", "fn")}
+    for lang, prefix in (("go", "/home/ci/checkout/corpus/"), ("c", "file:///C:/work/corpus/"), ("java", "C:\\src\\corpus\\")):
+        r = json.loads((ROOT / "results" / lang / "regex-baseline.json").read_text())
+        sep = "\\" if "\\" in prefix else "/"
+        sarif = {"version": "2.1.0", "runs": [{"results": [
+            {"ruleId": f["family"], "locations": [{"physicalLocation": {
+                "artifactLocation": {"uri": prefix + f["file"].replace("/", sep)}, "region": {"startLine": f["line"]}}}]}
+            for f in r["findings"]]}]}
+        got = score_upload(json.dumps(sarif).encode())["languages"][lang]["overall"]
+        assert {k: got[k] for k in ("tp", "fp", "fn")} == {k: r["score"]["overall"][k] for k in ("tp", "fp", "fn")}, lang
+
+
 if __name__ == "__main__":
     for lang in LANGS:
         cs = check_answer_key(lang)

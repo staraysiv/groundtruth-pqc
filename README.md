@@ -7,7 +7,7 @@
 **The answer key for post-quantum cryptography scanners.**<br>
 An open, reproducible accuracy benchmark for tools that find crypto in source code and report it as a CycloneDX CBOM.
 
-![status](https://img.shields.io/badge/status-v0.18%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%20C%20%C2%B7%2013%20scanners-orange)
+![status](https://img.shields.io/badge/status-v0.19%20%C2%B7%20Python%20%C2%B7%20Java%20%C2%B7%20Go%20%C2%B7%20C%20%C2%B7%2013%20scanners-orange)
 ![scope](https://img.shields.io/badge/scope-source%20code%20crypto%20discovery-0a8c99)
 ![output](https://img.shields.io/badge/scores-CycloneDX%20CBOM-2ea44f)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
@@ -21,6 +21,27 @@ An open, reproducible accuracy benchmark for tools that find crypto in source co
 ---
 
 Post-quantum migration starts with an inventory, and more than 20 open-source scanners now promise one. They detect RSA and ECC, emit CBOMs, and score your "quantum readiness". **Nobody measures whether they're right.** groundtruth-pqc gives them an answer key and publishes the score.
+
+## Try it locally
+
+<img src="docs/demo.gif" alt="The groundtruth-pqc app: overview, leaderboard, cases, a case's source with what each scanner found, and scoring an uploaded CBOM" width="100%">
+
+The app runs on any machine with Python 3.10 or later (macOS, Linux, Windows): nothing to install, no packages, no network. (With `pip install jsonschema` it also checks an uploaded CBOM against the CycloneDX schema.)
+
+```bash
+git clone https://github.com/staraysiv/groundtruth-pqc.git
+cd groundtruth-pqc
+python3 -m app        # opens http://127.0.0.1:8765; --port to change it, --no-browser to skip opening
+```
+
+**How to use it**
+
+1. **Overview.** F1 for every scanner in every language, plus the cross-check. Click a language for its full leaderboard (precision, recall, recall per category, false alarms on negative cases, CBOM validity).
+2. **Cases.** All 296 test programs. Filter by language, category or algorithm; "Found by" shows how many scanners found each one.
+3. **A case.** Its source, with the answer key's lines shaded. Pick a scanner on the left to see what it reported on each line (green: matched an asset, red: false alarm, amber: a name that maps to no algorithm) and what it missed.
+4. **Score your scanner.** Run your scanner on `corpus/` (or `corpus/<lang>/`), save its CycloneDX CBOM or SARIF output, and drop the file on the page. You get precision, recall and F1, the rank it would take on the leaderboard, and the result for every case; click a case to see it. *Try a sample CBOM* shows the flow with PQBlocks cbom-scanner's output.
+
+Reported paths can be absolute, relative or `file://` URIs, from any operating system, as long as they contain the case folder; language is detected from them, or pick it. The app listens on 127.0.0.1 only, reads nothing outside the repository and sends nothing anywhere. Refresh the demo with `python3 app/record_demo.py` (needs Chrome and Pillow).
 
 ## What GROUND is
 
@@ -299,7 +320,7 @@ Full diagram and the reasoning behind each design decision: [docs/architecture.m
 ## Getting started
 
 <details open>
-<summary><b>Run the benchmark</b> (Python 3.10+; Docker for CBOMkit and cryptosweep; no local JDK needed; Go 1.27 and the OpenSSL 3.5, libsodium, wolfSSL, mbedTLS and liboqs headers only for the optional compile self-checks)</summary>
+<summary><b>Run the benchmark yourself</b> (Python 3.10+; Docker for CBOMkit and cryptosweep; no local JDK needed; Go 1.27 and the OpenSSL 3.5, libsodium, wolfSSL, mbedTLS and liboqs headers only for the optional compile self-checks)</summary>
 
 ```bash
 git clone https://github.com/staraysiv/groundtruth-pqc.git
@@ -332,7 +353,7 @@ CBOMkit, cryptosweep and Torvon run in Docker with `--network none`, at pinned v
 
 ## Status & roadmap
 
-groundtruth-pqc is at **v0.18**: 296 cases and 304 labelled assets across Python (pyca/cryptography, hashlib, PyCryptodome, PyNaCl, JWT libraries, liboqs), Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries), Go (standard library, `golang.org/x/crypto`) and C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS, liboqs, BoringSSL), a CryptoAPI-Bench cross-check, and thirteen scanners scored on the languages they read, with their CBOMs checked against the CycloneDX 1.6 schema. Every planned item is done; the git log records how each version grew the answer key.
+groundtruth-pqc is at **v0.19**: 296 cases and 304 labelled assets across Python (pyca/cryptography, hashlib, PyCryptodome, PyNaCl, JWT libraries, liboqs), Java (JCA, Bouncy Castle, Spring Security Crypto, JWT libraries), Go (standard library, `golang.org/x/crypto`) and C (OpenSSL 3.5, libsodium, wolfSSL, mbedTLS, liboqs, BoringSSL), a CryptoAPI-Bench cross-check, and thirteen scanners scored on the languages they read, with their CBOMs checked against the CycloneDX 1.6 schema, plus a local app to browse the results and score any scanner's CBOM or SARIF. Every planned item is done; the git log records how each version grew the answer key.
 
 Out of scope: TLS endpoint scanning, which [pqc-tls-benchmark-dataset](https://github.com/securagenai/pqc-tls-benchmark-dataset) already covers.
 

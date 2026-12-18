@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>groundtruth-pqc</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e4e4e0;
+  --accent: #2f5bd3; --good: #1f8a4c; --good-bg: #e3f4ea; --bad: #c2362b; --bad-bg: #fbe6e3;
+  --warn: #9a6a00; --warn-bg: #fbf0d4; --label-bg: #eef2fd; --code-bg: #fbfbfa;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151517; --panel: #1e1e21; --ink: #ececee; --muted: #9a9aa2; --line: #2e2e33;
+    --accent: #7c9cf5; --good: #5cc98a; --good-bg: #17301f; --bad: #f07a6f; --bad-bg: #3a1c19;
+    --warn: #e0b54d; --warn-bg: #33290f; --label-bg: #1e2640; --code-bg: #19191c; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+header { display: flex; align-items: center; gap: 28px; padding: 14px 28px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+header h1 { font-size: 17px; margin: 0; letter-spacing: .2px; }
+header h1 span { color: var(--muted); font-weight: 400; }
+nav a { color: var(--muted); text-decoration: none; margin-right: 18px; padding: 6px 0; border-bottom: 2px solid transparent; }
+nav a.on { color: var(--ink); border-color: var(--accent); }
+main { max-width: 1240px; margin: 0 auto; padding: 24px 28px 60px; }
+h2 { font-size: 20px; margin: 4px 0 6px; }
+p.lead { color: var(--muted); margin: 0 0 18px; max-width: 820px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.card b { font-size: 22px; display: block; }
+.card small { color: var(--muted); }
+table { border-collapse: collapse; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); font-weight: 600; background: var(--panel); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+tr.click { cursor: pointer; } tr.click:hover td { background: var(--label-bg); }
+.best { font-weight: 700; color: var(--accent); }
+.dim { color: var(--muted); }
+.bar { display: inline-block; height: 7px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-left: 8px; opacity: .7; }
+a { color: var(--accent); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+select, input[type=search], button { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+button { cursor: pointer; } button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; background: var(--label-bg); margin-right: 4px; }
+.pill.good { background: var(--good-bg); color: var(--good); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.split { display: grid; grid-template-columns: 290px 1fr; gap: 18px; align-items: start; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.side div { padding: 8px 12px; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+.side div > span:last-child { white-space: nowrap; }
+.side div:last-child { border-bottom: 0; } .side div.on { background: var(--label-bg); font-weight: 600; }
+.code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; overflow: auto; font: 13px/1.6 var(--mono); }
+.code .ln { display: flex; min-height: 21px; } .code .no { width: 46px; flex: none; text-align: right; padding-right: 12px; color: var(--muted); user-select: none; }
+.code .src { white-space: pre; flex: 1; padding-right: 12px; }
+.code .ann { display: flex; padding: 1px 0 5px; background: var(--label-bg); } .code .ann .pill { font-family: system-ui, sans-serif; }
+.code .ln.lab { background: var(--label-bg); }
+.tabs { margin: 0 0 8px; } .tabs button { margin-right: 6px; } .tabs button.on { border-color: var(--accent); color: var(--accent); }
+.legend { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+.drop { display: block; cursor: pointer; margin-bottom: 18px; border: 2px dashed var(--line); border-radius: 12px; padding: 30px; text-align: center; background: var(--panel); color: var(--muted); }
+.drop.over { border-color: var(--accent); color: var(--accent); }
+.big { display: flex; gap: 12px; margin: 18px 0; } .big .card { flex: 1; }
+.err { color: var(--bad); margin: 10px 0; }
+@media (max-width: 860px) { .cards { grid-template-columns: repeat(2, 1fr); } .split { grid-template-columns: 1fr; } header { flex-wrap: wrap; gap: 8px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>groundtruth-pqc <span>crypto inventory benchmark</span></h1>
+  <nav><a href="#/" data-nav="">Overview</a><a href="#/cases/python" data-nav="cases">Cases</a><a href="#/score" data-nav="score">Score your scanner</a></nav>
+</header>
+<main id="view">Loading…</main>
+<script>
+"use strict";
+const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content; };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const pct = (x) => x == null ? "—" : Math.round(x * 100) + "%";
+const api = (p) => fetch(p).then((r) => r.json());
+let OV = null;
+const view = document.getElementById("view");
+
+function route() {
+  const [path, qs] = location.hash.replace(/^#/, "").split("?");
+  const q = new URLSearchParams(qs || "");
+  const parts = path.split("/").filter(Boolean);
+  document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === (parts[0] === "case" ? "cases" : parts[0] === "board" ? "" : parts[0] || "")));
+  window.scrollTo(0, 0);
+  if (parts[0] === "board") return board(parts[1]);
+  if (parts[0] === "cases") return cases(parts[1] || "python", q);
+  if (parts[0] === "case") return caseView(parts[1], parts[2], q.get("s"));
+  if (parts[0] === "score") return scorePage(parts[1] === "sample");
+  return overview();
+}
+
+function overview() {
+  const langs = OV.languages, cc = OV.crosscheck;
+  const f1 = {}; langs.forEach((l) => OV.leaderboards[l.lang].forEach((r) => ((f1[r.scanner] ??= {})[l.lang] = r.overall.f1)));
+  const best = {}; langs.forEach((l) => best[l.lang] = Math.max(...OV.leaderboards[l.lang].map((r) => r.overall.f1 || 0)));
+  const ccBest = Math.max(...Object.values(cc.hits));
+  const order = Object.keys(f1).sort((a, b) => langs.reduce((s, l) => s + (f1[b][l.lang] || 0), 0) - langs.reduce((s, l) => s + (f1[a][l.lang] || 0), 0));
+  view.replaceChildren($(`
+    <h2>How well do crypto scanners find the crypto?</h2>
+    <p class="lead">${langs.reduce((s, l) => s + l.cases, 0)} labelled test programs, every crypto asset in them listed by file and line.
+      Each scanner below was run on them and scored. Click a language for its full leaderboard, or open <a href="#/cases/python">Cases</a> to see what each scanner found line by line.</p>
+    <div class="cards">${langs.map((l) => `<div class="card"><b>${l.cases}</b><small>${l.label} cases · ${l.assets} assets</small></div>`).join("")}</div>
+    <table><thead><tr><th>Scanner</th>${langs.map((l) => `<th class="n"><a href="#/board/${l.lang}">${l.label} F1</a></th>`).join("")}<th class="n">CryptoAPI-Bench (${cc.total})</th></tr></thead>
+    <tbody>${order.map((sc) => `<tr><td>${esc(OV.names[sc] || sc)}</td>${langs.map((l) => {
+      const v = f1[sc][l.lang]; return `<td class="n ${v === best[l.lang] ? "best" : ""}">${v == null ? '<span class="dim">—</span>' : pct(v)}</td>`; }).join("")}
+      <td class="n ${cc.hits[sc] === ccBest ? "best" : ""}">${cc.hits[sc] ?? "—"}</td></tr>`).join("")}</tbody></table>
+    <p class="legend">F1 balances precision (how many reports are right) and recall (how many assets are found). — means the scanner does not read that language. Bold is the best in each column.</p>`));
+}
+
+function board(lang) {
+  const l = OV.languages.find((x) => x.lang === lang); const rows = OV.leaderboards[lang];
+  const cats = ["direct", "alias", "wrapper", "runtime-config"];
+  view.replaceChildren($(`
+    <h2>${l.label} leaderboard</h2><p class="lead">${l.cases} cases, ${l.assets} labelled assets. Category columns are recall; click a scanner to see its cases.</p>
+    <div class="row">${OV.languages.map((x) => `<a class="pill" href="#/board/${x.lang}">${x.label}</a>`).join("")}</div>
+    <table><thead><tr><th>Scanner</th><th>Version</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th>${cats.map((c) => `<th class="n">${c}</th>`).join("")}<th class="n">Negative FPs</th><th>CBOM</th></tr></thead>
+    <tbody>${rows.map((r) => `<tr class="click" data-go="#/cases/${lang}?s=${r.scanner}"><td>${esc(r.name)}</td><td class="dim">${esc(r.version)}</td>
+      <td class="n">${pct(r.overall.precision)}</td><td class="n">${pct(r.overall.recall)}</td><td class="n"><b>${pct(r.overall.f1)}</b><span class="bar" style="width:${Math.round((r.overall.f1 || 0) * 60)}px"></span></td>
+      ${cats.map((c) => `<td class="n">${pct(r.categories[c])}</td>`).join("")}<td class="n">${r.negative_fp}</td>
+      <td>${r.cbom == null ? '<span class="dim">none</span>' : r.cbom.valid ? '<span class="pill good">valid</span>' : `<span class="pill bad">${r.cbom.errors} errors</span>`}</td></tr>`).join("")}</tbody></table>`));
+  view.querySelectorAll("[data-go]").forEach((tr) => tr.onclick = () => location.hash = tr.dataset.go);
+}
+
+async function cases(lang, q) {
+  const list = await api(`/api/cases?lang=${lang}`);
+  const sel = q.get("s") || "", cat = q.get("c") || "", text = (q.get("q") || "").toLowerCase();
+  const norm = (x) => x.toLowerCase().replace(/[-_\s]/g, "");
+  const scanners = OV.leaderboards[lang].map((r) => r.scanner);
+  const shown = list.filter((c) => (!cat || c.category === cat) && (!text || norm(c.id + c.families.join("")).includes(norm(text))));
+  const total = scanners.length;
+  view.replaceChildren($(`
+    <h2>Cases</h2><p class="lead">Every test program in the answer key. "Found by" counts the scanners that found at least one of its assets; negative cases have none to find.</p>
+    <div class="row">
+      <select id="lang">${OV.languages.map((l) => `<option value="${l.lang}" ${l.lang === lang ? "selected" : ""}>${l.label}</option>`).join("")}</select>
+      <select id="cat"><option value="">all categories</option>${["direct", "alias", "wrapper", "runtime-config", "negative"].map((c) => `<option ${c === cat ? "selected" : ""}>${c}</option>`).join("")}</select>
+      <input type="search" id="q" placeholder="filter by name or algorithm" value="${esc(text)}" size="28">
+      <select id="s"><option value="">open with scanner…</option>${scanners.map((s) => `<option value="${s}" ${s === sel ? "selected" : ""}>${esc(OV.names[s] || s)}</option>`).join("")}</select>
+      <span class="dim">${shown.length} of ${list.length}</span>
+    </div>
+    <table><thead><tr><th>Case</th><th>Category</th><th>Algorithms</th><th>Found by</th></tr></thead><tbody>
+    ${shown.map((c) => `<tr class="click" data-go="#/case/${lang}/${c.id}${sel ? "?s=" + sel : ""}"><td>${esc(c.id)}</td><td class="dim">${c.category}</td>
+      <td>${c.families.map((f) => `<span class="pill">${esc(f)}</span>`).join("") || '<span class="dim">none (negative)</span>'}</td>
+      <td>${c.category === "negative" ? '<span class="dim">—</span>' : `${c.found_by.length} of ${total}<span class="bar" style="width:${Math.round(c.found_by.length / total * 80)}px;${c.found_by.length ? "" : "background:var(--bad)"}"></span>`}</td></tr>`).join("")}
+    </tbody></table>`));
+  const go = () => location.hash = `#/cases/${view.querySelector("#lang").value}?` + new URLSearchParams({c: view.querySelector("#cat").value, q: view.querySelector("#q").value, s: view.querySelector("#s").value});
+  ["lang", "cat", "s"].forEach((id) => view.querySelector("#" + id).onchange = go);
+  view.querySelector("#q").onkeydown = (e) => { if (e.key === "Enter") go(); };
+  view.querySelectorAll("[data-go]").forEach((tr) => tr.onclick = () => location.hash = tr.dataset.go);
+}
+
+async function caseView(lang, id, sel) {
+  const d = await api(`/api/case?lang=${lang}&id=${encodeURIComponent(id)}`);
+  const order = OV.leaderboards[lang].map((r) => r.scanner);
+  sel = sel && d.scanners[sel] ? sel : order[0];
+  const files = Object.keys(d.files);
+  const s = d.scanners[sel];
+  const render = (file) => {
+    const lab = {}; d.assets.forEach((a) => a.at.filter(([f]) => f === file).forEach(([, ln]) => (lab[ln] ??= []).push(a)));
+    const fnd = {}; s.findings.filter((f) => f.file === file).forEach((f) => (fnd[f.line] ??= []).push(f));
+    return d.files[file].split("\n").map((src, i) => {
+      const n = i + 1, labs = lab[n] || [], fs = fnd[n] || [];
+      const tags = labs.map((a) => `<span class="pill" title="${esc(a.note)}">label ${esc(a.family)}${a.optional ? " (optional)" : ""}</span>`).join("")
+        + fs.map((f) => `<span class="pill ${f.status === "matched" ? "good" : f.status === "false alarm" ? "bad" : "warn"}" title="${esc(f.raw)}">${esc(f.family || f.raw)} · ${f.status}</span>`).join("");
+      const line = `<div class="ln ${labs.length ? "lab" : ""}"><span class="no">${n}</span><span class="src">${esc(src) || " "}</span></div>`;
+      return tags ? line + `<div class="ann"><span class="no"></span><span>${tags}</span></div>` : line;
+    }).join("");
+  };
+  view.replaceChildren($(`
+    <div class="row"><a href="#/cases/${lang}${sel ? "?s=" + sel : ""}">← ${esc(OV.languages.find((l) => l.lang === lang).label)} cases</a></div>
+    <h2>${esc(d.id)} <span class="pill">${d.category}</span></h2>
+    <p class="lead">${d.assets.filter((a) => !a.optional).map((a) => `<b>${esc(a.family)}</b> (${esc(a.primitive)})${a.note ? " — " + esc(a.note) : ""}`).join("; ") || "No crypto to find: any report here is a false alarm."}</p>
+    <div class="split">
+      <div class="side">${order.map((k) => { const x = d.scanners[k]; return `<div data-s="${k}" class="${k === sel ? "on" : ""}"><span>${esc(x.name)}</span><span>${
+        x.tp ? `<span class="pill good">${x.tp} found</span>` : ""}${x.fn ? `<span class="pill bad">${x.fn} missed</span>` : ""}${x.fp ? `<span class="pill warn">${x.fp} false</span>` : ""}${!x.tp && !x.fn && !x.fp ? '<span class="pill good">clean</span>' : ""}</span></div>`; }).join("")}</div>
+      <div><div class="tabs">${files.map((f, i) => `<button data-f="${esc(f)}" class="${i ? "" : "on"}">${esc(f)}</button>`).join("")}</div>
+        <div class="code" id="code">${render(files[0])}</div>
+        <p class="legend">Shaded lines are where the answer key places an asset. Tags show what <b>${esc(s.name)}</b> reported: green matched an asset, red is a false alarm, amber is a name the scorer can't map to an algorithm. ${s.misses.length ? "Missed: " + s.misses.map((m) => esc(m.split("@")[0])).join(", ") + "." : ""}</p></div>
+    </div>`));
+  view.querySelectorAll("[data-s]").forEach((el) => el.onclick = () => location.hash = `#/case/${lang}/${id}?s=${el.dataset.s}`);
+  view.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => {
+    view.querySelectorAll("[data-f]").forEach((x) => x.classList.toggle("on", x === b));
+    view.querySelector("#code").innerHTML = render(b.dataset.f);
+  });
+}
+
+function scorePage(sample) {
+  view.replaceChildren($(`
+    <h2>Score your scanner</h2>
+    <p class="lead">Run any crypto scanner on the <code>corpus/</code> folder (or one language inside it), then drop its CycloneDX CBOM or SARIF file here.
+      It is scored against the same answer key as the leaderboard, on this machine: nothing is uploaded anywhere.</p>
+    <div class="row"><label>Language <select id="lang"><option value="auto">detect from paths</option>${OV.languages.map((l) => `<option value="${l.lang}">${l.label}</option>`).join("")}</select></label>
+      <button id="sample">Try a sample CBOM</button><span class="dim">(PQBlocks cbom-scanner on the Python cases)</span></div>
+    <label class="drop" id="drop"><input type="file" id="file" accept=".json,.sarif,.cdx" hidden><b>Drop a CBOM or SARIF file</b><br>or click to choose one</label>
+    <div id="out"></div>`));
+  const out = view.querySelector("#out"), drop = view.querySelector("#drop");
+  const run = async (body, label) => {
+    out.replaceChildren($(`<p class="dim">Scoring ${esc(label)}…</p>`));
+    const r = await fetch(`/api/score?lang=${view.querySelector("#lang").value}`, {method: "POST", body});
+    const j = await r.json();
+    if (!r.ok) return out.replaceChildren($(`<p class="err">${esc(j.error)}</p>`));
+    out.replaceChildren($(`<p class="legend">${esc(label)}: ${j.format}, ${j.findings} findings${j.outside_corpus ? `, ${j.outside_corpus} outside the corpus` : ""}${!j.cbom ? "" : j.cbom.skipped ? " · CBOM schema check skipped (pip install jsonschema to add it)" : ` · CBOM ${j.cbom.valid ? "valid CycloneDX 1.6" : "invalid: " + j.cbom.errors + " schema errors"}`}</p>
+      ${Object.entries(j.languages).map(([lang, x]) => { const L = OV.languages.find((l) => l.lang === lang); return `
+      <h2>${L.label}</h2>
+      <div class="big"><div class="card"><b>${pct(x.overall.f1)}</b><small>F1 · rank ${x.rank} of ${x.of} with the leaderboard</small></div>
+        <div class="card"><b>${pct(x.overall.precision)}</b><small>precision · ${x.overall.tp} right, ${x.overall.fp} false alarms</small></div>
+        <div class="card"><b>${pct(x.overall.recall)}</b><small>recall · ${x.overall.tp} of ${x.overall.tp + x.overall.fn} assets</small></div></div>
+      <table><thead><tr><th>Case</th><th>Category</th><th class="n">Found</th><th class="n">Missed</th><th class="n">False alarms</th></tr></thead><tbody>
+      ${x.cases.map((c) => `<tr class="click" data-go="#/case/${lang}/${c.case}"><td>${esc(c.case)}</td><td class="dim">${c.category}</td><td class="n">${c.tp || ""}</td><td class="n">${c.fn || ""}</td><td class="n">${c.fp || ""}</td></tr>`).join("")}
+      </tbody></table>`; }).join("")}`));
+    out.querySelectorAll("[data-go]").forEach((tr) => tr.onclick = () => location.hash = tr.dataset.go);
+  };
+  view.querySelector("#file").onchange = (e) => e.target.files[0] && run(e.target.files[0], e.target.files[0].name);
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) run(f, f.name); };
+  const trySample = async () => run(await (await fetch("/api/sample")).blob(), "sample-cbom.json");
+  view.querySelector("#sample").onclick = trySample;
+  if (sample) trySample();
+}
+
+api("/api/overview").then((o) => { OV = o; window.onhashchange = route; route(); });
+</script>
+</body>
+</html>
