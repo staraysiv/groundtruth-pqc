@@ -1,0 +1,32 @@
+name: Dispute a label or a score
+description: A case's answer key, or a scanner's score on it, looks wrong.
+title: "Label: <case id>"
+labels: ["label dispute"]
+body:
+  - type: input
+    id: case
+    attributes:
+      label: Case
+      description: The case's language and id, as in the app's address or labels/<lang>.json.
+      placeholder: java/d21_bc_ed25519
+    validations:
+      required: true
+  - type: input
+    id: scanner
+    attributes:
+      label: Scanner and version
+      description: Leave empty if the dispute is about the answer key alone.
+      placeholder: CodeQL 2.27.7
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What looks wrong
+      description: Which asset or line, and what you think it should be.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: What your tool reported (paste the CBOM or SARIF fragment), or the library documentation that settles it.
+      render: text
