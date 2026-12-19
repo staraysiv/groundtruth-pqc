@@ -18,7 +18,7 @@ URL = "http://127.0.0.1:8765/"
 SCENES = [
     ("#/", "1  Start it with  python3 -m app : every scanner, scored per language"),
     ("#/board/java", "2  Leaderboards: sort any column, export to CSV"),
-    ("#/cases/c?q=mlkem", "3  Cases: filter the 296 test programs, here ML-KEM in C"),
+    ("#/cases/c?q=mlkem", "3  Cases: filter the 318 test programs, here ML-KEM in C"),
     ("#/case/java/d21_bc_ed25519?s=cbomkit", "4  Open a case: highlighted lines are the answer key, tags are what a scanner reported"),
     ("#/case/java/d21_bc_ed25519?s=codeql", "5  Switch scanners to compare: CodeQL misses this Bouncy Castle Ed25519"),
     ("#/history/c?s=codeql", "6  Score history: every scanner's F1 at each release of the benchmark"),
