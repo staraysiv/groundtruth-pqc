@@ -323,6 +323,7 @@ v0.24 has 318 cases and 326 labelled assets in four languages, 13 scanners score
 - **Test cases** are the most useful contribution, especially the hard ones: wrappers, aliases, crypto chosen at runtime, misleading names. Each case is a folder in `corpus/<lang>/` plus its entry in `labels/<lang>.json`; `python3 tests/test_bench.py` checks the labels.
 - **A new scanner** needs one adapter in `harness/adapters/`.
 - **If you maintain a scanner** and think a label or a score is wrong, open an issue with the case and what your tool reported.
+- **Security problems** in the scorer, the gate or the app: report them privately, as [SECURITY.md](SECURITY.md) says.
 
 ## License
 
