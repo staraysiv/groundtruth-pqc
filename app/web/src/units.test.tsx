@@ -207,4 +207,8 @@ test("the theme is light until the person picks dark, and the pick is remembered
   applyTheme("dark");  // storage blocked: the page still switches
   expect(document.documentElement.dataset.theme).toBe("dark");
   delete document.documentElement.dataset.theme;
+  vi.unstubAllGlobals();
+  history.replaceState(null, "", "/?theme=dark#/");  // the address wins over what was saved
+  expect(savedTheme()).toBe("dark");
+  history.replaceState(null, "", "/");
 });

@@ -70,6 +70,8 @@ export const isAppError = (e: unknown): e is AppError => e instanceof AppError;
 export type Theme = "light" | "dark";
 /** The theme the person picked last; light unless they chose dark. Storage can be blocked, so it never throws. */
 export function savedTheme(): Theme {
+  const asked = new URLSearchParams(location.search).get("theme");  // ?theme=dark opens the page dark, as the demo recorder does
+  if (asked === "dark" || asked === "light") return asked;
   try { return localStorage.getItem("theme") === "dark" ? "dark" : "light"; } catch { return "light"; }
 }
 export function applyTheme(t: Theme) {

@@ -26,6 +26,7 @@ SCENES = [
     ("#/history/c?s=codeql", "7  Each drop says why: a bigger answer key, a new scanner, or your own commit", 700),
     ("#/score", "8  Score your own scanner: drop its CycloneDX CBOM or SARIF file"),
     ("#/score/sample", "9  Get precision, recall, F1 and its leaderboard rank, case by case"),
+    ("?theme=dark#/board/java", "10  Or the dark theme: one switch in the top bar"),
 ]  # an optional third value scrolls the page content down by that many pixels; sidebar and top bar stay put
 SIZE, OUT_W, HOLD_S, FADE_FRAMES, FPS = (1280, 800), 960, 3.2, 3, 10
 SIDEBAR, TOPBAR = 240, 52  # the app's sticky chrome at this width, kept in place for scrolled scenes
@@ -89,7 +90,7 @@ def main():
         sys.exit("needs Google Chrome or Chromium")
     with tempfile.TemporaryDirectory() as t:
         frames = [caption(img, scene[1]) for img, scene in zip(capture(chrome, Path(t)), SCENES)]
-    frames.insert(0, grid(frames))
+    frames.insert(0, grid(frames[:9]))  # the light screens; the dark one follows on its own
     seq, durations = [], []
     for i, f in enumerate(frames):
         seq.append(f)
