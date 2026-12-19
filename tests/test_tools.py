@@ -286,6 +286,11 @@ def test_record_demo():
     img = rd.caption(Image.new("RGB", rd.SIZE, "white"), "1  hello")
     assert img.size == (rd.OUT_W, round(rd.SIZE[1] * rd.OUT_W / rd.SIZE[0]))
     assert img.getpixel((5, img.height - 5))[2] < 60 and img.getpixel((5, 5)) == (255, 255, 255)  # dark caption band at the foot
+    tiles = [Image.new("RGB", img.size, c) for c in ("red", "green", "blue", "white")]
+    g = rd.grid(tiles)
+    assert g.size == img.size and g.getpixel((5, 5)) == (255, 0, 0)                 # first scene top left
+    assert g.getpixel((img.width - 5, img.height - 5)) == (1, 30, 65)                # unused cell stays navy
+    assert g.getpixel((5, img.height // 2 + 10)) == (255, 255, 255)                  # fourth scene starts row two
     calls = []
     def shot(chrome, tmp, name, frag, height):
         calls.append((name, frag, height))

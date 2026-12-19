@@ -1,4 +1,5 @@
-"""Records docs/demo.gif: each app screen captured by headless Chrome, captioned and cross-faded.
+"""Records docs/demo.gif: each app screen captured by headless Chrome, captioned, shown first all together as a
+3 x 3 grid, then one by one, cross-faded.
 
     python3 -m app --no-browser &      # the app must be running
     python3 app/record_demo.py         # needs Google Chrome (or Chromium) and Pillow
@@ -71,16 +72,28 @@ def caption(img, text):
     return img.resize((OUT_W, round(img.height * OUT_W / img.width)), Image.LANCZOS)
 
 
+def grid(frames, cols=3, gap=4):
+    """All the captioned scenes on one frame the size of a scene, for the GIF's opening overview."""
+    w, h = frames[0].size
+    rows = -(-len(frames) // cols)
+    tw, th = (w - gap * (cols - 1)) // cols, (h - gap * (rows - 1)) // rows
+    out = Image.new("RGB", (w, h), (1, 30, 65))  # navy gaps
+    for i, f in enumerate(frames):
+        out.paste(f.resize((tw, th), Image.LANCZOS), ((i % cols) * (tw + gap), (i // cols) * (th + gap)))
+    return out
+
+
 def main():
     chrome = next((c for c in CHROME if c and Path(c).exists()), None)
     if not chrome:
         sys.exit("needs Google Chrome or Chromium")
     with tempfile.TemporaryDirectory() as t:
         frames = [caption(img, scene[1]) for img, scene in zip(capture(chrome, Path(t)), SCENES)]
+    frames.insert(0, grid(frames))
     seq, durations = [], []
     for i, f in enumerate(frames):
         seq.append(f)
-        durations.append(int(HOLD_S * 1000))
+        durations.append(int(HOLD_S * 1000 * (1.5 if i == 0 else 1)))  # the overview holds a little longer
         nxt = frames[(i + 1) % len(frames)]
         for k in range(1, FADE_FRAMES + 1):
             seq.append(Image.blend(f, nxt, k / (FADE_FRAMES + 1)))
