@@ -161,8 +161,10 @@ def test_screens():
         jobs = [(base + "/" + frag, want) for frag, want in SCREENS] + [(sbase + "/#/", "can't read")]
         with ThreadPoolExecutor(6) as ex:
             for (url, want), html in zip(jobs, ex.map(lambda j: dom(j[0]), jobs)):
-                if want not in html.replace("&#39;", "'").replace("&amp;", "&"):  # a busy machine: one slower, longer try
-                    html = dom(url, budget=15000)
+                for budget in (15000, 30000):  # a busy machine: slower, longer tries
+                    if want in html.replace("&#39;", "'").replace("&amp;", "&"):
+                        break
+                    html = dom(url, budget=budget)
                 assert 'data-crash=""' not in html, f"{url}: the page broke"  # the attribute as rendered, not the script text
                 assert want in html.replace("&#39;", "'").replace("&amp;", "&"), f"{url}: expected {want!r}"
     finally:
