@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { api, checkOverview, notFound, type Language, type Overview } from "./api";
 import { Guard, Loaded, Notice } from "./components";
-import { enc, useLoad, useRoute, type Route } from "./lib";
+import { applyTheme, enc, savedTheme, useLoad, useRoute, type Route, type Theme } from "./lib";
 import { Search } from "./search";
 import { OverviewPage } from "./pages/Overview";
 import { BoardPage } from "./pages/Board";
@@ -98,6 +98,12 @@ function Crumbs({ route, ov }: { route: Route; ov: Overview | null }) {
   );
 }
 
+function ThemeSwitch() {
+  const [theme, setTheme] = useState<Theme>(savedTheme);
+  const next: Theme = theme === "dark" ? "light" : "dark";
+  return <button className="theme-btn" aria-label={`Switch to the ${next} theme`} onClick={() => { applyTheme(next); setTheme(next); }}>{theme === "dark" ? "Light" : "Dark"}</button>;
+}
+
 export function App() {
   const route = useRoute();
   const [ov, retry] = useLoad("overview", (signal) => api<Overview>("/api/overview", { signal }).then(checkOverview), { keep: true });
@@ -127,6 +133,7 @@ export function App() {
           <button className="menu-btn" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}><span aria-hidden="true" /></button>
           <Crumbs route={route} ov={data} />
           {data && <OverviewContext.Provider value={data}><Search /></OverviewContext.Provider>}
+          <ThemeSwitch />
         </header>
         <main id="view">
           {crash ? <Notice error={crash} /> : (

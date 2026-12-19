@@ -1,4 +1,5 @@
-/* Blue, red and white, in light and dark system modes alike: a red top bar, a navy sidebar, a white page, condensed uppercase headings.
+/* Blue, red and white: a red top bar, a navy sidebar, a white page (or deep navy in the dark theme, picked with the
+   switch in the top bar, never by the system setting), condensed uppercase headings.
    The highlighter over the answer key's lines is the one mark that is this product's own. Status colours
    (found / missed / unclassified) are used only for status; the bar's red is chrome, never a status. */
 :root {
@@ -14,6 +15,7 @@
   --brand-hover: #011e41;
   --brand-wash: #e4edf6;
   --chart: #1f5fbf;
+  --head-bg: #0b2d55; /* table header row */
   --bar: #e62003; --bar-text: #ffffff; --bar-field: #ffffff; /* white on red 4.6:1 */
   --head-font: "Barlow Condensed", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
   --body-font: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -32,6 +34,25 @@
   --mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
   --radius: 6px;
   color-scheme: light;
+}
+/* Dark theme: the same red bar and blue scale on deep navy, white text. Every text pair is 4.5:1 or more. */
+:root[data-theme="dark"] {
+  --bg: #0a1a33; --surface: #11264a; --surface-2: #163058; --border: #23406e; --border-strong: #335584;
+  --text: #eef3fa; --text-2: #b3c4dc; --text-3: #8aa2c4;
+  --brand: #9cc2ff; --brand-hover: #cfe0ff; --brand-wash: #1b3866;
+  --chart: #4d8ef0; --head-bg: #1f4f9a;
+  --bar-field: #ffffff;
+  --g0: #d52a3a; --g1: #6a2531; --g2: #11264a; --g3: #24457d; --g4: #2f6fd6;
+  --g0-edge: transparent; --g1-edge: #a8394a; --g2-edge: #335584; --g3-edge: #3d64a8; --g4-edge: transparent;
+  --g-ink: #ffffff;
+  --success: #6ccf96; --success-wash: #14321f;
+  --danger: #ff8d86; --danger-wash: #3b1c1f;
+  --warning: #f0c56c; --warning-wash: #372c13;
+  --highlighter: rgba(255, 214, 72, .16); --highlighter-edge: #d4b02e;
+  --code: #0d1f3d;
+  --side: #06122a; --side-2: #12305c; --side-text: #d6e4f5; --side-muted: #8aa2c4; --side-mark: #e62003;
+  --shadow: none;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -68,6 +89,8 @@ h2:focus { outline: none; }
 
 .workspace { min-width: 0; display: flex; flex-direction: column; }
 .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; height: 52px; padding: 0 24px; background: var(--bar); color: var(--bar-text); }
+.theme-btn { flex: none; color: var(--bar-text); background: transparent; border-color: rgba(255,255,255,.6); }
+.theme-btn:hover { color: var(--bar-text); border-color: var(--bar-text); background: rgba(255,255,255,.12); }
 .topbar .menu-btn { color: var(--bar-text); background: transparent; border-color: rgba(255,255,255,.6); }
 .menu-btn { display: none; }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; color: var(--bar-text); font-size: 13px; }
@@ -138,7 +161,7 @@ button:disabled, select:disabled, input:disabled { opacity: .55; cursor: not-all
 .table-scroll.tall { max-height: calc(100vh - 230px); }
 table { border-collapse: separate; border-spacing: 0; width: 100%; }
 th, td { padding: 7px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-thead th { position: sticky; top: 0; z-index: 1; background: var(--brand); color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; border-bottom-color: var(--brand); }
+thead th { position: sticky; top: 0; z-index: 1; background: var(--head-bg); color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; border-bottom-color: var(--head-bg); }
 thead .sort:hover { color: #fff; text-decoration: underline; } thead .sort:focus-visible { outline-color: #fff; }
 thead .sort-icon { border-top-color: rgba(255,255,255,.45); } thead .sort-icon.asc { border-bottom-color: #fff; } thead .sort-icon.desc { border-top-color: #fff; }
 tbody th { font-weight: 500; }

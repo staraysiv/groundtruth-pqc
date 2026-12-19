@@ -66,3 +66,13 @@ export function useLoad<T>(key: string, fetcher: (signal: AbortSignal) => Promis
 }
 
 export const isAppError = (e: unknown): e is AppError => e instanceof AppError;
+
+export type Theme = "light" | "dark";
+/** The theme the person picked last; light unless they chose dark. Storage can be blocked, so it never throws. */
+export function savedTheme(): Theme {
+  try { return localStorage.getItem("theme") === "dark" ? "dark" : "light"; } catch { return "light"; }
+}
+export function applyTheme(t: Theme) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("theme", t); } catch { /* the choice lasts until the page closes */ }
+}

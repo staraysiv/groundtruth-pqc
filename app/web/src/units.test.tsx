@@ -5,7 +5,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { AppError, api, checkOverview, notFound, type Overview } from "./api";
 import { F1Chart } from "./chart";
 import { Bar, GradeLegend, Guard, Loaded, Notice, Pill, Score, Stat } from "./components";
-import { clearCache, grade, isAppError, norm, num, parseHash, pct, useLoad, useRoute } from "./lib";
+import { applyTheme, clearCache, grade, isAppError, norm, num, parseHash, pct, savedTheme, useLoad, useRoute } from "./lib";
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers(); clearCache(); window.location.hash = ""; });
 
@@ -192,4 +192,19 @@ test("the F1 chart sorts best first, draws bars to scale and opens a scanner's c
   expect(low.querySelector("title")!.textContent).toBe("Low: F1 25%, precision 100%, recall 14%");
   fireEvent.click(low);
   expect(window.location.hash).toBe("#/cases/go?s=lo");
+});
+
+test("the theme is light until the person picks dark, and the pick is remembered", () => {
+  localStorage.clear();
+  expect(savedTheme()).toBe("light");
+  applyTheme("dark");
+  expect(document.documentElement.dataset.theme).toBe("dark");
+  expect(savedTheme()).toBe("dark");
+  applyTheme("light");
+  expect(savedTheme()).toBe("light");
+  vi.stubGlobal("localStorage", { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("blocked"); } });
+  expect(savedTheme()).toBe("light");
+  applyTheme("dark");  // storage blocked: the page still switches
+  expect(document.documentElement.dataset.theme).toBe("dark");
+  delete document.documentElement.dataset.theme;
 });
