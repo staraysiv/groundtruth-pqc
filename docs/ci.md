@@ -127,8 +127,8 @@ While this repository is private, other repositories can use the action only if 
 Build the image and push it to a registry your runners can reach:
 
 ```bash
-docker build -t registry.example.com/security/groundtruth-pqc-gate:v0.23 .
-docker push registry.example.com/security/groundtruth-pqc-gate:v0.23
+docker build -t registry.example.com/security/groundtruth-pqc-gate:v0.24 .
+docker push registry.example.com/security/groundtruth-pqc-gate:v0.24
 ```
 
 Then include [`ci/gitlab/groundtruth-gate.yml`](../ci/gitlab/groundtruth-gate.yml) and extend its two jobs:
