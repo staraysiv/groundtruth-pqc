@@ -1,8 +1,8 @@
-/* Navy and signal-red shell: a red top bar, a deep-navy sidebar, pale blue-grey page, condensed uppercase headings.
+/* Blue, red and white, in light and dark system modes alike: a red top bar, a navy sidebar, a white page, condensed uppercase headings.
    The highlighter over the answer key's lines is the one mark that is this product's own. Status colours
    (found / missed / unclassified) are used only for status; the bar's red is chrome, never a status. */
 :root {
-  --bg: #eef2f6;
+  --bg: #ffffff;
   --surface: #ffffff;
   --surface-2: #f4f7fa;       /* table headers, toolbars */
   --border: #dde4ec;
@@ -17,11 +17,10 @@
   --bar: #e62003; --bar-text: #ffffff; --bar-field: #ffffff; /* white on red 4.6:1 */
   --head-font: "Barlow Condensed", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
   --body-font: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  /* Score bands 0–20% … 80–100%: two hues around a grey middle, orange for weak scores and blue for strong ones
-     (red is kept for false alarms and misses). Light tints with dark text (APCA Lc 64 or more); the pale steps
-     next to the middle get an edge in their arm's colour so they show on white rows. */
-  --g0: #f4aa7e; --g1: #fcd7c2; --g2: #ebebeb; --g3: #cce2fe; --g4: #94c1fa;
-  --g0-edge: transparent; --g1-edge: #f4aa7e; --g2-edge: #d2d2d2; --g3-edge: #94c1fa; --g4-edge: transparent;
+  /* Score bands 0–20% … 80–100%: red tints for weak scores, white in the middle, blue tints for strong ones.
+     Light fills with navy text; the pale steps get an edge in their arm's colour so they show on white rows. */
+  --g0: #f7a99d; --g1: #fdd9d3; --g2: #ffffff; --g3: #cce2fe; --g4: #94c1fa;
+  --g0-edge: transparent; --g1-edge: #f7a99d; --g2-edge: #c3cedb; --g3-edge: #94c1fa; --g4-edge: transparent;
   --g-ink: #011e41;
   --success: #17773f; --success-wash: #e3f3e9;
   --danger: #b8312a;  --danger-wash: #fbe8e6;
@@ -33,27 +32,6 @@
   --mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
   --radius: 6px;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #06111f; --surface: #0b1a2e; --surface-2: #0f2139; --border: #1c3250; --border-strong: #2a4466;
-    --text: #e3ecf5; --text-2: #9fb2c8; --text-3: #6c819b;
-    --brand: #8fb3dc; --brand-hover: #c9dfee; --brand-wash: #12294a;
-    --chart: #5f8fcb;
-    --bar: #a8240f; --bar-text: #ffffff; --bar-field: #0b1a2e; /* white on red 7.2:1 */
-    /* same two hues stepped for the dark surface: the ends are the strongest, the middle recedes */
-    --g0: #8a4613; --g1: #56341e; --g2: #333333; --g3: #273e5c; --g4: #2b5c97;
-    --g0-edge: transparent; --g1-edge: #8a4613; --g2-edge: #4a4a4a; --g3-edge: #2b5c97; --g4-edge: transparent;
-    --g-ink: #e3ecf5;
-    --success: #6ccf96; --success-wash: #14321f;
-    --danger: #ff8d86; --danger-wash: #3b1c1f;
-    --warning: #f0c56c; --warning-wash: #372c13;
-    --highlighter: rgba(255, 214, 72, .13); --highlighter-edge: #d4b02e;
-    --code: #10171f;
-    --side: #010f22; --side-2: #0b2342; --side-text: #c9dfee; --side-muted: #7189a6; --side-mark: #ff5a3c;
-    --shadow: none;
-    color-scheme: dark;
-  }
 }
 
 * { box-sizing: border-box; }
