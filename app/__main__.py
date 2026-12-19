@@ -26,7 +26,7 @@ from scoring.score import CORPUS, load_cases, normalize_family, score, validate_
 ROOT = Path(__file__).resolve().parent.parent
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"  # the built front end (app/web, npm run build); committed, so running the app needs no Node
-TYPES = {".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png"}
+TYPES = {".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8"}
 RESULTS = ROOT / "results"
 MAX_UPLOAD = 64 * 1024 * 1024
 
@@ -160,7 +160,7 @@ def score_upload(data, lang_hint="auto"):
 # --- HTTP ------------------------------------------------------------------------------
 
 # The page runs only its own built scripts and styles and talks only to this server; nothing else may load or frame it.
-CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; "
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; "
        "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 
 

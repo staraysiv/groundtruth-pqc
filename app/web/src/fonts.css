@@ -1,0 +1,7 @@
+/* Bundled so every machine shows the same type. woff2 only: every supported browser reads it. Licences beside them in static/assets. */
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../node_modules/@fontsource/open-sans/files/open-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../node_modules/@fontsource/open-sans/files/open-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../node_modules/@fontsource/open-sans/files/open-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../node_modules/@fontsource/open-sans/files/open-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("../node_modules/@fontsource/open-sans/files/open-sans-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url("../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
